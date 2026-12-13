@@ -7,12 +7,14 @@
   <div class="yori-pane is-focused">
     <div class="pane-bar">
       <div class="pane-bar-left">
+        <span class="prog-chip"><img src="/icons/claude-code.svg" alt="" /></span>
         <span class="dot dot-running"></span>
         <span class="pane-title">claude</span>
-        <span class="pane-machine">dev-linux · ~/src/api</span>
-      </div>
-      <div class="pane-bar-right">
-        <span class="chip chip-branch">main +42 −11</span>
+        <span class="chip">api</span>
+        <span class="chip chip-branch">main ▾</span>
+        <span class="chip chip-diff"
+          ><span class="c-green">+42</span> <span class="c-red">−11</span></span
+        >
         <span class="chip">3000 ↗</span>
       </div>
     </div>
@@ -20,30 +22,19 @@
       <div class="term-line">
         <span class="c-amber">●</span>
         <span class="c-lime">Claude Code</span>
-        <span class="c-muted">· turn 14 · 38s</span>
+        <span class="c-muted">· finished · 38s</span>
       </div>
       <div class="term-line">&nbsp;</div>
-      <div class="term-line">Updated connection pool and added retry backoff in</div>
+      <div class="term-line">Added automatic retry and backoff for payment webhooks</div>
       <div class="term-line">
-        <span class="c-blue">src/db/pool.rs</span> and <span class="c-blue"
-          >tests/pool_recovery.rs</span
-        >.
+        in <span class="c-blue">src/billing/retry.ts</span> and updated the test suite.
       </div>
       <div class="term-line">&nbsp;</div>
-      <div class="term-line">
-        <span class="c-green">✓</span> cargo test --locked (48 passed, 0 failed)
-      </div>
-      <div class="term-line">
-        <span class="c-green">✓</span> cargo clippy --all-targets -D warnings
-      </div>
+      <div class="term-line"><span class="c-green">✓</span> 48 tests passed in 1.2s</div>
+      <div class="term-line"><span class="c-green">✓</span> Type check clean</div>
       <div class="term-line">&nbsp;</div>
       <div class="term-line">
-        <span class="c-muted">Daemon upgraded 0.1.9 → 0.1.10 · 0 terminals dropped</span>
-      </div>
-      <div class="term-line">
-        <span class="c-lime">❯</span> Ready for review — press ⌘G to inspect diff<span
-          class="c-lime">▌</span
-        >
+        <span class="c-lime">❯</span> Ready when you are<span class="c-lime">▌</span>
       </div>
     </div>
   </div>
@@ -51,11 +42,10 @@
   <div class="yori-pane">
     <div class="pane-bar">
       <div class="pane-bar-left">
+        <span class="prog-chip"><img src="/icons/antigravity.png" alt="" /></span>
         <span class="dot dot-needs"></span>
         <span class="pane-title">agy</span>
-        <span class="pane-machine">gpu-box · ~/infra</span>
-      </div>
-      <div class="pane-bar-right">
+        <span class="chip">website</span>
         <span class="chip chip-needs">Needs you</span>
       </div>
     </div>
@@ -63,50 +53,35 @@
       <div class="term-line">
         <span class="c-blue">●</span>
         <span class="c-violet">Antigravity</span>
-        <span class="c-muted">· tokyo relay (19 ms)</span>
+        <span class="c-muted">· dev-box</span>
+      </div>
+      <div class="term-line">&nbsp;</div>
+      <div class="term-line">Built the landing page and verified all links.</div>
+      <div class="term-line">&nbsp;</div>
+      <div class="term-line">
+        <span class="c-red">?</span> Ready to publish live? <span class="c-muted">[y/N]</span>
       </div>
       <div class="term-line">&nbsp;</div>
       <div class="term-line">
-        OpenTofu plan ready for <span class="c-amber">asia-northeast1</span>:
-      </div>
-      <div class="term-line">
-        <span class="c-green">+ 2</span> to add · <span class="c-amber">~ 0</span> to change ·
-        <span class="c-red">− 0</span> to destroy
-      </div>
-      <div class="term-line">&nbsp;</div>
-      <div class="term-line">
-        <span class="c-red">?</span> Approve production rollout? <span class="c-muted">[y/N]</span>
-      </div>
-      <div class="term-line">&nbsp;</div>
-      <div class="term-line">
-        <span class="c-muted">Notified on macbook-pro · waiting in holder</span>
+        <span class="c-muted">Alerted you on macbook-pro — still waiting here.</span>
       </div>
     </div>
   </div>
 </div>
 
-<!-- Panel 2: One-Click Ports -->
+<!-- Panel 2: One-Click Previews -->
 <div class="yori-panes" data-demo-panel="ports" hidden>
   <div class="yori-pane is-focused">
     <div class="pane-bar">
       <div class="pane-bar-left">
+        <span class="prog-chip prog-glyph">&gt;_</span>
         <span class="dot dot-running"></span>
         <span class="pane-title">vite</span>
-        <span class="pane-machine">dev-linux · ~/src/web</span>
-      </div>
-      <div class="pane-bar-right">
-        <button
-          type="button"
-          class="chip chip-port"
-          data-port-chip="localhost:5174 (dev-linux:5173)"
-        >
+        <span class="chip">web</span>
+        <button type="button" class="chip chip-port" data-port-chip="localhost:5174">
           5173 → 5174 ↗
         </button>
-        <button
-          type="button"
-          class="chip chip-port"
-          data-port-chip="localhost:8080 (dev-linux:8080)"
-        >
+        <button type="button" class="chip chip-port" data-port-chip="localhost:8080">
           8080 ↗
         </button>
       </div>
@@ -121,16 +96,11 @@
         <span class="c-green">➜</span> Local: <span class="c-blue">http://127.0.0.1:5173/</span>
       </div>
       <div class="term-line">
-        <span class="c-green">➜</span> API: <span class="c-blue">http://127.0.0.1:8080/health</span>
+        <span class="c-green">➜</span> API: <span class="c-blue">http://127.0.0.1:8080/</span>
       </div>
       <div class="term-line">&nbsp;</div>
       <div class="term-line">
-        <span class="c-muted"># Click either port chip above to try one-click forwarding</span>
-      </div>
-      <div class="term-line">
-        <span class="c-muted"
-          ># Internal agent-harness ports (39739, 43751) hidden automatically</span
-        >
+        <span class="c-muted"># Click either port chip in the bar above to preview</span>
       </div>
     </div>
     <div class="port-toast" data-port-toast role="status" aria-live="polite"></div>
@@ -139,25 +109,27 @@
   <div class="yori-pane">
     <div class="pane-bar">
       <div class="pane-bar-left">
-        <span class="dot dot-running"></span>
-        <span class="pane-title">Forwards</span>
-        <span class="pane-machine">macbook-pro</span>
+        <span class="pane-title">Open in your browser</span>
       </div>
       <div class="pane-bar-right">
-        <span class="chip chip-branch">Yielding QUIC</span>
+        <span class="chip chip-branch">From anywhere</span>
       </div>
     </div>
     <div class="term-body">
-      <div class="term-line"><span class="c-lime">$</span> yori forward --list</div>
-      <div class="term-line">dev-linux:5173 <span class="c-green">→ localhost:5174</span></div>
-      <div class="term-line">dev-linux:8080 <span class="c-green">→ localhost:8080</span></div>
+      <div class="term-line">
+        <span class="c-lime">dev-box:5173</span> → <span class="c-green">localhost:5174</span>
+      </div>
+      <div class="term-line">
+        <span class="c-lime">dev-box:8080</span> → <span class="c-green">localhost:8080</span>
+      </div>
       <div class="term-line">&nbsp;</div>
       <div class="term-line">
-        <span class="c-muted">Separate QUIC transport from terminal I/O:</span>
+        <span class="c-muted">Click any port chip or localhost link in a</span>
       </div>
       <div class="term-line">
-        <span class="c-muted">large asset downloads never stall keystrokes.</span>
+        <span class="c-muted">remote terminal and it opens right on your Mac —</span>
       </div>
+      <div class="term-line"><span class="c-muted">without slowing down your typing.</span></div>
     </div>
   </div>
 </div>
@@ -167,40 +139,33 @@
   <div class="yori-pane is-shared" data-shared-pane>
     <div class="pane-bar">
       <div class="pane-bar-left">
+        <span class="prog-chip prog-glyph">&gt;_</span>
         <span class="dot dot-running"></span>
-        <span class="pane-title">debug-prod</span>
-        <span class="pane-machine">dev-linux · 2 live</span>
+        <span class="pane-title">release</span>
+        <span class="chip">dev-box</span>
       </div>
       <div class="pane-bar-right">
+        <span class="avatar-dot">M</span>
         <span class="chip chip-driver" data-driver-badge>You drive</span>
         <button type="button" class="chip chip-action" data-handover-btn>Hand over to Maya</button>
       </div>
     </div>
     <div class="term-body">
       <div class="term-line">
-        <span class="c-blue">●</span> Session shared via 6-digit code <span class="c-lime"
+        <span class="c-blue">●</span> Maya joined with confirmation code <span class="c-lime"
           >482-917</span
         >
       </div>
       <div class="term-line">&nbsp;</div>
+      <div class="term-line"><span class="c-lime">$</span> ./scripts/check-health.sh</div>
+      <div class="term-line"><span class="c-green">✓</span> checkout-api 200 OK (18 ms)</div>
       <div class="term-line">
-        <span class="c-lime">$</span> kubectl logs -f deploy/billing-worker --tail=20
+        <span class="c-amber">!</span> billing-worker retrying webhook #942
       </div>
-      <div class="term-line">
-        <span class="c-muted">15:14:02</span>
-        <span class="c-green">INFO</span> retrying webhook delivery id=wh_94f2
-      </div>
-      <div class="term-line">
-        <span class="c-muted">15:14:03</span>
-        <span class="c-amber">WARN</span> upstream 502 · backoff 400ms
-      </div>
-      <div class="term-line">
-        <span class="c-muted">15:14:04</span>
-        <span class="c-green">INFO</span> delivered 200 OK in 31ms
-      </div>
+      <div class="term-line"><span class="c-green">✓</span> billing-worker recovered (31 ms)</div>
       <div class="term-line">&nbsp;</div>
       <div class="term-line">
-        <span class="c-muted"># Only the active driver can type — never accidental dual input</span>
+        <span class="c-muted"># Only one person types at a time — hand over with one click</span>
       </div>
     </div>
   </div>
@@ -208,97 +173,122 @@
   <div class="yori-pane">
     <div class="pane-bar">
       <div class="pane-bar-left">
-        <span class="pane-title">Session Chat</span>
-        <span class="pane-machine">E2E encrypted</span>
+        <span class="pane-title">Chat</span>
+        <span class="pane-machine">2 people</span>
       </div>
       <div class="pane-bar-right">
-        <span class="chip chip-branch">Verified keys</span>
+        <span class="chip chip-branch">End-to-end encrypted</span>
       </div>
     </div>
     <div class="chat-stream">
       <div class="chat-bubble">
-        <div class="chat-author">Maya · Editor</div>
-        Seeing the 502 spike too — mind handing over control so I can check the ingress timeout?
+        <div class="chat-author">Maya</div>
+        Seeing that retry spike too — want to hand over control so I can check the queue?
       </div>
       <div class="chat-bubble is-yours">
-        <div class="chat-author">You · Owner</div>
-        Sure, clicking Hand over now. Let's keep the logs open side by side.
+        <div class="chat-author">You</div>
+        All yours — clicking Hand over now.
       </div>
       <div class="chat-bubble">
-        <div class="chat-author">Maya · Editor</div>
-        Got it — zero lag even over the London relay.
+        <div class="chat-author">Maya</div>
+        Fixed and green. Ready to ship!
       </div>
     </div>
   </div>
 </div>
 
-<!-- Panel 4: Files & Git Diffs -->
-<div class="yori-panes" data-demo-panel="git" hidden>
-  <div class="yori-pane is-focused">
-    <div class="pane-bar">
-      <div class="pane-bar-left">
-        <span class="pane-title">src/ports/filter.rs</span>
-        <span class="pane-machine">dev-linux</span>
-      </div>
-      <div class="pane-bar-right">
-        <span class="chip chip-branch">+4 −1</span>
-        <span class="chip chip-action">Stage hunk</span>
+<!-- Panel 4: Changes & Diffs (exact real Yori 2-card layout: files + commit on left, diff on right) -->
+<div class="yori-panes is-changes" data-demo-panel="git" hidden>
+  <div class="yori-pane">
+    <div class="changes-head">
+      <span class="chip chip-branch">main ▾</span>
+      <span class="changes-ahead">↑2</span>
+      <div class="changes-compare">
+        <span class="chip is-selected">Working</span>
+        <span class="chip">Branch</span>
       </div>
     </div>
-    <div class="diff-body">
-      <div class="diff-line">
-        <span class="diff-num">41</span><span
-          >pub fn visible_ports(ports: &amp;[Port], catalog: &amp;Catalog) -&gt; Vec&lt;Chip&gt;
-          &#123;</span
+
+    <div class="changes-files">
+      <div class="changes-group-head">
+        <span>STAGED (1)</span>
+        <span class="changes-link">Unstage all</span>
+      </div>
+      <div class="file-row">
+        <span class="file-check is-checked">✓</span>
+        <span class="file-name">retry.test.ts</span>
+        <span class="file-badge c-green">new</span>
+      </div>
+
+      <div class="changes-group-head">
+        <span>NOT STAGED (2)</span>
+        <span class="changes-link">Stage all</span>
+      </div>
+      <div class="file-row is-active">
+        <span class="file-check"></span>
+        <span class="file-name">src/billing/retry.ts</span>
+        <span class="file-counts"
+          ><span class="c-green">+5</span> <span class="c-red">−1</span></span
         >
       </div>
-      <div class="diff-line is-del">
-        <span class="diff-num">42</span><span>- ports.iter().map(Chip::from).collect()</span>
-      </div>
-      <div class="diff-line is-add"><span class="diff-num">42</span><span>+ ports</span></div>
-      <div class="diff-line is-add"><span class="diff-num">43</span><span>+ .iter()</span></div>
-      <div class="diff-line is-add">
-        <span class="diff-num">44</span><span
-          >+ .filter(|p| !catalog.is_agent(p) || p.is_forwarded())</span
+      <div class="file-row">
+        <span class="file-check"></span>
+        <span class="file-name">src/billing/client.ts</span>
+        <span class="file-counts"
+          ><span class="c-green">+3</span> <span class="c-red">−2</span></span
         >
       </div>
-      <div class="diff-line is-add">
-        <span class="diff-num">45</span><span>+ .map(Chip::from)</span>
-      </div>
-      <div class="diff-line"><span class="diff-num">46</span><span> .collect()</span></div>
-      <div class="diff-line"><span class="diff-num">47</span><span>&#125;</span></div>
+    </div>
+
+    <div class="changes-commit">
+      <div class="commit-input">Add exponential backoff to webhook retries</div>
+      <button type="button" class="commit-btn">Commit</button>
     </div>
   </div>
 
-  <div class="yori-pane">
+  <div class="yori-pane is-focused">
     <div class="pane-bar">
       <div class="pane-bar-left">
-        <span class="pane-title">Changes</span>
-        <span class="pane-machine">3 files</span>
+        <span class="pane-title">src/billing/retry.ts</span>
       </div>
       <div class="pane-bar-right">
-        <span class="chip">Stage all</span>
+        <span class="chip is-selected">Unified</span>
+        <span class="chip">Side by side</span>
+        <span class="chip chip-action">Stage file</span>
       </div>
     </div>
-    <div class="term-body">
-      <div class="term-line">
-        <span class="c-amber">M</span> src/ports/filter.rs <span class="c-green">+4</span>
-        <span class="c-red">−1</span>
+    <div class="hunk-bar">
+      <span class="c-muted">@@ -18,6 +18,10 @@ export async function deliverWebhook</span>
+      <span class="chip">Stage hunk</span>
+    </div>
+    <div class="diff-body">
+      <div class="diff-line">
+        <span class="diff-num">18</span><span>
+          for (let attempt = 0; attempt &lt; maxRetries; attempt++) &#123;</span
+        >
       </div>
-      <div class="term-line">
-        <span class="c-amber">M</span> src/model/catalog.rs <span class="c-green">+9</span>
-        <span class="c-red">−0</span>
+      <div class="diff-line is-del">
+        <span class="diff-num">19</span><span>- const res = await fetch(url, init);</span>
       </div>
-      <div class="term-line">
-        <span class="c-green">A</span> src/ports/filter_test.rs <span class="c-green">+28</span>
-        <span class="c-red">−0</span>
+      <div class="diff-line is-add">
+        <span class="diff-num">19</span><span
+          >+ const res = await fetch(url, &#123; ...init, signal &#125;);</span
+        >
       </div>
-      <div class="term-line">&nbsp;</div>
-      <div class="term-line">
-        <span class="c-muted">Works identically on remote Linux servers</span>
+      <div class="diff-line is-add">
+        <span class="diff-num">20</span><span>+ if (res.ok) return res;</span>
       </div>
-      <div class="term-line">
-        <span class="c-muted">without mounting SSHFS or syncing folders.</span>
+      <div class="diff-line is-add">
+        <span class="diff-num">21</span><span
+          >+ const waitMs = Math.min(200 * 2 ** attempt, 4000);</span
+        >
+      </div>
+      <div class="diff-line is-add">
+        <span class="diff-num">22</span><span>+ await sleep(waitMs);</span>
+      </div>
+      <div class="diff-line"><span class="diff-num">23</span><span> &#125;</span></div>
+      <div class="diff-line is-fold">
+        <span class="diff-num">⋯</span><span>14 unchanged lines</span>
       </div>
     </div>
   </div>

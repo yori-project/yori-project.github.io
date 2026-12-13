@@ -4,29 +4,24 @@ import { SITE } from "../data/site";
 const macZipUrl = `${SITE.appRepo}/releases/download/${SITE.fallbackRelease}/Yori-macos-aarch64.zip`;
 const sumsUrl = `${SITE.appRepo}/releases/download/${SITE.fallbackRelease}/SHA256SUMS`;
 const connectCmd = "yori connect user@your-server";
-const relayCmd =
-  "docker run -d --name yori-relay --restart unless-stopped -p 443:443/udp -p 443:443/tcp -v yori-relay-data:/data ghcr.io/yori-project/yori-relay:latest";
 ---
 
 <section id="install" class="section install-section">
   <div class="container">
     <div class="install-shell" data-reveal>
       <div class="install-head">
-        <span class="eyebrow">Get started in under a minute</span>
-        <h2 class="section-heading">Download Yori.</h2>
+        <span class="eyebrow">Ready in under a minute</span>
+        <h2 class="section-heading">Get Yori.</h2>
         <p class="section-sub">
-          Free and open source under MIT / Apache-2.0. Signed releases with automatic in-app updates
-          across your Mac and every paired Linux server.
+          Free and open source. Updates right inside the app without closing a single terminal.
         </p>
       </div>
 
       <div class="install-grid">
         <div class="install-card is-primary">
           <div class="card-kicker">Step 1 · Desktop App</div>
-          <h3>macOS (Apple Silicon)</h3>
-          <p>
-            Includes <code>Yori.app</code> and its installer. Signed with Yori's minisign release key.
-          </p>
+          <h3>Download for macOS</h3>
+          <p>For Apple Silicon Macs. Unzip, run the installer, and open Yori.</p>
           <div class="install-buttons">
             <a href={macZipUrl} data-release-asset="Yori-macos-aarch64.zip" class="btn btn-primary">
               Download <span data-latest-version>{SITE.fallbackRelease}</span>
@@ -37,39 +32,26 @@ const relayCmd =
           </div>
           <div class="verify-link">
             <a href={sumsUrl} data-release-asset="SHA256SUMS" target="_blank" rel="noreferrer">
-              View SHA256SUMS &amp; minisign signature →
+              Signed checksums →
             </a>
           </div>
         </div>
 
         <div class="install-card">
-          <div class="card-kicker">Step 2 · Pair any Linux server</div>
-          <h3>One command over SSH</h3>
+          <div class="card-kicker">Step 2 · Optional</div>
+          <h3>Connect any Linux machine</h3>
           <p>
-            Installs the verified static Linux binary (<code>x86_64</code> or <code>aarch64</code>)
-            in the user's home — no root, no sudo — and pairs it with your Mac.
+            Run one command from your Mac to install and pair any server you can reach over SSH. No
+            root access needed.
           </p>
           <div class="cmd-box">
             <code>{connectCmd}</code>
             <button type="button" class="copy-btn" data-copy={connectCmd}>Copy</button>
           </div>
           <div class="cmd-note">
-            Then forward any remote port with <code>yori forward dev:3000</code> or click its chip in
-            the pane bar.
+            Prefer to run your own private relay?
+            <a href={SITE.relayRepo} target="_blank" rel="noreferrer">See yori-relay →</a>
           </div>
-        </div>
-      </div>
-
-      <div class="selfhost-bar">
-        <div class="selfhost-copy">
-          <strong>Want your own private relay?</strong>
-          <span>Run the zero-knowledge relay anywhere with one scratch Docker container.</span>
-        </div>
-        <div class="cmd-box is-compact">
-          <code
-            >docker run -d -p 443:443/udp -p 443:443/tcp ghcr.io/yori-project/yori-relay:latest</code
-          >
-          <button type="button" class="copy-btn" data-copy={relayCmd}>Copy</button>
         </div>
       </div>
     </div>
@@ -98,7 +80,6 @@ const relayCmd =
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
-    margin-bottom: 16px;
   }
 
   .install-card {
@@ -136,14 +117,6 @@ const relayCmd =
     font-size: 0.94rem;
     color: var(--text-muted);
     line-height: 1.56;
-  }
-
-  .install-card code {
-    font-size: 0.85em;
-    padding: 2px 6px;
-    border-radius: 6px;
-    background: rgba(255, 255, 255, 0.06);
-    color: var(--text-secondary);
   }
 
   .install-buttons {
@@ -207,48 +180,20 @@ const relayCmd =
   }
 
   .cmd-note {
+    margin-top: auto;
+    padding-top: 8px;
     font-size: 0.84rem;
     color: var(--text-label);
     line-height: 1.5;
   }
 
-  .selfhost-bar {
-    background: var(--bg-pane);
-    border: 1px solid var(--border-pane);
-    border-radius: 18px;
-    padding: 20px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    flex-wrap: wrap;
-  }
-
-  .selfhost-copy {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-
-  .selfhost-copy strong {
-    font-family: var(--font-display);
-    font-size: 0.98rem;
-  }
-
-  .selfhost-copy span {
-    font-size: 0.88rem;
-    color: var(--text-muted);
-  }
-
-  .cmd-box.is-compact {
-    margin-top: 0;
-    max-width: 100%;
-    flex: 1 1 360px;
-  }
-
-  .cmd-box.is-compact code {
+  .cmd-note a {
     color: var(--text-secondary);
-    font-size: 0.76rem;
+    margin-left: 4px;
+  }
+
+  .cmd-note a:hover {
+    color: var(--accent-lime);
   }
 
   @media (max-width: 860px) {

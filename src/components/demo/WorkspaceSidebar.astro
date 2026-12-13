@@ -1,27 +1,62 @@
 ---
-import { SITE } from "../../data/site";
+
 ---
 
 <aside class="yori-sidebar" aria-label="Workspace sidebar">
-  <div class="yori-traffic">
-    <div class="traffic-dots" aria-hidden="true">
+  <div class="yori-traffic" aria-hidden="true">
+    <div class="traffic-dots">
       <i></i><i></i><i></i>
     </div>
-    <span class="sidebar-brand">
-      <img src="/yori-mark.svg" width="16" height="16" alt="" />
-      Yori
-    </span>
   </div>
 
-  <div>
-    <div class="sidebar-section-label">Agents</div>
-    <div class="sidebar-list">
+  <!-- Machines & sessions at top (matches real Yori sidebar) -->
+  <div class="sidebar-group">
+    <div class="sidebar-machine">
+      <span class="dot dot-running"></span>
+      <span>macbook-pro</span>
+    </div>
+    <div class="sidebar-list sidebar-nested">
+      <div class="sidebar-row">
+        <span class="sidebar-row-left">
+          <img src="/icons/codex.png" width="14" height="14" alt="" class="row-icon" />
+          <span>web</span>
+        </span>
+        <span class="row-meta">2m</span>
+      </div>
+    </div>
+
+    <div class="sidebar-machine">
+      <span class="dot dot-running"></span>
+      <span>dev-box</span>
+    </div>
+    <div class="sidebar-list sidebar-nested">
       <div class="sidebar-row is-current">
         <span class="sidebar-row-left">
-          <span class="dot dot-running"></span>
-          <span>api · Claude Code</span>
+          <img src="/icons/claude-code.svg" width="14" height="14" alt="" class="row-icon" />
+          <span>api</span>
         </span>
         <span class="row-meta">done</span>
+      </div>
+      <div class="sidebar-row">
+        <span class="sidebar-row-left">
+          <img src="/icons/antigravity.png" width="14" height="14" alt="" class="row-icon" />
+          <span>website</span>
+        </span>
+        <span class="row-meta">needs</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Agents section at bottom (matches real Yori sidebar) -->
+  <div class="sidebar-agents">
+    <div class="sidebar-section-label">Agents</div>
+    <div class="sidebar-list">
+      <div class="sidebar-row">
+        <span class="sidebar-row-left">
+          <span class="dot dot-needs"></span>
+          <span>website · Antigravity</span>
+        </span>
+        <span class="row-meta">now</span>
       </div>
       <div class="sidebar-row">
         <span class="sidebar-row-left">
@@ -32,43 +67,16 @@ import { SITE } from "../../data/site";
       </div>
       <div class="sidebar-row">
         <span class="sidebar-row-left">
-          <span class="dot dot-needs"></span>
-          <span>infra · Antigravity</span>
-        </span>
-        <span class="row-meta">needs you</span>
-      </div>
-    </div>
-  </div>
-
-  <div>
-    <div class="sidebar-section-label">Machines</div>
-    <div class="sidebar-list">
-      <div class="sidebar-row">
-        <span class="sidebar-row-left">
           <span class="dot dot-running"></span>
-          <span>macbook-pro</span>
+          <span>api · Claude Code</span>
         </span>
-        <span class="row-meta">local</span>
-      </div>
-      <div class="sidebar-row">
-        <span class="sidebar-row-left">
-          <span class="dot dot-running"></span>
-          <span>dev-linux</span>
-        </span>
-        <span class="row-meta">14 ms</span>
-      </div>
-      <div class="sidebar-row">
-        <span class="sidebar-row-left">
-          <span class="dot dot-running"></span>
-          <span>gpu-box</span>
-        </span>
-        <span class="row-meta">tokyo</span>
+        <span class="row-meta">done</span>
       </div>
     </div>
   </div>
 
   <div class="sidebar-footer">
-    <span class="relay-pill"><span class="dot dot-running"></span> E2E QUIC</span>
-    <span data-latest-version>{SITE.fallbackRelease}</span>
+    <span>Settings</span>
+    <span class="footer-add">+ Add machine</span>
   </div>
 </aside>

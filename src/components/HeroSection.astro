@@ -10,8 +10,7 @@ import WorkspaceDemo from "./WorkspaceDemo.astro";
       <a href={SITE.releasesUrl} target="_blank" rel="noreferrer" class="release-pill">
         <span class="release-dot"></span>
         <span
-          >Yori <span data-latest-version>{SITE.fallbackRelease}</span> — Now with public relays &amp;
-          smart port forwarding</span
+          >Yori <span data-latest-version>{SITE.fallbackRelease}</span> · Free &amp; open source</span
         >
         <span aria-hidden="true">→</span>
       </a>
@@ -22,9 +21,8 @@ import WorkspaceDemo from "./WorkspaceDemo.astro";
       </h1>
 
       <p class="hero-sub">
-        A native, GPU-rendered terminal workspace across every machine you own. Close your laptop,
-        switch networks, or upgrade the daemon — your shells, dev servers, and AI coding agents keep
-        running right where you left them.
+        A fast, native workspace across every machine you own. Close your laptop, switch Wi-Fi, or
+        update Yori — your shells, dev servers, and coding agents stay right where you left them.
       </p>
 
       <div class="hero-actions">
@@ -37,15 +35,12 @@ import WorkspaceDemo from "./WorkspaceDemo.astro";
           <span>Download for macOS</span>
         </a>
         <a href={SITE.appRepo} target="_blank" rel="noreferrer" class="btn btn-secondary">
-          <span>Explore on GitHub</span>
+          <span>View on GitHub</span>
           <span aria-hidden="true">↗</span>
         </a>
       </div>
 
-      <p class="hero-meta">
-        macOS Apple Silicon · Linux x86_64 &amp; ARM64 · Rust + wgpu + libghostty-vt · MIT /
-        Apache-2.0 · No account required
-      </p>
+      <p class="hero-meta">macOS Apple Silicon · Linux · Native Rust app · No account required</p>
     </div>
 
     <WorkspaceDemo />
@@ -137,7 +132,7 @@ import WorkspaceDemo from "./WorkspaceDemo.astro";
   .hero-sub {
     font-size: clamp(1.06rem, 1.8vw, 1.32rem);
     color: var(--text-muted);
-    max-width: 680px;
+    max-width: 640px;
     margin: 0 0 34px;
     line-height: 1.56;
   }

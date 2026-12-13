@@ -44,7 +44,7 @@ function initPortChips(): void {
     chip.addEventListener("click", () => {
       if (!toast) return;
       const label = chip.dataset.portChip ?? "";
-      toast.textContent = `Opened ${label} in your browser over isolated QUIC stream`;
+      toast.textContent = `Opened http://${label} in your browser`;
       toast.classList.add("is-shown");
     });
   }

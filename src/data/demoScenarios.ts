@@ -10,22 +10,23 @@ export const DEMO_TABS: readonly DemoTab[] = [
   {
     id: "agents",
     label: "Agents & Machines",
-    caption: "Mac and Linux dev boxes in one window, with live coding-agent status.",
+    caption: "Every machine and every coding agent in one calm window.",
   },
   {
     id: "ports",
-    label: "One-Click Ports",
-    caption: "Remote dev servers appear as clickable chips — internal harness ports stay hidden.",
+    label: "One-Click Previews",
+    caption: "Click any port in the pane bar to open a remote server straight in your browser.",
   },
   {
     id: "sharing",
     label: "Live Sharing",
-    caption: "One driver per terminal, explicit control handover, and E2E encrypted session chat.",
+    caption:
+      "Share a session with a 6-digit code. One person types at a time, with chat beside you.",
   },
   {
     id: "git",
-    label: "Files & Git Diffs",
+    label: "Changes & Diffs",
     caption:
-      "Inspect trees, review inline diffs, and stage or discard hunks on any paired machine.",
+      "Stage files or hunks, switch between unified and side-by-side diffs, and commit in place.",
   },
 ];

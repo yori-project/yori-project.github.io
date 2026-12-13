@@ -5,37 +5,37 @@ import { REPOS } from "../data/site";
 <section id="security" class="section security-section">
   <div class="container">
     <div class="section-header-center" data-reveal>
-      <span class="eyebrow">Zero-trust architecture</span>
-      <h2 class="section-heading">Your keys. Your machines.<br />Even the relay sees nothing.</h2>
+      <span class="eyebrow">Private by design</span>
+      <h2 class="section-heading">Your machines. Your keys.<br />No cloud account needed.</h2>
       <p class="section-sub">
-        Yori requires no cloud account. Machines authenticate directly with Ed25519 device keys,
-        speak end-to-end TLS over QUIC, and verify every update against a pinned release key.
+        Yori connects your devices directly with end-to-end encryption. Nothing is ever stored in
+        the cloud, and no relay can read a single keystroke.
       </p>
     </div>
 
     <div class="pillars" data-reveal>
       <div class="pillar">
         <div class="pillar-num">01</div>
-        <h3>End-to-end encrypted QUIC</h3>
+        <h3>End-to-end encrypted</h3>
         <p>
-          Every session runs inside mutual TLS between paired device keys. Relays only forward
-          opaque packets — they can never read terminal output, forge input, or grant access.
+          Every terminal, file, and chat message is encrypted directly between your paired devices.
+          Even when routed through a relay, no server can ever see your screen.
         </p>
       </div>
       <div class="pillar">
         <div class="pillar-num">02</div>
-        <h3>Human-verified pairing</h3>
+        <h3>Verified on both screens</h3>
         <p>
-          New devices and shared sessions are confirmed by matching a six-digit code on both
-          screens. No central server ever vouches for an identity.
+          Adding a device or inviting a teammate is confirmed by matching a 6-digit code you both
+          see — no accounts, passwords, or third-party trust required.
         </p>
       </div>
       <div class="pillar">
         <div class="pillar-num">03</div>
-        <h3>Signed, open-source releases</h3>
+        <h3>Open source &amp; verifiable</h3>
         <p>
-          Every release ships with <code>minisign</code>-verified <code>SHA256SUMS</code> and clean MIT
-          / Apache-2.0 Rust source split into three auditable repositories.
+          Every release is cryptographically signed, every line is open source under MIT /
+          Apache-2.0, and you can even run your own private relay.
         </p>
       </div>
     </div>
@@ -52,9 +52,6 @@ import { REPOS } from "../data/site";
             </div>
             <div class="repo-role">{repo.role}</div>
             <p>{repo.description}</p>
-            <div class="repo-artifact">
-              <code>{repo.artifact}</code>
-            </div>
           </a>
         ))
       }
@@ -101,14 +98,6 @@ import { REPOS } from "../data/site";
     font-size: 0.93rem;
     color: var(--text-muted);
     line-height: 1.58;
-  }
-
-  .pillar code {
-    font-size: 0.85em;
-    padding: 2px 5px;
-    border-radius: 5px;
-    background: rgba(255, 255, 255, 0.06);
-    color: var(--text-secondary);
   }
 
   .repos-grid {
@@ -160,21 +149,6 @@ import { REPOS } from "../data/site";
     font-size: 0.9rem;
     color: var(--text-muted);
     line-height: 1.55;
-  }
-
-  .repo-artifact {
-    margin-top: auto;
-    padding-top: 12px;
-  }
-
-  .repo-artifact code {
-    font-size: 0.74rem;
-    padding: 5px 9px;
-    border-radius: 8px;
-    background: var(--bg-field);
-    border: 1px solid var(--border-pane);
-    color: var(--text-secondary);
-    display: inline-block;
   }
 
   @media (max-width: 900px) {

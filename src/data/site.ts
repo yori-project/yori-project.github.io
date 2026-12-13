@@ -11,14 +11,13 @@ export interface RepoLink {
   readonly role: string;
   readonly description: string;
   readonly url: string;
-  readonly artifact: string;
 }
 
 export const SITE = {
   name: "Yori",
   tagline: "Terminals that never die.",
   description:
-    "Native multi-machine terminal workspace in Rust — persistent sessions, AI coding agents, one-click port forwarding, and end-to-end encrypted live collaboration.",
+    "A fast, native terminal workspace across every machine you own — persistent sessions, AI coding agents, one-click port previews, built-in git diffs, and live sharing.",
   url: "https://yori-project.github.io",
   fallbackRelease: "v0.1.10",
   githubOrg: "https://github.com/yori-project",
@@ -82,24 +81,21 @@ export const REPOS: readonly RepoLink[] = [
     name: "yori",
     role: "Desktop App",
     description:
-      "Native GPU-rendered workspace built in Rust with wgpu and libghostty-vt. Sidebar, tabs, split panes, port chips, git diffs, and agent catalog.",
+      "The native macOS and Linux app — workspace, split panes, file tree, git diffs, and agent sidebar.",
     url: SITE.appRepo,
-    artifact: "Yori-macos-aarch64.zip",
   },
   {
     name: "yori-daemon",
-    role: "Per-Machine Daemon & CLI",
+    role: "Background Engine & CLI",
     description:
-      "Owns terminal holders, sessions, trust store, direct/relay QUIC networking, and yielding port forwards. Survives upgrades in place.",
+      "Keeps your terminals alive on each machine, handles port previews, and powers the yori CLI.",
     url: SITE.daemonRepo,
-    artifact: "yori (static Linux + macOS)",
   },
   {
     name: "yori-relay",
-    role: "Zero-Knowledge QUIC Relay",
+    role: "Encrypted Relay",
     description:
-      "Routes encrypted QUIC packets when NAT blocks a direct path. Never sees terminal output, keystrokes, or keys. Public multi-region or self-hostable.",
+      "Connects your machines anywhere in the world without ever seeing your screen or keystrokes.",
     url: SITE.relayRepo,
-    artifact: "ghcr.io/yori-project/yori-relay",
   },
 ];

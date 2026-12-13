@@ -5,109 +5,105 @@
 <section id="features" class="section">
   <div class="container">
     <div class="section-header-center" data-reveal>
-      <span class="eyebrow">Engineered from first principles</span>
-      <h2 class="section-heading">Built like a native tool.<br />Works like a network.</h2>
+      <span class="eyebrow">Designed for how you actually work</span>
+      <h2 class="section-heading">Always on.<br />Everywhere you work.</h2>
       <p class="section-sub">
-        Every piece of Yori is designed around one idea: your terminals belong to your machines,
-        never to a fragile window or SSH pipe.
+        Your terminals live on your machines — not inside a fragile window or SSH session that drops
+        the moment you close your lid.
       </p>
     </div>
 
     <div class="bento-grid">
       <article class="bento-card bento-wide" data-reveal>
-        <div class="bento-tag">Persistence</div>
-        <h3>Close the app. Upgrade the daemon. Lose nothing.</h3>
+        <div class="bento-tag">Always Running</div>
+        <h3>Close the app. Sleep your Mac. Lose nothing.</h3>
         <p>
-          Programs run inside lightweight per-machine holders that outlive the desktop app and even
-          daemon restarts. When you update Yori, the new daemon adopts every live terminal in place.
+          Every shell, dev server, and coding agent keeps running in the background — even when you
+          quit Yori, switch networks, or install an update. Open it again and pick up mid-sentence.
         </p>
         <div class="timeline" aria-hidden="true">
-          <div class="t-step"><span>App quits</span><small>Holders keep running</small></div>
-          <div class="t-step"><span>Wi-Fi drops</span><small>Auto-reconnects</small></div>
-          <div class="t-step"><span>Daemon upgrades</span><small>In-place handover</small></div>
+          <div class="t-step"><span>Close Yori</span><small>Work keeps running</small></div>
+          <div class="t-step"><span>Switch Wi-Fi</span><small>Reconnects instantly</small></div>
+          <div class="t-step"><span>Update app</span><small>Zero interruption</small></div>
           <div class="t-step is-lime">
-            <span>0 processes lost</span><small>Exact scrollback back</small>
+            <span>Right where you left it</span><small>Full scrollback intact</small>
           </div>
         </div>
       </article>
 
       <article class="bento-card" data-reveal>
-        <div class="bento-tag">Performance</div>
-        <h3>Pure Rust &amp; GPU. Zero Electron.</h3>
+        <div class="bento-tag">Native Feel</div>
+        <h3>Fast, crisp, and built from scratch.</h3>
         <p>
-          Rendered directly on the GPU with <code>wgpu</code> and powered by
-          <code>libghostty-vt</code> for spec-accurate colours, wide glyphs, and sub-frame input latency.
+          No Electron. No sluggish browser tabs. Instant launch, smooth scrolling, and sharp text
+          across macOS and Linux.
         </p>
         <div class="stat-row">
           <div>
-            <strong>wgpu</strong>
-            <span>Metal &amp; Vulkan</span>
+            <strong>Native</strong>
+            <span>Built in Rust</span>
           </div>
           <div>
-            <strong>Ghostty VT</strong>
-            <span>Terminal core</span>
+            <strong>GPU</strong>
+            <span>Silky 120 Hz</span>
           </div>
         </div>
       </article>
 
       <article class="bento-card" data-reveal>
-        <div class="bento-tag">Port Forwarding</div>
-        <h3>One click to localhost.</h3>
+        <div class="bento-tag">One-Click Previews</div>
+        <h3>Open any remote server in your browser.</h3>
         <p>
-          Listening dev servers surface as chips right in the pane bar and open in your browser over
-          a separate, yielding QUIC stream — while agent-harness internal ports stay hidden.
+          Running dev servers appear as clickable chips in your pane bar. One click opens them on
+          your Mac — with noisy internal ports kept out of sight.
         </p>
         <div class="chip-preview" aria-hidden="true">
           <span class="mini-chip is-accent">5173 → 5174 ↗</span>
           <span class="mini-chip">8080 ↗</span>
-          <span class="mini-chip is-muted">39739 hidden</span>
         </div>
       </article>
 
       <article class="bento-card bento-wide" data-reveal>
-        <div class="bento-tag">Global Connectivity</div>
-        <h3>Direct when close. Smart relays everywhere else.</h3>
+        <div class="bento-tag">Multi-Machine</div>
+        <h3>Your Mac and your servers, side by side.</h3>
         <p>
-          Yori connects directly over QUIC on your LAN or Tailscale mesh. Behind strict NAT, it
-          automatically probes hosted multi-region relays (Tokyo &amp; London) and picks the lowest
-          latency — or point any machine at your own self-hosted relay in Settings.
+          Put local panes right next to remote Linux machines in one window. Fast direct connections
+          at home, and automatic low-latency routing whenever you travel.
         </p>
         <div class="route-strip" aria-hidden="true">
           <div class="route-pill is-best">
             <span class="r-dot"></span>
-            <span>Direct QUIC</span>
-            <strong>14 ms</strong>
+            <span>Local network</span>
+            <strong>Direct</strong>
           </div>
           <div class="route-pill">
             <span class="r-dot r-amber"></span>
-            <span>London Relay</span>
-            <strong>21 ms</strong>
+            <span>Europe</span>
+            <strong>London</strong>
           </div>
           <div class="route-pill">
             <span class="r-dot r-blue"></span>
-            <span>Tokyo Relay</span>
-            <strong>18 ms</strong>
+            <span>Asia</span>
+            <strong>Tokyo</strong>
           </div>
         </div>
       </article>
 
       <article class="bento-card" data-reveal>
-        <div class="bento-tag">Live Multiplayer</div>
-        <h3>One driver. Explicit handover.</h3>
+        <div class="bento-tag">Live Sharing</div>
+        <h3>Pair in real time, without stepping on keys.</h3>
         <p>
-          Share a session with a 6-digit confirmation code. Everyone sees live output, only the
-          active driver can type, and encrypted session chat keeps discussion right next to the
-          shell.
+          Invite a teammate with a 6-digit code. Everyone watches live, one person drives at a time,
+          and encrypted chat sits right beside your terminal.
         </p>
       </article>
 
       <article class="bento-card bento-wide" data-reveal>
-        <div class="bento-tag">Files &amp; Git Built In</div>
-        <h3>Review diffs and stage hunks on any server.</h3>
+        <div class="bento-tag">Built-In Git &amp; Files</div>
+        <h3>Review diffs, stage hunks, and commit without leaving.</h3>
         <p>
-          Browse project trees, inspect syntax-highlighted diffs, and stage, unstage, or discard
-          files and hunks across your local Mac and remote Linux servers — no SSHFS mounts or sync
-          tools.
+          Browse files, switch between unified and side-by-side diffs, stage or discard individual
+          hunks, and commit — identically on local and remote projects.
         </p>
       </article>
     </div>
@@ -166,14 +162,6 @@
     font-size: 0.96rem;
     color: var(--text-muted);
     line-height: 1.58;
-  }
-
-  .bento-card code {
-    font-size: 0.85em;
-    padding: 2px 6px;
-    border-radius: 6px;
-    background: rgba(255, 255, 255, 0.06);
-    color: var(--text-secondary);
   }
 
   .timeline {
@@ -270,12 +258,6 @@
     color: var(--accent-lime);
   }
 
-  .mini-chip.is-muted {
-    color: var(--text-label);
-    text-decoration: line-through;
-    opacity: 0.65;
-  }
-
   .route-strip {
     margin-top: 14px;
     display: grid;
@@ -298,7 +280,7 @@
   .route-pill strong {
     margin-left: auto;
     font-family: var(--font-mono);
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     color: var(--text-primary);
   }
 
