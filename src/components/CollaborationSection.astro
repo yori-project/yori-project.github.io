@@ -1,0 +1,119 @@
+---
+import "../styles/collaboration.css";
+
+interface GlobePin {
+  readonly id: string;
+  readonly label: string;
+  readonly tone: "lime" | "blue";
+  readonly primary?: boolean;
+}
+
+const GLOBE_PINS: readonly GlobePin[] = [
+  { id: "sf", label: "San Francisco", tone: "lime" },
+  { id: "nyc", label: "New York", tone: "blue" },
+  { id: "sp", label: "São Paulo", tone: "lime" },
+  { id: "lon", label: "London", tone: "lime", primary: true },
+  { id: "dxb", label: "Dubai", tone: "blue" },
+  { id: "tok", label: "Tokyo", tone: "lime" },
+  { id: "sin", label: "Singapore", tone: "blue" },
+];
+---
+
+<section id="collaboration" class="section collab-section">
+  <div class="container">
+    <div class="collab-split" data-reveal>
+      <div class="collab-copy">
+        <h2 class="section-heading">Work in the same<br />terminal, together</h2>
+        <ul class="collab-highlights">
+          <li>
+            <span class="ch-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M16 11a4 4 0 1 0-8 0M4 20c.8-3.4 3.4-5 8-5s7.2 1.6 8 5"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"></path>
+              </svg>
+            </span>
+            <div>
+              <strong>Join with a 6-digit code</strong>
+              <p>
+                Invite a teammate anywhere in the world in seconds. Verified on both screens — no
+                accounts or SSH setup.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="ch-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M7 7h10l-3-3M17 17H7l3 3"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"></path>
+              </svg>
+            </span>
+            <div>
+              <strong>One person drives at a time</strong>
+              <p>
+                Everyone sees the live terminal at native speed. Pass keyboard control back and
+                forth in one click.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="ch-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M4 5h16v11H9l-5 4V5z"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"></path>
+              </svg>
+            </span>
+            <div>
+              <strong>End-to-end encrypted session chat</strong>
+              <p>
+                Built right beside your panes so you can debug, paste commands, and coordinate
+                agents without leaving Yori.
+              </p>
+            </div>
+          </li>
+        </ul>
+
+        <div class="collab-actions">
+          <button type="button" class="btn btn-secondary" data-try-pairing>
+            <span>Try Live Pairing in the demo</span>
+            <span aria-hidden="true">↑</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="collab-globe-stage" data-globe-stage>
+        <canvas
+          class="collab-globe-canvas"
+          data-yori-globe
+          aria-label="Interactive 3D globe showing Yori connections around the world"></canvas>
+        {
+          GLOBE_PINS.map((pin) => (
+            <div
+              class:list={["globe-pin", `is-${pin.tone}`, pin.primary && "is-primary"]}
+              data-globe-pin={pin.id}
+              title={pin.label}
+            >
+              <span class="globe-pin-badge">
+                <img
+                  src="/yori-mark.svg"
+                  width={pin.primary ? 18 : 14}
+                  height={pin.primary ? 18 : 14}
+                  alt=""
+                />
+              </span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

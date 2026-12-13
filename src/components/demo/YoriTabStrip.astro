@@ -1,0 +1,136 @@
+---
+import YoriIcon from "./YoriIcon.astro";
+---
+
+<header class="y-topbar">
+  <div class="y-tabbar-wrap">
+    <div class="y-tabbar" role="tablist" aria-label="Yori window tabs">
+      <div class="y-group-pill is-active-group" data-tab-group="acme-api">
+        <span class="y-group-name">acme-api</span>
+        <button
+          type="button"
+          class="y-tab is-active"
+          data-demo-tab-mirror="workspace"
+          data-group-of="acme-api"
+          title="acme-api · Claude Code & api-server"
+        >
+          <img src="/icons/claude-code.svg" width="13" height="13" alt="" />
+          <span class="y-tab-label">Claude Code</span>
+          <span class="y-tab-x" aria-hidden="true">×</span>
+        </button>
+        <button
+          type="button"
+          class="y-tab"
+          data-demo-tab-mirror="changes"
+          data-group-of="acme-api"
+          title="Changes & Diffs · feat/billing"
+        >
+          <YoriIcon name="branch" size={12} />
+          <span class="y-tab-label">Changes</span>
+          <span class="y-tab-x" aria-hidden="true">×</span>
+        </button>
+      </div>
+
+      <div class="y-group-pill" data-tab-group="session" data-dynamic-session-group hidden>
+        <span class="y-group-name" data-dynamic-session-group-name>acme-web</span>
+        <button
+          type="button"
+          class="y-tab"
+          data-demo-tab-mirror="session"
+          data-group-of="session"
+          data-dynamic-session-tab
+          title="Open session"
+        >
+          <span class="y-tab-ico" data-dynamic-session-icon>
+            <YoriIcon name="terminal" size={12} />
+          </span>
+          <span class="y-tab-label" data-dynamic-session-label>bash</span>
+          <span class="y-tab-x" data-close-dynamic-session aria-hidden="true">×</span>
+        </button>
+      </div>
+
+      <div class="y-group-pill" data-tab-group="files">
+        <span class="y-group-name">files</span>
+        <button
+          type="button"
+          class="y-tab"
+          data-demo-tab-mirror="viewer"
+          data-group-of="files"
+          data-files-tab
+          title="retry.ts · dev-box"
+        >
+          <YoriIcon name="file" size={13} />
+          <span class="y-tab-label" data-files-tab-label>retry.ts</span>
+          <span class="y-tab-x" aria-hidden="true">×</span>
+        </button>
+      </div>
+
+      <div class="y-group-pill is-solo" data-tab-group="agents">
+        <button
+          type="button"
+          class="y-tab"
+          data-demo-tab-mirror="agents"
+          data-group-of="agents"
+          title="Agents view"
+        >
+          <YoriIcon name="agents" size={14} />
+          <span class="y-tab-label">Agents</span>
+          <span class="y-tab-x" aria-hidden="true">×</span>
+        </button>
+      </div>
+
+      <button
+        type="button"
+        class="y-tab y-tab-plus"
+        data-toggle-newtab
+        title="New tab: a terminal or an agent"
+        aria-label="New tab menu"
+      >
+        +
+      </button>
+    </div>
+
+    <div class="y-newtab-menu" data-newtab-menu hidden role="menu" aria-label="New tab on dev-box">
+      <div class="y-nt-head">NEW TAB ON DEV-BOX</div>
+      <button
+        type="button"
+        class="y-nt-row is-active"
+        data-newtab-pick="workspace"
+        data-focus-pane="server"
+      >
+        <span class="y-nt-ico"><YoriIcon name="terminal" size={13} /></span>
+        <span class="y-nt-label">Terminal</span>
+        <kbd class="y-nt-key">⌘⇧T</kbd>
+      </button>
+      <button type="button" class="y-nt-row" data-newtab-pick="workspace" data-focus-pane="claude">
+        <img src="/icons/claude-code.svg" width="14" height="14" alt="" />
+        <span class="y-nt-label">Claude Code</span>
+        <kbd class="y-nt-num">1</kbd>
+      </button>
+      <button type="button" class="y-nt-row" data-newtab-session="acme-web-codex">
+        <img src="/icons/codex.png" width="14" height="14" alt="" />
+        <span class="y-nt-label">Codex</span>
+        <kbd class="y-nt-num">2</kbd>
+      </button>
+      <button type="button" class="y-nt-row" data-newtab-session="eval-bench-gemini">
+        <img src="/icons/gemini-cli.png" width="14" height="14" alt="" />
+        <span class="y-nt-label">Gemini CLI</span>
+        <kbd class="y-nt-num">3</kbd>
+      </button>
+      <button type="button" class="y-nt-row" data-newtab-pick="agents">
+        <img src="/icons/antigravity.png" width="14" height="14" alt="" />
+        <span class="y-nt-label">Antigravity</span>
+        <kbd class="y-nt-num">4</kbd>
+      </button>
+    </div>
+  </div>
+
+  <button type="button" class="y-search-pill" data-open-jump title="Jump anywhere">
+    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.4"></circle>
+      <path d="M10.5 10.5 13.5 13.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"
+      ></path>
+    </svg>
+    <kbd>⌘K</kbd>
+  </button>
+</header>

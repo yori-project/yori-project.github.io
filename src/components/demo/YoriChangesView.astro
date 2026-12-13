@@ -1,0 +1,172 @@
+---
+import { DEMO_DIFF_FILES, pairSideBySide } from "../../data/demoScenarios";
+import YoriIcon from "./YoriIcon.astro";
+---
+
+<div class="y-changes" data-demo-panel="changes" hidden>
+  <section class="yc-left">
+    <div class="yc-branch-row">
+      <span class="yc-branch-pill"><YoriIcon name="branch" size={13} /> feat/billing</span>
+      <span class="yc-pub-btn">Publish branch</span>
+    </div>
+
+    <div class="yc-seg" role="group" aria-label="Diff scope">
+      <button type="button" class="yc-seg-btn is-active" data-diff-scope="working"
+        >Uncommitted</button
+      >
+      <button type="button" class="yc-seg-btn" data-diff-scope="branch">Branch vs main</button>
+    </div>
+
+    <div class="yc-list-wrap">
+      <div class="yc-group">
+        <div class="yc-group-head">
+          <span>STAGED · <span data-staged-count>1</span></span>
+          <button type="button" class="yc-mini-act" data-unstage-all>Unstage all</button>
+        </div>
+        <div class="yc-file-list" data-staged-list>
+          {
+            DEMO_DIFF_FILES.map((file) => (
+              <div
+                class:list={["yc-file-row", file.id === "retry" && "is-selected"]}
+                data-file-row={file.id}
+                data-row-bucket="staged"
+                hidden={!file.initiallyStaged}
+              >
+                <button
+                  type="button"
+                  class="yc-check is-checked"
+                  data-toggle-stage={file.id}
+                  aria-label={`Unstage ${file.path}`}
+                >
+                  ✓
+                </button>
+                <button type="button" class="yc-file-btn" data-select-file={file.id}>
+                  <span class="yc-path">{file.path}</span>
+                  <span class="yc-stat">
+                    <em class="t-green">+{file.added}</em> <em class="t-red">−{file.removed}</em>
+                  </span>
+                </button>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="yc-group">
+        <div class="yc-group-head">
+          <span>NOT STAGED · <span data-unstaged-count>2</span></span>
+          <button type="button" class="yc-mini-act" data-stage-all>Stage all</button>
+        </div>
+        <div class="yc-file-list" data-unstaged-list>
+          {
+            DEMO_DIFF_FILES.map((file) => (
+              <div
+                class:list={["yc-file-row", file.id === "retry" && "is-selected"]}
+                data-file-row={file.id}
+                data-row-bucket="unstaged"
+                hidden={file.initiallyStaged}
+              >
+                <button
+                  type="button"
+                  class="yc-check"
+                  data-toggle-stage={file.id}
+                  aria-label={`Stage ${file.path}`}
+                />
+                <button type="button" class="yc-file-btn" data-select-file={file.id}>
+                  <span class="yc-path">{file.path}</span>
+                  <span class="yc-stat">
+                    <em class="t-green">+{file.added}</em> <em class="t-red">−{file.removed}</em>
+                  </span>
+                </button>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <form class="yc-commit-box" data-commit-form>
+      <label class="yc-commit-label" for="yori-demo-commit">Commit message</label>
+      <input
+        id="yori-demo-commit"
+        type="text"
+        class="yc-commit-input"
+        placeholder="What this commit does"
+        value="Add jittered backoff and idempotency keys"
+        data-commit-input
+      />
+      <button type="submit" class="yc-commit-btn" data-commit-btn>Commit 1 staged file</button>
+      <div class="yc-commit-status" data-commit-status hidden></div>
+    </form>
+  </section>
+
+  <section class="yc-right">
+    <div class="yc-diff-head">
+      <div class="yc-diff-title">
+        <span data-active-file-path>src/billing/retry.ts</span>
+        <span class="t-green" data-active-file-add>+21</span>
+        <span class="t-red" data-active-file-del>−5</span>
+      </div>
+      <div class="yc-diff-controls">
+        <div class="yc-seg is-compact">
+          <button type="button" class="yc-seg-btn is-active" data-diff-mode="unified"
+            >Unified</button
+          >
+          <button type="button" class="yc-seg-btn" data-diff-mode="split">Side by side</button>
+        </div>
+        <button type="button" class="yc-stage-file-btn" data-stage-active-file>Stage file</button>
+      </div>
+    </div>
+
+    <div class="yc-diff-body" data-diff-container>
+      {
+        DEMO_DIFF_FILES.map((file) => (
+          <div class="yc-file-diff" data-file-diff={file.id} hidden={file.id !== "retry"}>
+            <div class="yc-hunk-bar">
+              <span>{file.hunkHeader}</span>
+              <button type="button" class="yc-hunk-btn" data-stage-active-file>
+                Stage hunk
+              </button>
+            </div>
+            <div class="yc-lines" data-unified-lines>
+              {file.lines.map((line) =>
+                line.kind === "fold" ? (
+                  <div class="yc-line is-fold">{line.text}</div>
+                ) : (
+                  <div class:list={["yc-line", `is-${line.kind}`]}>
+                    <span class="yc-ln">{line.oldNum ?? ""}</span>
+                    <span class="yc-ln">{line.newNum ?? ""}</span>
+                    <span class="yc-sign">
+                      {line.kind === "add" ? "+" : line.kind === "del" ? "−" : " "}
+                    </span>
+                    <span class="yc-code">{line.text}</span>
+                  </div>
+                ),
+              )}
+            </div>
+            <div class="yc-split-lines" data-split-lines hidden>
+              {pairSideBySide(file.lines).map((row) =>
+                row.kind === "fold" ? (
+                  <div class="yc-line is-fold">{row.foldText}</div>
+                ) : (
+                  <div class="yc-sbs-row">
+                    <div class:list={["yc-sbs-cell", row.left && `is-${row.left.kind}`]}>
+                      <span class="yc-ln">{row.left?.num}</span>
+                      <span class="yc-sign">{row.left?.sign}</span>
+                      <span class="yc-code">{row.left?.text}</span>
+                    </div>
+                    <div class:list={["yc-sbs-cell", row.right && `is-${row.right.kind}`]}>
+                      <span class="yc-ln">{row.right?.num}</span>
+                      <span class="yc-sign">{row.right?.sign}</span>
+                      <span class="yc-code">{row.right?.text}</span>
+                    </div>
+                  </div>
+                ),
+              )}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</div>

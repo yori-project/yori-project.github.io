@@ -1,0 +1,283 @@
+---
+import YoriIcon from "./YoriIcon.astro";
+---
+
+<div class="y-split" data-demo-panel="workspace">
+  <section class="y-pane" data-pane-card="server">
+    <header class="y-panebar">
+      <div class="y-pb-left">
+        <span class="y-pb-icon">
+          <img src="/icons/python.png" width="14" height="14" alt="" />
+        </span>
+        <span class="y-dot is-running"></span>
+        <span class="y-pb-title">api-server</span>
+        <button type="button" class="y-pill" data-jump-view="changes">
+          <YoriIcon name="branch" size={11} /> feat/billing ▾
+        </button>
+        <button
+          type="button"
+          class="y-pill is-port is-forwarded"
+          data-port-toggle
+          title="Click to toggle port forwarding"
+        >
+          8080 → 8080 ↗
+        </button>
+      </div>
+      <div class="y-pb-capsule">
+        <button
+          type="button"
+          class="y-act"
+          data-toggle-chat
+          title="Session chat"
+          aria-label="Toggle session chat"
+        >
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path
+              d="M2.5 3.5h11v7.5H6.8L3.5 13.5V11h-1V3.5Z"
+              stroke="currentColor"
+              stroke-width="1.3"
+              stroke-linejoin="round"></path>
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="y-act"
+          data-open-share
+          title="Invite people"
+          aria-label="Share session"
+        >
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="6.5" cy="5.5" r="2.3" stroke="currentColor" stroke-width="1.3"></circle>
+            <path
+              d="M2.5 13c.5-2.2 2-3.2 4-3.2s3.5 1 4 3.2M12.5 5v4M10.5 7h4"
+              stroke="currentColor"
+              stroke-width="1.3"
+              stroke-linecap="round"></path>
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="y-act"
+          data-jump-view="viewer"
+          title="Open file viewer"
+          aria-label="Open file viewer"
+        >
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect
+              x="2.2"
+              y="2.5"
+              width="11.6"
+              height="11"
+              rx="2"
+              stroke="currentColor"
+              stroke-width="1.3"></rect>
+            <path d="M8 2.5v11" stroke="currentColor" stroke-width="1.3"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="y-term">
+      <div class="tl is-dim">$ pnpm dev</div>
+      <div class="tl">&nbsp;</div>
+      <div class="tl is-pre">
+        <span class="t-green t-bold"> ACME API v2.4.0</span>
+        <span class="t-dim">ready in 148 ms</span>
+      </div>
+      <div class="tl">&nbsp;</div>
+      <div class="tl is-pre">
+        <span class="t-green">→</span>
+        <span class="t-bold">Local:</span>
+        <span class="t-cyan">http://localhost:8080/</span>
+      </div>
+      <div class="tl is-pre">
+        <span class="t-green">→</span>
+        <span class="t-bold">Postgres:</span>
+        <span class="t-green">connected</span>
+        <span class="t-dim">(pool 8/16)</span>
+      </div>
+      <div class="tl">&nbsp;</div>
+      <div class="tl is-pre">
+        <span class="t-dim">15:41:02</span>
+        <span class="t-green">GET </span> /v1/health <span class="t-green">200</span>
+        <span class="t-dim">2ms</span>
+      </div>
+      <div class="tl is-pre">
+        <span class="t-dim">15:41:08</span>
+        <span class="t-blue">POST</span> /v1/invoices <span class="t-green">201</span>
+        <span class="t-dim">41ms</span>
+      </div>
+      <div class="tl is-pre">
+        <span class="t-dim">15:41:14</span>
+        <span class="t-green">GET </span> /v1/invoices/94 <span class="t-green">200</span>
+        <span class="t-dim">9ms</span>
+      </div>
+      <div class="tl is-pre">
+        <span class="t-dim">15:41:19</span>
+        <span class="t-amber">WARN</span> 429 retry 2/4 in 412ms
+      </div>
+      <div class="tl is-pre">
+        <span class="t-dim">15:41:20</span>
+        <span class="t-blue">POST</span> /v1/invoices <span class="t-green">201</span>
+        <span class="t-dim">38ms</span>
+        <span class="t-green">ok</span>
+      </div>
+      <div class="y-port-toast" data-port-toast hidden></div>
+    </div>
+  </section>
+
+  <section class="y-pane is-focused" data-pane-card="claude">
+    <header class="y-panebar">
+      <div class="y-pb-left">
+        <span class="y-pb-icon">
+          <img src="/icons/claude-code.svg" width="14" height="14" alt="" />
+        </span>
+        <span class="y-dot is-needs" data-claude-dot></span>
+        <span class="y-pb-title">Claude Code</span>
+        <button type="button" class="y-pill" data-jump-view="changes">
+          <YoriIcon name="branch" size={11} /> feat/billing ▾
+        </button>
+        <button
+          type="button"
+          class="y-pill is-diff"
+          data-jump-view="changes"
+          title="Open Changes & Diffs"
+        >
+          <span class="t-green">+65</span>
+          <span class="t-red">−24</span>
+        </button>
+      </div>
+      <div class="y-pb-right">
+        <div class="y-driver-pill" data-driver-pill hidden>
+          <span class="y-driver-dot is-maya" data-driver-dot></span>
+          <span class="y-driver-text" data-driver-text>maya drives</span>
+          <button type="button" class="y-driver-btn" data-toggle-driver>Take</button>
+        </div>
+        <div class="y-avatars" data-pane-avatars hidden aria-label="People in this session">
+          <span class="y-av is-maya" title="Maya · looking here">MR</span>
+          <span class="y-av is-sam is-away" title="Sam · in another tab">SK</span>
+        </div>
+        <div class="y-pb-capsule">
+          <button
+            type="button"
+            class="y-act is-chat-btn"
+            data-toggle-chat
+            title="Session chat"
+            aria-label="Toggle session chat"
+          >
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path
+                d="M2.5 3.5h11v7.5H6.8L3.5 13.5V11h-1V3.5Z"
+                stroke="currentColor"
+                stroke-width="1.3"
+                stroke-linejoin="round"></path>
+            </svg>
+            <span class="y-unread" data-chat-badge>2</span>
+          </button>
+          <button
+            type="button"
+            class="y-act"
+            data-open-share
+            title="Invite people"
+            aria-label="Share session"
+          >
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="6.5" cy="5.5" r="2.3" stroke="currentColor" stroke-width="1.3"></circle>
+              <path
+                d="M2.5 13c.5-2.2 2-3.2 4-3.2s3.5 1 4 3.2M12.5 5v4M10.5 7h4"
+                stroke="currentColor"
+                stroke-width="1.3"
+                stroke-linecap="round"></path>
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="y-act"
+            data-jump-view="changes"
+            title="View changes"
+            aria-label="View changes"
+          >
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect
+                x="2.2"
+                y="2.5"
+                width="11.6"
+                height="11"
+                rx="2"
+                stroke="currentColor"
+                stroke-width="1.3"></rect>
+              <path d="M8 2.5v11" stroke="currentColor" stroke-width="1.3"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="y-term">
+      <div class="tl">
+        <span class="t-coral t-bold">✻ Claude Code</span>
+        <span class="t-dim">v2.1 · claude-opus-4-6</span>
+      </div>
+      <div class="tl is-dim">~/projects/acme-api · feat/billing</div>
+      <div class="tl">&nbsp;</div>
+      <div class="tl">
+        <span class="t-bold">&gt;</span> Add exponential backoff with jitter to billing retries and idempotency
+        keys to invoice charges.
+      </div>
+      <div class="tl">&nbsp;</div>
+      <div class="tl">
+        <span class="t-green">●</span>
+        <span class="t-bold">Read</span>
+        <span class="t-dim">src/billing/retry.ts, invoices.ts</span>
+      </div>
+      <div class="tl">
+        <span class="t-green">●</span>
+        <span class="t-bold">Edit</span>
+        <span class="t-dim">src/billing/retry.ts (+21 -5)</span>
+      </div>
+      <div class="tl">
+        <span class="t-green">●</span>
+        <span class="t-bold">Edit</span>
+        <span class="t-dim">src/routes/invoices.ts (+24 -11)</span>
+      </div>
+      <div class="tl">
+        <span class="t-green">●</span>
+        <span class="t-bold">Edit</span>
+        <span class="t-dim">src/billing/retry.test.ts (+20 -8)</span>
+      </div>
+      <div class="tl">&nbsp;</div>
+      <div class="tl">
+        Updated <span class="t-cyan">withRetry</span> to cap backoff at 5s with ±25% jitter and fail fast
+        on <span class="t-amber">invalid_card</span>.
+      </div>
+      <div class="tl">&nbsp;</div>
+
+      <div class="y-prompt-box" data-claude-prompt>
+        <div class="tl">
+          <span class="t-amber t-bold">?</span>
+          <span class="t-bold">Run command:</span>
+          <span class="t-cyan">pnpm test -- billing</span>
+        </div>
+        <button type="button" class="y-approve-opt" data-approve-claude>
+          ❯ 1. Yes, allow once <span class="y-approve-hint">Click to approve</span>
+        </button>
+        <div class="tl is-dim">&nbsp;&nbsp;2. Yes, allow for this session</div>
+      </div>
+
+      <div class="y-approved-out" data-claude-approved hidden>
+        <div class="tl">
+          <span class="t-green">✓</span>
+          <span class="t-bold">pnpm test -- billing</span>
+          <span class="t-dim">14 passed (184ms)</span>
+        </div>
+        <div class="tl is-dim">
+          Ready for review — click <button
+            type="button"
+            class="y-inline-link"
+            data-jump-view="changes">+65 −24</button
+          > to inspect and commit.
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

@@ -2,7 +2,7 @@
 import { SITE } from "../data/site";
 ---
 
-<header class="nav">
+<header class="nav" data-site-nav>
   <div class="container nav-inner">
     <a href="#" class="brand" aria-label="Yori home">
       <img src="/yori-mark.svg" width="28" height="28" alt="" class="brand-mark" />
@@ -10,6 +10,7 @@ import { SITE } from "../data/site";
     </a>
 
     <nav class="nav-links" aria-label="Primary">
+      <a href="#collaboration">Collaboration</a>
       <a href="#features">Features</a>
       <a href="#agents">Agents</a>
       <a href="#security">Security</a>
@@ -41,21 +42,31 @@ import { SITE } from "../data/site";
     position: sticky;
     top: 0;
     z-index: 50;
+    background: transparent;
+    border-bottom: 1px solid transparent;
+    transition:
+      background 0.22s ease,
+      border-color 0.22s ease,
+      backdrop-filter 0.22s ease;
+  }
+
+  .nav.is-scrolled {
     backdrop-filter: blur(22px) saturate(160%);
     -webkit-backdrop-filter: blur(22px) saturate(160%);
-    background: rgba(9, 9, 11, 0.72);
-    border-bottom: 1px solid var(--border-subtle);
+    background: rgba(9, 9, 11, 0.78);
+    border-bottom-color: var(--border-subtle);
   }
 
   .nav-inner {
     height: 62px;
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    justify-content: space-between;
     gap: 20px;
   }
 
   .brand {
+    justify-self: start;
     display: inline-flex;
     align-items: center;
     gap: 10px;
@@ -72,6 +83,7 @@ import { SITE } from "../data/site";
   }
 
   .nav-links {
+    justify-self: center;
     display: flex;
     align-items: center;
     gap: 28px;
@@ -88,6 +100,7 @@ import { SITE } from "../data/site";
   }
 
   .nav-actions {
+    justify-self: end;
     display: flex;
     align-items: center;
     gap: 14px;
@@ -131,9 +144,22 @@ import { SITE } from "../data/site";
   }
 
   @media (max-width: 720px) {
+    .nav-inner {
+      grid-template-columns: 1fr auto;
+    }
+
     .nav-links,
     .nav-github span {
       display: none;
     }
   }
 </style>
+
+<script>
+  const nav = document.querySelector<HTMLElement>("[data-site-nav]");
+  const syncNav = (): void => {
+    nav?.classList.toggle("is-scrolled", window.scrollY > 12);
+  };
+  syncNav();
+  window.addEventListener("scroll", syncNav, { passive: true });
+</script>

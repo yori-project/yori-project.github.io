@@ -9,25 +9,23 @@ import WorkspaceDemo from "./WorkspaceDemo.astro";
     <div class="hero-copy">
       <a href={SITE.releasesUrl} target="_blank" rel="noreferrer" class="release-pill">
         <span class="release-dot"></span>
-        <span
-          >Yori <span data-latest-version>{SITE.fallbackRelease}</span> · Free &amp; open source</span
-        >
-        <span aria-hidden="true">→</span>
+        <span>Yori <span data-latest-version>{SITE.fallbackRelease}</span></span>
+        <span class="release-sep">·</span>
+        <span>macOS &amp; Linux</span>
       </a>
 
       <h1 class="hero-title">
-        Terminals that<br />
-        <span class="hero-accent">never die.</span>
+        Terminals that <span class="hero-accent">never die</span>
       </h1>
 
       <p class="hero-sub">
-        A fast, native workspace across every machine you own. Close your laptop, switch Wi-Fi, or
-        update Yori — your shells, dev servers, and coding agents stay right where you left them.
+        One fast native workspace across every machine you own. Shells, dev servers, and coding
+        agents keep running through sleep, Wi-Fi switches, and updates.
       </p>
 
       <div class="hero-actions">
         <a href="#install" class="btn btn-primary">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path
               d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.68-.83 1.14-1.99 1.01-3.15-.98.04-2.16.65-2.86 1.48-.62.72-1.17 1.9-1.02 3.03 1.09.08 2.2-.55 2.87-1.36Z"
             ></path>
@@ -35,14 +33,14 @@ import WorkspaceDemo from "./WorkspaceDemo.astro";
           <span>Download for macOS</span>
         </a>
         <a href={SITE.appRepo} target="_blank" rel="noreferrer" class="btn btn-secondary">
-          <span>View on GitHub</span>
+          <span>GitHub</span>
           <span aria-hidden="true">↗</span>
         </a>
       </div>
-
-      <p class="hero-meta">macOS Apple Silicon · Linux · Native Rust app · No account required</p>
     </div>
+  </div>
 
+  <div class="hero-showcase">
     <WorkspaceDemo />
   </div>
 </section>
@@ -50,20 +48,22 @@ import WorkspaceDemo from "./WorkspaceDemo.astro";
 <style>
   .hero {
     position: relative;
-    padding: clamp(56px, 8vw, 104px) 0 clamp(48px, 6vw, 84px);
-    overflow: hidden;
+    padding: clamp(48px, 6.5vw, 84px) 0 clamp(64px, 8vw, 108px);
+    overflow-x: clip;
   }
 
   .hero-glow {
     position: absolute;
-    top: -180px;
+    top: -160px;
     left: 50%;
     transform: translateX(-50%);
-    width: min(1080px, 120vw);
-    height: 540px;
-    background:
-      radial-gradient(ellipse 52% 55% at 50% 35%, rgba(215, 242, 90, 0.11), transparent 72%),
-      radial-gradient(ellipse 42% 45% at 30% 45%, rgba(242, 169, 59, 0.08), transparent 70%);
+    width: min(960px, 110vw);
+    height: 440px;
+    background: radial-gradient(
+      ellipse 52% 55% at 50% 35%,
+      rgba(215, 242, 90, 0.09),
+      transparent 72%
+    );
     pointer-events: none;
     z-index: 0;
   }
@@ -75,20 +75,20 @@ import WorkspaceDemo from "./WorkspaceDemo.astro";
     flex-direction: column;
     align-items: center;
     text-align: center;
-    margin-bottom: clamp(44px, 6vw, 68px);
+    margin-bottom: clamp(36px, 5vw, 56px);
   }
 
   .release-pill {
     display: inline-flex;
     align-items: center;
-    gap: 9px;
-    padding: 6px 14px;
+    gap: 8px;
+    padding: 5px 13px;
     border-radius: var(--radius-pill);
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid var(--border-pane);
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     color: var(--text-secondary);
-    margin-bottom: 28px;
+    margin-bottom: 24px;
     transition:
       border-color 0.2s ease,
       background 0.2s ease;
@@ -100,56 +100,51 @@ import WorkspaceDemo from "./WorkspaceDemo.astro";
   }
 
   .release-dot {
-    width: 7px;
-    height: 7px;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
     background: var(--state-running);
-    box-shadow: 0 0 10px var(--state-running);
+  }
+
+  .release-sep {
+    color: var(--text-label);
   }
 
   .hero-title {
     font-family: var(--font-display);
-    font-size: clamp(3rem, 7.6vw, 5.75rem);
+    font-size: clamp(2.5rem, 5.4vw, 4.3rem);
     font-weight: 800;
-    letter-spacing: -0.045em;
-    line-height: 0.98;
-    margin: 0 0 24px;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    margin: 0 0 20px;
     color: var(--text-primary);
   }
 
   .hero-accent {
-    background: linear-gradient(
-      110deg,
-      #f5f5f7 15%,
-      var(--accent-lime) 68%,
-      var(--accent-amber) 100%
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--accent-lime);
   }
 
   .hero-sub {
-    font-size: clamp(1.06rem, 1.8vw, 1.32rem);
+    font-size: clamp(1rem, 1.45vw, 1.16rem);
     color: var(--text-muted);
-    max-width: 640px;
-    margin: 0 0 34px;
-    line-height: 1.56;
+    max-width: 580px;
+    margin: 0 0 28px;
+    line-height: 1.58;
   }
 
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 14px;
-    margin-bottom: 22px;
+    gap: 12px;
   }
 
-  .hero-meta {
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
-    color: var(--text-label);
-    letter-spacing: 0.01em;
+  .hero-showcase {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 24px;
   }
 </style>

@@ -1,15 +1,30 @@
 ---
 import { DEMO_TABS } from "../data/demoScenarios";
-import WorkspaceSidebar from "./demo/WorkspaceSidebar.astro";
-import DemoPanes from "./demo/DemoPanes.astro";
-import "../styles/workspace-chrome.css";
-import "../styles/workspace-panes.css";
-import "../styles/workspace-changes.css";
+import YoriSidebar from "./demo/YoriSidebar.astro";
+import YoriTabStrip from "./demo/YoriTabStrip.astro";
+import YoriWorkspaceView from "./demo/YoriWorkspaceView.astro";
+import YoriSessionView from "./demo/YoriSessionView.astro";
+import YoriChangesView from "./demo/YoriChangesView.astro";
+import YoriAgentsView from "./demo/YoriAgentsView.astro";
+import YoriFileViewer from "./demo/YoriFileViewer.astro";
+import YoriChatPanel from "./demo/YoriChatPanel.astro";
+import YoriJumpPalette from "./demo/YoriJumpPalette.astro";
+import YoriShareModal from "./demo/YoriShareModal.astro";
+import "../styles/yori-window.css";
+import "../styles/yori-sidebar.css";
+import "../styles/yori-sidebar-tree.css";
+import "../styles/yori-workspace.css";
+import "../styles/yori-pairing.css";
+import "../styles/yori-changes.css";
+import "../styles/yori-diff.css";
+import "../styles/yori-panels.css";
+import "../styles/yori-chat.css";
+import "../styles/yori-overlays.css";
 ---
 
 <div class="demo-wrap">
   <div class="demo-controls">
-    <div class="demo-tabs" role="tablist" aria-label="Interactive Yori workspace views">
+    <div class="demo-tabs" role="tablist" aria-label="Interactive Yori views">
       {
         DEMO_TABS.map((tab, index) => (
           <button
@@ -18,39 +33,36 @@ import "../styles/workspace-changes.css";
             aria-selected={index === 0 ? "true" : "false"}
             class:list={["demo-tab", index === 0 && "is-active"]}
             data-demo-tab={tab.id}
-            data-demo-caption={tab.caption}
           >
             {tab.label}
           </button>
         ))
       }
     </div>
-    <p class="demo-caption" data-demo-caption>{DEMO_TABS[0].caption}</p>
   </div>
 
-  <div class="yori-window" aria-label="Interactive Yori desktop workspace preview">
-    <WorkspaceSidebar />
+  <div class="yori-frame-wrap">
+    <div class="yori-glow" aria-hidden="true"></div>
+    <div class="yori-window" data-yori-window aria-label="Interactive Yori desktop app">
+      <YoriSidebar />
 
-    <div class="yori-main">
-      <div class="yori-tabstrip" aria-hidden="true">
-        <div class="tab-pill is-active">
-          <img src="/icons/claude-code.svg" alt="" />
-          <span>api</span>
-          <span class="tab-badge">dev-box</span>
-        </div>
-        <div class="tab-pill">
-          <img src="/icons/antigravity.png" alt="" />
-          <span>website</span>
-          <span class="tab-badge">dev-box</span>
-        </div>
-        <div class="tab-pill">
-          <img src="/icons/codex.png" alt="" />
-          <span>web</span>
-          <span class="tab-badge">macbook-pro</span>
+      <div class="y-main">
+        <YoriTabStrip />
+
+        <div class="y-stage">
+          <div class="y-canvas">
+            <YoriWorkspaceView />
+            <YoriSessionView />
+            <YoriChangesView />
+            <YoriAgentsView />
+            <YoriFileViewer />
+          </div>
+          <YoriChatPanel />
         </div>
       </div>
 
-      <DemoPanes />
+      <YoriJumpPalette />
+      <YoriShareModal />
     </div>
   </div>
 </div>

@@ -1,0 +1,36 @@
+---
+import { DEMO_FILES } from "../../data/demoFiles";
+
+const initial = DEMO_FILES["retry.ts"];
+---
+
+<div class="y-viewer" data-demo-panel="viewer" hidden>
+  <header class="yv-head">
+    <div class="yv-title">
+      <span class="yv-file" data-viewer-name>{initial.name}</span>
+      <span class="yv-path" data-viewer-path>{initial.pathLabel}</span>
+    </div>
+    <div class="yv-meta">
+      <span data-viewer-lang>{initial.language}</span>
+      <span>read-only</span>
+      <button type="button" class="y-act" data-jump-view="workspace" aria-label="Close file viewer">
+        ×
+      </button>
+    </div>
+  </header>
+
+  <div class="yv-code" role="region" aria-label="File viewer source code" data-viewer-code>
+    {
+      initial.lines.map((tokens, index) => (
+        <div class="yv-line">
+          <span>{index + 1}</span>
+          <code>
+            {tokens.map((tok) =>
+              tok.cls ? <em class={`syn-${tok.cls}`}>{tok.text}</em> : tok.text,
+            )}
+          </code>
+        </div>
+      ))
+    }
+  </div>
+</div>

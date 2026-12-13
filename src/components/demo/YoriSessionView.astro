@@ -1,0 +1,58 @@
+---
+import YoriIcon from "./YoriIcon.astro";
+---
+
+<div class="y-split is-single" data-demo-panel="session" hidden>
+  <section class="y-pane is-focused">
+    <header class="y-panebar">
+      <div class="y-pb-left">
+        <span class="y-pb-icon" data-session-icon-slot>
+          <YoriIcon name="terminal" size={13} />
+        </span>
+        <span class="y-dot is-running" data-session-dot></span>
+        <span class="y-pb-title" data-session-title>acme-web · bash</span>
+        <span class="y-pill" data-session-branch hidden>
+          <YoriIcon name="branch" size={11} />
+          <span data-session-branch-name>main</span>
+        </span>
+        <span class="y-pill" data-session-machine>This machine</span>
+        <span class="y-pill is-port" data-session-badge hidden></span>
+      </div>
+      <div class="y-pb-capsule">
+        <button
+          type="button"
+          class="y-act"
+          data-toggle-chat
+          title="Session chat"
+          aria-label="Toggle session chat"
+        >
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path
+              d="M2.5 3.5h11v7.5H6.8L3.5 13.5V11h-1V3.5Z"
+              stroke="currentColor"
+              stroke-width="1.3"
+              stroke-linejoin="round"></path>
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="y-act"
+          data-open-share
+          title="Invite people"
+          aria-label="Share session"
+        >
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="6.5" cy="5.5" r="2.3" stroke="currentColor" stroke-width="1.3"></circle>
+            <path
+              d="M2.5 13c.5-2.2 2-3.2 4-3.2s3.5 1 4 3.2M12.5 5v4M10.5 7h4"
+              stroke="currentColor"
+              stroke-width="1.3"
+              stroke-linecap="round"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="y-term" data-session-lines></div>
+  </section>
+</div>

@@ -1,0 +1,43 @@
+---
+import YoriIcon from "./YoriIcon.astro";
+---
+
+<div class="ys-rail" data-sidebar-rail hidden aria-label="Collapsed sidebar rail">
+  <button
+    type="button"
+    class="ys-rail-logo"
+    data-toggle-sidebar
+    title="Expand sidebar"
+    aria-label="Expand sidebar"
+  >
+    y
+  </button>
+
+  <div class="ys-rail-machines">
+    <button type="button" class="ys-rail-chip" data-toggle-sidebar title="This machine">
+      <YoriIcon name="monitor" size={14} class="ys-m-icon" />
+    </button>
+    <button type="button" class="ys-rail-chip is-active" data-toggle-sidebar title="dev-box">
+      <YoriIcon name="server" size={14} class="ys-m-icon" />
+      <span>de</span>
+    </button>
+    <button type="button" class="ys-rail-chip" data-toggle-sidebar title="gpu-node">
+      <YoriIcon name="server" size={14} class="ys-m-icon" />
+      <span>gp</span>
+    </button>
+  </div>
+
+  <div class="ys-rail-foot">
+    <button
+      type="button"
+      class="ys-rail-chip is-urgent"
+      data-jump-view="agents"
+      title="Agents (3 active)"
+    >
+      <YoriIcon name="agents" size={14} />
+      <span>3</span>
+    </button>
+    <button type="button" class="ys-rail-chip" data-open-jump title="Add machine">+</button>
+    <button type="button" class="ys-rail-chip" data-open-jump title="Settings">⚙</button>
+  </div>
+</div>

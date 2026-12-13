@@ -1,0 +1,270 @@
+/* Exact sidebar indents, pin groups, pins, folder entries, hover actions, and 44px rail */
+.y-svg-ico {
+  display: block;
+  flex-shrink: 0;
+}
+
+.ys-group-body[hidden],
+.ys-pin-block[hidden],
+.ys-pin-files[hidden],
+.ys-folder-browser[hidden],
+.ys-tree-children[hidden],
+.ys-tree-node[hidden] {
+  display: none;
+}
+
+/* Pin Group Row (`ui/files/group_row.rs`: h=26px, indent=0, icon at +6, name at +26) */
+.ys-group-row {
+  width: 100%;
+  height: 26px;
+  padding: 0 6px;
+  margin-bottom: 1px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #d4d5d8;
+  font-family: var(--font-sans);
+  font-size: 0.81rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.ys-group-row:hover {
+  background: rgba(39, 41, 45, 0.8);
+  color: #f2f2ef;
+}
+
+.ys-group-ico {
+  width: 12px;
+  color: #8f9196;
+  display: grid;
+  place-items: center;
+}
+
+/* Pin Row (`ui/files/pin_row.rs`: h=26px, CHILD=12px when inside a group) */
+.ys-pin-row {
+  position: relative;
+  height: 26px;
+  margin-bottom: 1px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  padding-right: 4px;
+}
+
+.ys-pin-row.is-in-group {
+  margin-left: 12px;
+  width: calc(100% - 12px);
+}
+
+.ys-pin-row:hover {
+  background: rgba(39, 41, 45, 0.8);
+}
+
+.ys-pin-unpin {
+  width: 22px;
+  height: 22px;
+  margin-left: 1px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #8f9196;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.ys-pin-unpin:hover {
+  background: #27292d;
+  color: #f2f2ef;
+}
+
+.ys-pin-main {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 4px 0 3px;
+  border: 0;
+  background: transparent;
+  color: #d4d5d8;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  text-align: left;
+}
+
+.ys-pin-row:hover .ys-pin-main {
+  color: #f2f2ef;
+}
+
+/* Folder Tree Entry Row (`ui/files/entry_row.rs` & `tree_entry.rs`: h=26px, INDENT=12px, CHEVRON_ROOM=14px, ICON_ROOM=18px) */
+.ys-entry-row {
+  height: 26px;
+  margin-left: calc(var(--base-indent, 0px) + var(--depth, 0) * 12px);
+  width: calc(100% - var(--base-indent, 0px) - var(--depth, 0) * 12px);
+  margin-bottom: 1px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  padding-right: 4px;
+}
+
+.ys-entry-row:hover {
+  background: rgba(39, 41, 45, 0.6);
+}
+
+.ys-entry-main {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 4px 0 6px;
+  border: 0;
+  background: transparent;
+  color: #d4d5d8;
+  font-family: var(--font-sans);
+  font-size: 0.79rem;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  text-align: left;
+}
+
+.ys-entry-row:hover .ys-entry-main {
+  color: #f2f2ef;
+}
+
+.ys-chev-slot {
+  width: 14px;
+  height: 14px;
+  color: #8f9196;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: transform 0.14s ease;
+}
+
+.ys-chev-slot.is-open {
+  transform: rotate(90deg);
+}
+
+.ys-ico-slot {
+  width: 18px;
+  color: #8f9196;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.ys-entry-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Hover-only quick action buttons (`pin_row.rs` & `entry_row.rs`) */
+.ys-hover-acts {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  opacity: 0;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.ys-pin-row:hover .ys-hover-acts,
+.ys-entry-row:hover .ys-hover-acts,
+.ys-pin-row:focus-within .ys-hover-acts,
+.ys-entry-row:focus-within .ys-hover-acts {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ys-hover-btn {
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #b0b2b6;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.ys-hover-btn:hover {
+  background: #27292d;
+  color: #f2f2ef;
+}
+
+.ys-hover-btn.is-pinned {
+  color: #d7f25a;
+}
+
+/* 44px Collapsed Rail — exact match to ref-4-rail.png */
+.ys-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 4px;
+  height: 100%;
+  gap: 10px;
+}
+
+.ys-rail-logo {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 0;
+  background: var(--accent-lime);
+  color: var(--accent-lime-ink);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.ys-rail-machines,
+.ys-rail-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.ys-rail-foot {
+  margin-top: auto;
+}
+
+.ys-rail-chip {
+  width: 32px;
+  padding: 5px 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  cursor: pointer;
+}
+
+.ys-rail-chip:hover,
+.ys-rail-chip.is-active {
+  background: #1f2126;
+  color: var(--text-primary);
+}
+
+.ys-rail-chip.is-urgent {
+  background: rgba(255, 107, 107, 0.14);
+  color: #ff6b6b;
+}

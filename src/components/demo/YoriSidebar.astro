@@ -1,0 +1,213 @@
+---
+import YoriDevBoxPins from "./YoriDevBoxPins.astro";
+import YoriIcon from "./YoriIcon.astro";
+import YoriSidebarRail from "./YoriSidebarRail.astro";
+---
+
+<aside class="y-sidebar" data-yori-sidebar>
+  <div class="ys-full" data-sidebar-full>
+    <div class="ys-brand-row">
+      <div class="ys-brand">
+        <span class="ys-mark" aria-hidden="true">y</span>
+        <span class="ys-wordmark">yori</span>
+      </div>
+      <button
+        type="button"
+        class="ys-icon-btn"
+        data-toggle-sidebar
+        title="Collapse sidebar"
+        aria-label="Collapse sidebar"
+      >
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <rect x="2" y="2.5" width="12" height="11" rx="2" stroke="currentColor" stroke-width="1.3"
+          ></rect>
+          <path d="M6 2.5v11" stroke="currentColor" stroke-width="1.3"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="ys-machines">
+      <div class="ys-machine">
+        <div class="ys-machine-head">
+          <div class="ys-m-left">
+            <YoriIcon name="monitor" size={14} class="ys-m-icon" />
+            <span class="ys-m-name">This machine</span>
+            <span class="ys-star" aria-hidden="true">★</span>
+          </div>
+          <div class="ys-m-acts">
+            <button
+              type="button"
+              class="ys-mini-icon"
+              data-toggle-machine-folders="local"
+              title="Show or hide folders on This machine"
+              aria-label="Toggle folders on This machine"
+            >
+              <YoriIcon name="folder" size={12} />
+            </button>
+            <button
+              type="button"
+              class="ys-mini-icon"
+              data-open-session="home-local"
+              title="New terminal"
+              aria-label="New terminal on This machine"
+            >
+              <YoriIcon name="terminal" size={12} />
+            </button>
+          </div>
+        </div>
+        <div class="ys-folder-browser" data-machine-folders="local" hidden>
+          <div class="ys-entry-row" style="--depth: 0; --base-indent: 0px;">
+            <button type="button" class="ys-entry-main" data-open-file="notes.md">
+              <span class="ys-chev-slot"></span>
+              <span class="ys-ico-slot"><YoriIcon name="file" size={11} /></span>
+              <span class="ys-entry-name">notes.md</span>
+            </button>
+          </div>
+          <div class="ys-entry-row" style="--depth: 0; --base-indent: 0px;">
+            <button type="button" class="ys-entry-main" data-open-session="acme-web-local">
+              <span class="ys-chev-slot"><YoriIcon name="chevron" size={11} /></span>
+              <span class="ys-ico-slot"><YoriIcon name="folder" size={11} /></span>
+              <span class="ys-entry-name">projects</span>
+            </button>
+          </div>
+        </div>
+        <button type="button" class="ys-row" data-open-session="acme-web-local" data-sidebar-row>
+          <span class="ys-term-ico"><YoriIcon name="terminal" size={11} /></span>
+          <span>acme-web · bash</span>
+        </button>
+        <button type="button" class="ys-row" data-open-session="home-local" data-sidebar-row>
+          <span class="ys-term-ico"><YoriIcon name="terminal" size={11} /></span>
+          <span>home · bash</span>
+        </button>
+      </div>
+
+      <YoriDevBoxPins />
+
+      <div class="ys-machine">
+        <div class="ys-machine-head">
+          <div class="ys-m-left">
+            <YoriIcon name="server" size={14} class="ys-m-icon" />
+            <span class="ys-m-name">gpu-node</span>
+          </div>
+          <div class="ys-m-acts">
+            <button
+              type="button"
+              class="ys-mini-icon"
+              data-toggle-machine-folders="gpu-node"
+              title="Show or hide folders on gpu-node"
+              aria-label="Toggle folders on gpu-node"
+            >
+              <YoriIcon name="folder" size={12} />
+            </button>
+            <button
+              type="button"
+              class="ys-mini-icon"
+              data-open-session="eval-bench-gemini"
+              title="New terminal on gpu-node"
+              aria-label="New terminal on gpu-node"
+            >
+              <YoriIcon name="terminal" size={12} />
+            </button>
+          </div>
+        </div>
+        <div class="ys-folder-browser" data-machine-folders="gpu-node" hidden>
+          <div class="ys-entry-row" style="--depth: 0; --base-indent: 0px;">
+            <button type="button" class="ys-entry-main" data-open-file="bench.py">
+              <span class="ys-chev-slot"></span>
+              <span class="ys-ico-slot"><YoriIcon name="file" size={11} /></span>
+              <span class="ys-entry-name">bench.py</span>
+            </button>
+          </div>
+        </div>
+        <button type="button" class="ys-row" data-open-session="eval-bench-gemini" data-sidebar-row>
+          <img src="/icons/gemini-cli.png" width="13" height="13" alt="" />
+          <span>eval-bench · Gemini CLI</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="ys-agents">
+      <button type="button" class="ys-agents-title" data-jump-view="agents">AGENTS</button>
+
+      <div class="ys-ag-group" data-sidebar-needs-group>
+        <div class="ys-ag-label is-needs">! Needs you</div>
+        <button
+          type="button"
+          class="ys-ag-row is-highlight"
+          data-jump-view="workspace"
+          data-focus-pane="claude"
+        >
+          <img src="/icons/claude-code.svg" width="13" height="13" alt="" />
+          <span class="ys-ag-text" data-sidebar-claude-text>Approve running pnpm test…</span>
+        </button>
+      </div>
+
+      <div class="ys-ag-group">
+        <div class="ys-ag-label is-done">✓ Finished</div>
+        <button type="button" class="ys-ag-row" data-open-session="eval-bench-gemini">
+          <img src="/icons/gemini-cli.png" width="13" height="13" alt="" />
+          <span class="ys-ag-text">Run 420-prompt eval suite…</span>
+        </button>
+        <button
+          type="button"
+          class="ys-ag-row"
+          data-jump-view="workspace"
+          data-sidebar-claude-done
+          hidden
+        >
+          <img src="/icons/claude-code.svg" width="13" height="13" alt="" />
+          <span class="ys-ag-text">Billing retry tests passed</span>
+        </button>
+      </div>
+
+      <div class="ys-ag-group">
+        <div class="ys-ag-label is-work">⚡ Working</div>
+        <button type="button" class="ys-ag-row" data-open-session="acme-web-codex">
+          <img src="/icons/codex.png" width="13" height="13" alt="" />
+          <span class="ys-ag-text">Update checkout pricing…</span>
+          <span class="ys-ag-time">14s</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="ys-footer">
+      <div class="ys-user">
+        <span class="ys-avatar">AL</span>
+        <span class="ys-app-name">Yori</span>
+        <span class="ys-ver" data-latest-version>v0.1.10</span>
+      </div>
+      <div class="ys-foot-actions">
+        <button
+          type="button"
+          class="ys-icon-btn"
+          data-open-jump
+          title="Add a machine"
+          aria-label="Add a machine"
+        >
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+            ></path>
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="ys-icon-btn"
+          data-open-jump
+          title="Settings"
+          aria-label="Settings"
+        >
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="2.4" stroke="currentColor" stroke-width="1.3"></circle>
+            <path
+              d="M8 2v1.6M8 12.4V14M2 8h1.6M12.4 8H14M3.8 3.8l1.1 1.1M11.1 11.1l1.1 1.1M12.2 3.8l-1.1 1.1M4.9 11.1l-1.1 1.1"
+              stroke="currentColor"
+              stroke-width="1.3"
+              stroke-linecap="round"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <YoriSidebarRail />
+</aside>

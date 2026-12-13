@@ -1,0 +1,83 @@
+---
+import { INITIAL_CHAT } from "../../data/demoScenarios";
+---
+
+<aside class="y-chat" data-chat-panel hidden aria-label="Session chat">
+  <header class="ych-head">
+    <div>
+      <div class="ych-title">Chat · acme-api</div>
+      <div class="ych-sub">2 people · end-to-end encrypted</div>
+    </div>
+    <div class="ych-head-acts">
+      <button
+        type="button"
+        class="ych-icon-btn"
+        data-expand-chat
+        title="Expand chat"
+        aria-label="Expand chat"
+      >
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path
+            d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"
+            stroke="currentColor"
+            stroke-width="1.3"
+            stroke-linecap="round"
+            stroke-linejoin="round"></path>
+        </svg>
+      </button>
+      <button
+        type="button"
+        class="ych-icon-btn"
+        data-toggle-chat
+        title="Collapse chat"
+        aria-label="Close chat"
+      >
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <rect x="2" y="2.5" width="12" height="11" rx="2" stroke="currentColor" stroke-width="1.3"
+          ></rect>
+          <path d="M10 2.5v11" stroke="currentColor" stroke-width="1.3"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="ych-people-strip">
+    <div class="ych-people-left">
+      <span class="ych-av is-blue">M</span>
+      <span class="ych-av is-lime">A</span>
+      <span>Maya, you</span>
+    </div>
+    <span class="ych-devices">2 devices ›</span>
+  </div>
+
+  <div class="ych-feed" data-chat-feed>
+    {
+      INITIAL_CHAT.map((msg) => (
+        <div class:list={["ych-msg", msg.accent === "lime" && "is-yours"]}>
+          {msg.accent !== "lime" && <span class="ych-av is-blue">{msg.initials}</span>}
+          <div class="ych-bubble-col">
+            <div class="ych-meta">
+              <strong>{msg.accent === "lime" ? "you" : msg.sender}</strong>
+              <span>{msg.time}</span>
+            </div>
+            <div class="ych-bubble">{msg.text}</div>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+
+  <form class="ych-composer-wrap" data-chat-form>
+    <div class="ych-composer">
+      <input
+        type="text"
+        class="ych-input"
+        placeholder="Message acme-api…"
+        aria-label="Send a message in acme-api chat"
+        data-chat-input
+      />
+      <button type="submit" class="ych-send-circle" aria-label="Send message">↑</button>
+    </div>
+    <div class="ych-composer-hint">↵ send · ⇧↵ new line · end-to-end encrypted</div>
+  </form>
+</aside>

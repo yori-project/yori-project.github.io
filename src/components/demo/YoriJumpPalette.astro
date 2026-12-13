@@ -1,0 +1,90 @@
+---
+import YoriIcon from "./YoriIcon.astro";
+---
+
+<div class="y-jump-backdrop" data-jump-overlay hidden>
+  <div class="y-jump-card" role="dialog" aria-label="Jump anywhere">
+    <div class="y-jump-input-row">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.4"></circle>
+        <path
+          d="M10.5 10.5 13.5 13.5"
+          stroke="currentColor"
+          stroke-width="1.4"
+          stroke-linecap="round"></path>
+      </svg>
+      <input
+        type="text"
+        class="y-jump-input"
+        placeholder="Jump to a session, tab or command"
+        aria-label="Filter sessions, tabs, and commands"
+        data-jump-filter
+      />
+      <button type="button" class="y-jump-esc" data-close-jump aria-label="Close Jump anywhere">
+        esc
+      </button>
+    </div>
+
+    <div class="y-jump-section">SESSIONS AND TABS</div>
+    <div class="y-jump-list" data-jump-list>
+      <button type="button" class="y-jump-item is-selected" data-jump-cmd="workspace">
+        <span class="y-ji-left">
+          <span class="y-ji-ico"><YoriIcon name="terminal" size={12} /></span>
+          <span>acme-api</span>
+        </span>
+        <span class="y-ji-meta">session · dev-box</span>
+      </button>
+      <button type="button" class="y-jump-item" data-jump-cmd="changes">
+        <span class="y-ji-left">
+          <span class="y-ji-ico"><YoriIcon name="branch" size={12} /></span>
+          <span>Show changes · feat/billing</span>
+        </span>
+        <span class="y-ji-meta">in acme-api · dev-box</span>
+      </button>
+      <button type="button" class="y-jump-item" data-jump-cmd="agents">
+        <span class="y-ji-left">
+          <span class="y-ji-ico"><YoriIcon name="agents" size={13} /></span>
+          <span>Agents view</span>
+        </span>
+        <span class="y-ji-meta">3 active · 1 needs you</span>
+      </button>
+      <button type="button" class="y-jump-item" data-jump-cmd="viewer">
+        <span class="y-ji-left">
+          <span class="y-ji-ico"><YoriIcon name="file" size={12} /></span>
+          <span>retry.ts</span>
+        </span>
+        <span class="y-ji-meta">~/projects/acme-api/src/billing · dev-box</span>
+      </button>
+      <button type="button" class="y-jump-item" data-jump-cmd="chat">
+        <span class="y-ji-left"><span class="y-ji-ico">💬</span> <span>Chat · acme-api</span></span>
+        <span class="y-ji-meta">end-to-end encrypted</span>
+      </button>
+      <button type="button" class="y-jump-item" data-jump-cmd="share">
+        <span class="y-ji-left"><span class="y-ji-ico">⊕</span> <span>Share acme-api</span></span>
+        <span class="y-ji-meta">session · dev-box</span>
+      </button>
+      <button type="button" class="y-jump-item" data-jump-cmd="sidebar">
+        <span class="y-ji-left">
+          <span class="y-ji-ico">◧</span>
+          <span>Collapse or open sidebar</span>
+        </span>
+        <span class="y-ji-meta">window · ⌘⇧B</span>
+      </button>
+      <button type="button" class="y-jump-item" data-jump-cmd="workspace">
+        <span class="y-ji-left">
+          <span class="y-ji-ico"><YoriIcon name="server" size={12} /></span>
+          <span>dev-box</span>
+        </span>
+        <span class="y-ji-meta">machine · direct · 127.0.0.1 · &lt;1ms</span>
+      </button>
+    </div>
+
+    <footer class="y-jump-foot">
+      <div class="y-jf-hints">
+        <span><kbd>↑↓</kbd> move</span>
+        <span><kbd>↵</kbd> open</span>
+      </div>
+      <span data-jump-count>8 results</span>
+    </footer>
+  </div>
+</div>

@@ -1,320 +1,133 @@
 ---
+interface FeatureItem {
+  readonly title: string;
+  readonly body: string;
+  readonly path: string;
+}
 
+const FEATURES: readonly FeatureItem[] = [
+  {
+    title: "Survives sleep & updates",
+    body: "Quit Yori, close your Mac, or switch Wi-Fi. Every shell, server, and agent picks up mid-sentence.",
+    path: "M12 3a9 9 0 1 0 9 9M12 7v5l3 2",
+  },
+  {
+    title: "Every machine, one window",
+    body: "Put local panes right next to remote Linux boxes — direct on your LAN, encrypted relay on the road.",
+    path: "M3 5h18v11H3zM8 20h8M12 16v4",
+  },
+  {
+    title: "One-click port previews",
+    body: "Running dev servers appear in your pane bar. One click opens them locally over an encrypted tunnel.",
+    path: "M7 17L17 7M9 7h8v8",
+  },
+  {
+    title: "Built-in diffs & files",
+    body: "Browse files, switch unified or side-by-side diffs, stage hunks, and commit on any machine.",
+    path: "M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9c0 5-12 3-12 9",
+  },
+  {
+    title: "Jump anywhere with ⌘K",
+    body: "Switch sessions, tabs, machines, and files in a few keystrokes without touching your mouse.",
+    path: "M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.35-4.35",
+  },
+  {
+    title: "Native Rust speed",
+    body: "Built from scratch with GPU rendering — instant launch, sharp text, and smooth 120 Hz scrolling.",
+    path: "M13 2L4 14h7l-1 8 9-12h-7l1-8z",
+  },
+];
 ---
 
 <section id="features" class="section">
   <div class="container">
-    <div class="section-header-center" data-reveal>
-      <span class="eyebrow">Designed for how you actually work</span>
-      <h2 class="section-heading">Always on.<br />Everywhere you work.</h2>
-      <p class="section-sub">
-        Your terminals live on your machines — not inside a fragile window or SSH session that drops
-        the moment you close your lid.
-      </p>
+    <div class="section-header" data-reveal>
+      <h2 class="section-heading">Built for real work</h2>
     </div>
 
-    <div class="bento-grid">
-      <article class="bento-card bento-wide" data-reveal>
-        <div class="bento-tag">Always Running</div>
-        <h3>Close the app. Sleep your Mac. Lose nothing.</h3>
-        <p>
-          Every shell, dev server, and coding agent keeps running in the background — even when you
-          quit Yori, switch networks, or install an update. Open it again and pick up mid-sentence.
-        </p>
-        <div class="timeline" aria-hidden="true">
-          <div class="t-step"><span>Close Yori</span><small>Work keeps running</small></div>
-          <div class="t-step"><span>Switch Wi-Fi</span><small>Reconnects instantly</small></div>
-          <div class="t-step"><span>Update app</span><small>Zero interruption</small></div>
-          <div class="t-step is-lime">
-            <span>Right where you left it</span><small>Full scrollback intact</small>
-          </div>
-        </div>
-      </article>
-
-      <article class="bento-card" data-reveal>
-        <div class="bento-tag">Native Feel</div>
-        <h3>Fast, crisp, and built from scratch.</h3>
-        <p>
-          No Electron. No sluggish browser tabs. Instant launch, smooth scrolling, and sharp text
-          across macOS and Linux.
-        </p>
-        <div class="stat-row">
-          <div>
-            <strong>Native</strong>
-            <span>Built in Rust</span>
-          </div>
-          <div>
-            <strong>GPU</strong>
-            <span>Silky 120 Hz</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="bento-card" data-reveal>
-        <div class="bento-tag">One-Click Previews</div>
-        <h3>Open any remote server in your browser.</h3>
-        <p>
-          Running dev servers appear as clickable chips in your pane bar. One click opens them on
-          your Mac — with noisy internal ports kept out of sight.
-        </p>
-        <div class="chip-preview" aria-hidden="true">
-          <span class="mini-chip is-accent">5173 → 5174 ↗</span>
-          <span class="mini-chip">8080 ↗</span>
-        </div>
-      </article>
-
-      <article class="bento-card bento-wide" data-reveal>
-        <div class="bento-tag">Multi-Machine</div>
-        <h3>Your Mac and your servers, side by side.</h3>
-        <p>
-          Put local panes right next to remote Linux machines in one window. Fast direct connections
-          at home, and automatic low-latency routing whenever you travel.
-        </p>
-        <div class="route-strip" aria-hidden="true">
-          <div class="route-pill is-best">
-            <span class="r-dot"></span>
-            <span>Local network</span>
-            <strong>Direct</strong>
-          </div>
-          <div class="route-pill">
-            <span class="r-dot r-amber"></span>
-            <span>Europe</span>
-            <strong>London</strong>
-          </div>
-          <div class="route-pill">
-            <span class="r-dot r-blue"></span>
-            <span>Asia</span>
-            <strong>Tokyo</strong>
-          </div>
-        </div>
-      </article>
-
-      <article class="bento-card" data-reveal>
-        <div class="bento-tag">Live Sharing</div>
-        <h3>Pair in real time, without stepping on keys.</h3>
-        <p>
-          Invite a teammate with a 6-digit code. Everyone watches live, one person drives at a time,
-          and encrypted chat sits right beside your terminal.
-        </p>
-      </article>
-
-      <article class="bento-card bento-wide" data-reveal>
-        <div class="bento-tag">Built-In Git &amp; Files</div>
-        <h3>Review diffs, stage hunks, and commit without leaving.</h3>
-        <p>
-          Browse files, switch between unified and side-by-side diffs, stage or discard individual
-          hunks, and commit — identically on local and remote projects.
-        </p>
-      </article>
+    <div class="feature-grid">
+      {
+        FEATURES.map((item) => (
+          <article class="feature-card" data-reveal>
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path
+                  d={item.path}
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </article>
+        ))
+      }
     </div>
   </div>
 </section>
 
 <style>
-  .bento-grid {
+  .feature-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
+    gap: 14px;
   }
 
-  .bento-card {
-    background: linear-gradient(180deg, rgba(28, 29, 33, 0.92) 0%, rgba(22, 23, 25, 0.96) 100%);
+  .feature-card {
+    background: rgba(22, 23, 25, 0.72);
     border: 1px solid var(--border-pane);
-    border-radius: var(--radius-card);
-    padding: 30px;
+    border-radius: 20px;
+    padding: 26px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    transition:
-      border-color 0.25s ease,
-      transform 0.28s var(--ease-apple);
+    gap: 10px;
+    transition: border-color 0.2s ease;
   }
 
-  .bento-card:hover {
+  .feature-card:hover {
     border-color: var(--border-strong);
-    transform: translateY(-2px);
   }
 
-  .bento-wide {
-    grid-column: span 2;
+  .feature-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    color: var(--accent-lime);
+    display: inline-grid;
+    place-items: center;
+    margin-bottom: 4px;
   }
 
-  .bento-tag {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--accent-amber);
-  }
-
-  .bento-card h3 {
+  .feature-card h3 {
     font-family: var(--font-display);
-    font-size: clamp(1.28rem, 2vw, 1.56rem);
-    font-weight: 700;
-    letter-spacing: -0.028em;
-    line-height: 1.18;
-    margin: 0;
-    color: var(--text-primary);
-  }
-
-  .bento-card p {
-    margin: 0;
-    font-size: 0.96rem;
-    color: var(--text-muted);
-    line-height: 1.58;
-  }
-
-  .timeline {
-    margin-top: auto;
-    padding-top: 14px;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .t-step {
-    padding: 11px 12px;
-    border-radius: 12px;
-    background: var(--bg-pane);
-    border: 1px solid var(--border-pane);
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-
-  .t-step span {
-    font-family: var(--font-display);
-    font-size: 0.84rem;
+    font-size: 1.08rem;
     font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    margin: 0;
     color: var(--text-primary);
   }
 
-  .t-step small {
-    font-family: var(--font-mono);
-    font-size: 0.69rem;
-    color: var(--text-label);
-  }
-
-  .t-step.is-lime {
-    background: rgba(215, 242, 90, 0.12);
-    border-color: rgba(215, 242, 90, 0.38);
-  }
-
-  .t-step.is-lime span {
-    color: var(--accent-lime);
-  }
-
-  .stat-row {
-    margin-top: auto;
-    padding-top: 14px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-
-  .stat-row > div {
-    padding: 12px;
-    border-radius: 12px;
-    background: var(--bg-pane);
-    border: 1px solid var(--border-pane);
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .stat-row strong {
-    font-family: var(--font-display);
-    font-size: 1rem;
-    color: var(--accent-lime);
-  }
-
-  .stat-row span {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--text-label);
-  }
-
-  .chip-preview {
-    margin-top: auto;
-    padding-top: 14px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .mini-chip {
-    padding: 6px 11px;
-    border-radius: var(--radius-pill);
-    background: var(--bg-pane);
-    border: 1px solid var(--border-pane);
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
-    color: var(--text-secondary);
-  }
-
-  .mini-chip.is-accent {
-    background: rgba(215, 242, 90, 0.12);
-    border-color: rgba(215, 242, 90, 0.4);
-    color: var(--accent-lime);
-  }
-
-  .route-strip {
-    margin-top: 14px;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .route-pill {
-    padding: 12px 14px;
-    border-radius: 12px;
-    background: var(--bg-pane);
-    border: 1px solid var(--border-pane);
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    font-size: 0.84rem;
-    color: var(--text-secondary);
-  }
-
-  .route-pill strong {
-    margin-left: auto;
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
-    color: var(--text-primary);
-  }
-
-  .route-pill.is-best {
-    border-color: rgba(76, 195, 138, 0.45);
-    background: rgba(76, 195, 138, 0.08);
-  }
-
-  .r-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--state-running);
-    flex-shrink: 0;
-  }
-
-  .r-amber {
-    background: var(--accent-amber);
-  }
-  .r-blue {
-    background: var(--state-driver);
+  .feature-card p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.56;
   }
 
   @media (max-width: 900px) {
-    .bento-grid {
-      grid-template-columns: 1fr;
-    }
-    .bento-wide {
-      grid-column: span 1;
-    }
-    .timeline {
+    .feature-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .route-strip {
+  }
+
+  @media (max-width: 600px) {
+    .feature-grid {
       grid-template-columns: 1fr;
     }
   }

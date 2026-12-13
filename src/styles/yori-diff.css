@@ -1,0 +1,163 @@
+/* Changes & Diffs right diff card and aligned Side-by-Side rows */
+.yc-right {
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  background: rgba(242, 242, 239, 0.035);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.yc-diff-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  height: 44px;
+  padding: 0 12px 0 16px;
+  border-bottom: 1px solid #2a2c30;
+}
+
+.yc-diff-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: #f2f2ef;
+}
+
+.yc-diff-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.yc-stage-file-btn {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 16px;
+  border: 0;
+  background: rgba(242, 242, 239, 0.1);
+  color: #f2f2ef;
+  font-size: 0.74rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.yc-stage-file-btn:hover {
+  background: #27292d;
+}
+
+.yc-diff-body {
+  flex: 1;
+  padding: 10px 12px;
+  overflow: auto;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.yc-file-diff {
+  border-radius: 10px;
+  background: #1b1c1f;
+  overflow: hidden;
+  padding-bottom: 6px;
+}
+
+.yc-file-diff[hidden],
+.yc-split-lines[hidden],
+.yc-lines[hidden] {
+  display: none;
+}
+
+.yc-hunk-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 32px;
+  padding: 0 12px;
+  background: #202125;
+  color: #8f9196;
+  margin-bottom: 4px;
+}
+
+.yc-hunk-btn {
+  height: 22px;
+  padding: 0 10px;
+  border-radius: 11px;
+  border: 0;
+  background: rgba(242, 242, 239, 0.1);
+  color: #d4d5d8;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.yc-hunk-btn:hover {
+  background: #27292d;
+  color: #f2f2ef;
+}
+
+.yc-line {
+  display: grid;
+  grid-template-columns: 30px 30px 16px minmax(0, 1fr);
+  padding: 0 12px;
+  line-height: 20px;
+  color: #d4d5d8;
+}
+
+.yc-line.is-add,
+.yc-sbs-cell.is-add {
+  background: #10261b;
+  color: #b5f0cf;
+}
+
+.yc-line.is-add .yc-ln,
+.yc-sbs-cell.is-add .yc-ln {
+  color: #4f8a6b;
+}
+
+.yc-line.is-del,
+.yc-sbs-cell.is-del {
+  background: #2a1416;
+  color: #ffb3b3;
+}
+
+.yc-line.is-del .yc-ln,
+.yc-sbs-cell.is-del .yc-ln {
+  color: #8a5a5e;
+}
+
+.yc-line.is-fold {
+  display: block;
+  padding: 4px 14px;
+  color: #8f9196;
+}
+
+.yc-ln {
+  color: #5c6470;
+  user-select: none;
+}
+
+.yc-code {
+  white-space: pre;
+}
+
+.yc-sbs-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.yc-sbs-cell {
+  display: grid;
+  grid-template-columns: 30px 14px minmax(0, 1fr);
+  padding: 0 10px;
+  line-height: 20px;
+  overflow: hidden;
+  border-right: 1px solid #27292d;
+}
+
+.yc-sbs-cell.is-empty {
+  background: rgba(22, 23, 25, 0.35);
+}

@@ -1,0 +1,161 @@
+---
+import YoriIcon from "./demo/YoriIcon.astro";
+import "../styles/machines.css";
+---
+
+<section id="machines" class="section machines-section">
+  <div class="container">
+    <div class="machines-split" data-reveal>
+      <div class="machines-visual">
+        <div class="mv-card">
+          <div class="mv-head">
+            <span class="mv-title">Connected machines</span>
+          </div>
+
+          <div class="mv-list">
+            <div class="mv-row">
+              <div class="mv-row-top">
+                <span class="mv-ico"><YoriIcon name="monitor" size={16} /></span>
+                <div class="mv-meta">
+                  <strong>This machine</strong>
+                  <span>macOS · 2 sessions</span>
+                </div>
+                <span class="mv-stat is-green">Local</span>
+              </div>
+            </div>
+
+            <div class="mv-row is-highlight">
+              <div class="mv-row-top">
+                <span class="mv-ico"><YoriIcon name="server" size={16} /></span>
+                <div class="mv-meta">
+                  <strong>dev-box</strong>
+                  <span>Direct LAN · 2 listening ports</span>
+                </div>
+                <span class="mv-stat is-lime">&lt;1 ms</span>
+              </div>
+              <div class="mv-ports">
+                <button
+                  type="button"
+                  class="mv-port is-active"
+                  data-mv-port="8080"
+                  aria-pressed="true"
+                >
+                  <span class="mv-port-dot"></span>
+                  <span>8080 → localhost:8080 ↗</span>
+                </button>
+                <button type="button" class="mv-port" data-mv-port="5173" aria-pressed="false">
+                  <span class="mv-port-dot"></span>
+                  <span>5173 ↗</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="mv-row">
+              <div class="mv-row-top">
+                <span class="mv-ico"><YoriIcon name="server" size={16} /></span>
+                <div class="mv-meta">
+                  <strong>gpu-node</strong>
+                  <span>Encrypted relay · London</span>
+                </div>
+                <span class="mv-stat is-blue">18 ms</span>
+              </div>
+              <div class="mv-ports">
+                <button
+                  type="button"
+                  class="mv-port is-active"
+                  data-mv-port="6006"
+                  aria-pressed="true"
+                >
+                  <span class="mv-port-dot"></span>
+                  <span>6006 → localhost:6006 ↗</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mv-foot">
+            <code>yori pair --anywhere</code>
+            <span>No SSH · No VPN</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="machines-copy">
+        <h2 class="section-heading">Local Feel<br />Remote Machines</h2>
+        <ul class="collab-highlights">
+          <li>
+            <span class="ch-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"></path>
+              </svg>
+            </span>
+            <div>
+              <strong>Direct at home, fast on the road</strong>
+              <p>
+                Talks directly over your LAN at sub-millisecond latency, and switches automatically
+                to the nearest encrypted relay when you travel.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="ch-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M7 17L17 7M9 7h8v8"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"></path>
+              </svg>
+            </span>
+            <div>
+              <strong>One-click port previews</strong>
+              <p>
+                Remote dev servers appear as clickable chips in your pane bar. One click opens them
+                on <code>localhost</code> over an encrypted tunnel.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="ch-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M3 7h6l2 2h10v10H3z"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"></path>
+              </svg>
+            </span>
+            <div>
+              <strong>Same native workspace everywhere</strong>
+              <p>
+                Browse files, review side-by-side diffs, and run coding agents on remote Linux
+                machines identically to local folders.
+              </p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  for (const btn of document.querySelectorAll<HTMLButtonElement>("[data-mv-port]")) {
+    btn.addEventListener("click", () => {
+      const port = btn.dataset.mvPort;
+      if (!port) return;
+      const active = btn.classList.toggle("is-active");
+      btn.setAttribute("aria-pressed", String(active));
+      const label = btn.querySelector<HTMLElement>("span:last-child");
+      if (label) {
+        label.textContent = active ? `${port} → localhost:${port} ↗` : `${port} ↗`;
+      }
+    });
+  }
+</script>

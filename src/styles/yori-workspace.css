@@ -1,0 +1,306 @@
+/* Workspace split panes — exact spec from `ui/panebar.rs` & `themes/yori-dark.toml` */
+.y-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  min-height: 0;
+}
+
+.y-split.is-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.y-pane {
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  background: #1b1c1f;
+  border: 1px solid #2a2c30;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.y-pane.is-focused {
+  border-color: rgba(215, 242, 90, 0.8);
+}
+
+.y-panebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 40px;
+  padding: 0 8px 0 10px;
+  border-bottom: 1px solid #232528;
+  background: #1b1c1f;
+  flex-shrink: 0;
+}
+
+.y-pb-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* When Chat drawer narrows split panes, hide secondary port/diff pills just like real Yori */
+.y-stage:has(.y-chat:not([hidden])) .y-pill.is-port,
+.y-stage:has(.y-chat:not([hidden])) .y-pill.is-diff {
+  display: none;
+}
+
+.y-pb-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: rgba(242, 242, 239, 0.055);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  flex-shrink: 0;
+}
+
+.y-pb-icon.is-py {
+  color: #63b3ed;
+  font-weight: 700;
+}
+
+.y-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.y-dot.is-running {
+  background: #4c8a6c;
+}
+.y-dot.is-needs {
+  background: #9d5a5a;
+}
+.y-dot.is-working {
+  background: #a3b84a;
+}
+.y-dot.is-finished {
+  background: #4cc38a;
+}
+
+.y-pb-title {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #f2f2ef;
+  white-space: nowrap;
+}
+
+.y-pill {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 13px;
+  border: 0;
+  background: rgba(242, 242, 239, 0.055);
+  color: #d4d5d8;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.y-pill[hidden] {
+  display: none;
+}
+
+.y-pill.is-diff {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
+.y-pill:hover {
+  background: rgba(242, 242, 239, 0.11);
+  color: #f2f2ef;
+}
+
+.y-pill.is-port.is-forwarded {
+  background: rgba(215, 242, 90, 0.12);
+  color: #d7f25a;
+}
+
+/* Right action capsule (`panebar/actions.rs`): 30px track, 15px radius */
+.y-pb-capsule {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 30px;
+  padding: 2px;
+  border-radius: 15px;
+  background: rgba(242, 242, 239, 0.035);
+  flex-shrink: 0;
+}
+
+.y-act {
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+  border-radius: 13px;
+  border: 0;
+  background: transparent;
+  color: #8f9196;
+  font-size: 0.76rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.y-act:hover {
+  background: rgba(242, 242, 239, 0.12);
+  color: #f2f2ef;
+}
+
+.y-unread {
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 600;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: #d7f25a;
+  color: #111407;
+  display: inline-grid;
+  place-items: center;
+}
+
+.y-unread[hidden] {
+  display: none;
+}
+
+.y-term {
+  padding: 12px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.81rem;
+  line-height: 1.62;
+  color: #e6e6e3;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.tl {
+  white-space: normal;
+  word-break: break-word;
+}
+
+.tl.is-pre {
+  white-space: pre;
+}
+
+.tl.is-dim,
+.t-dim {
+  color: #7c828f;
+}
+
+.t-bold {
+  font-weight: 700;
+}
+.t-green {
+  color: #5e8c74;
+}
+.y-term .t-green {
+  color: #4cc38a;
+}
+.t-red {
+  color: #9a6a6a;
+}
+.y-term .t-red {
+  color: #ff8a8a;
+}
+.t-cyan {
+  color: #56c2c7;
+}
+.t-blue {
+  color: #8ac2ff;
+}
+.t-amber {
+  color: #f2a93b;
+}
+.t-coral {
+  color: #e67e5e;
+}
+
+.y-approve-opt {
+  margin: 4px 0;
+  padding: 5px 9px;
+  border-radius: 7px;
+  border: 1px solid rgba(76, 195, 138, 0.45);
+  background: rgba(76, 195, 138, 0.12);
+  color: #4cc38a;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.y-approve-opt:hover {
+  background: rgba(76, 195, 138, 0.22);
+}
+
+.y-approve-hint {
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.08);
+  color: #d6f5e6;
+}
+
+.y-inline-link {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: #d7f25a;
+  font-family: var(--font-mono);
+  font-size: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.y-port-toast {
+  margin-top: 12px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: rgba(215, 242, 90, 0.1);
+  border: 1px solid rgba(215, 242, 90, 0.35);
+  color: #d7f25a;
+  font-size: 0.74rem;
+}
+
+.y-copy-code {
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid #36383d;
+  background: #27292d;
+  color: #f2f2ef;
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+
+.y-copy-code:hover {
+  border-color: #d7f25a;
+  color: #d7f25a;
+}
+
+@media (max-width: 920px) {
+  .y-split {
+    grid-template-columns: 1fr;
+  }
+}

@@ -4,40 +4,19 @@ import { REPOS } from "../data/site";
 
 <section id="security" class="section security-section">
   <div class="container">
-    <div class="section-header-center" data-reveal>
-      <span class="eyebrow">Private by design</span>
-      <h2 class="section-heading">Your machines. Your keys.<br />No cloud account needed.</h2>
-      <p class="section-sub">
-        Yori connects your devices directly with end-to-end encryption. Nothing is ever stored in
-        the cloud, and no relay can read a single keystroke.
-      </p>
-    </div>
-
-    <div class="pillars" data-reveal>
-      <div class="pillar">
-        <div class="pillar-num">01</div>
-        <h3>End-to-end encrypted</h3>
-        <p>
-          Every terminal, file, and chat message is encrypted directly between your paired devices.
-          Even when routed through a relay, no server can ever see your screen.
+    <div class="security-top" data-reveal>
+      <div>
+        <h2 class="section-heading">Private by design</h2>
+        <p class="section-sub">
+          End-to-end encrypted between your paired devices. No cloud account, no servers reading
+          your screen, and 100% open source.
         </p>
       </div>
-      <div class="pillar">
-        <div class="pillar-num">02</div>
-        <h3>Verified on both screens</h3>
-        <p>
-          Adding a device or inviting a teammate is confirmed by matching a 6-digit code you both
-          see — no accounts, passwords, or third-party trust required.
-        </p>
-      </div>
-      <div class="pillar">
-        <div class="pillar-num">03</div>
-        <h3>Open source &amp; verifiable</h3>
-        <p>
-          Every release is cryptographically signed, every line is open source under MIT /
-          Apache-2.0, and you can even run your own private relay.
-        </p>
-      </div>
+      <ul class="security-points">
+        <li>End-to-end encrypted terminals, files &amp; chat</li>
+        <li>6-digit device &amp; teammate verification</li>
+        <li>Signed releases under MIT / Apache-2.0</li>
+      </ul>
     </div>
 
     <div class="repos-grid" data-reveal>
@@ -50,7 +29,6 @@ import { REPOS } from "../data/site";
                 ↗
               </span>
             </div>
-            <div class="repo-role">{repo.role}</div>
             <p>{repo.description}</p>
           </a>
         ))
@@ -60,68 +38,59 @@ import { REPOS } from "../data/site";
 </section>
 
 <style>
-  .security-section {
-    border-top: 1px solid var(--border-subtle);
-  }
-
-  .pillars {
+  .security-top {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-    margin-bottom: 28px;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: end;
+    margin-bottom: 36px;
   }
 
-  .pillar {
-    background: var(--bg-card);
-    border: 1px solid var(--border-pane);
-    border-radius: 20px;
-    padding: 28px;
-  }
-
-  .pillar-num {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    color: var(--accent-lime);
-    margin-bottom: 12px;
-  }
-
-  .pillar h3 {
-    font-family: var(--font-display);
-    font-size: 1.2rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    margin: 0 0 10px;
-  }
-
-  .pillar p {
+  .security-points {
+    list-style: none;
     margin: 0;
-    font-size: 0.93rem;
-    color: var(--text-muted);
-    line-height: 1.58;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+  }
+
+  .security-points li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .security-points li::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-lime);
+    flex-shrink: 0;
   }
 
   .repos-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
+    gap: 14px;
   }
 
   .repo-card {
-    background: var(--bg-pane);
+    background: rgba(22, 23, 25, 0.72);
     border: 1px solid var(--border-pane);
-    border-radius: 20px;
-    padding: 24px;
+    border-radius: 18px;
+    padding: 22px;
     display: flex;
     flex-direction: column;
     gap: 8px;
-    transition:
-      border-color 0.22s ease,
-      transform 0.24s var(--ease-apple);
+    transition: border-color 0.2s ease;
   }
 
   .repo-card:hover {
-    border-color: rgba(215, 242, 90, 0.45);
-    transform: translateY(-2px);
+    border-color: rgba(215, 242, 90, 0.42);
   }
 
   .repo-head {
@@ -137,22 +106,15 @@ import { REPOS } from "../data/site";
     color: var(--accent-lime);
   }
 
-  .repo-role {
-    font-family: var(--font-display);
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: var(--accent-amber);
-  }
-
   .repo-card p {
     margin: 0;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     color: var(--text-muted);
-    line-height: 1.55;
+    line-height: 1.54;
   }
 
-  @media (max-width: 900px) {
-    .pillars,
+  @media (max-width: 860px) {
+    .security-top,
     .repos-grid {
       grid-template-columns: 1fr;
     }

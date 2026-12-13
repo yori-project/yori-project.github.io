@@ -1,0 +1,128 @@
+---
+
+---
+
+<div class="y-agents-view" data-demo-panel="agents" hidden>
+  <header class="ya-head">
+    <div>
+      <h3>Agents</h3>
+      <p>Every agent on your machines and in sessions shared with you, most urgent first.</p>
+    </div>
+    <div class="ya-controls">
+      <div class="ya-seg-box">
+        <button type="button" class="ya-seg-btn is-active" data-agents-sort="urgency">
+          By urgency
+        </button>
+        <button type="button" class="ya-seg-btn" data-agents-sort="machine">By machine</button>
+      </div>
+      <div class="ya-seg-box">
+        <button type="button" class="ya-seg-btn" data-agents-mine aria-pressed="false">
+          <span class="ya-mine-box" data-mine-check></span>
+          <span>Mine only</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="ya-groups" data-agents-groups="urgency">
+    <div class="ya-group" data-agents-needs-group>
+      <div class="ya-label is-needs">NEEDS YOU · 1</div>
+      <div class="ya-card">
+        <span class="y-dot is-needs"></span>
+        <img src="/icons/claude-code.svg" width="18" height="18" alt="" />
+        <div class="ya-card-text">
+          <strong>Approve running pnpm test -- billing?</strong>
+          <span>acme-api · dev-box</span>
+        </div>
+        <span class="ya-meta">started by you · you drive</span>
+        <span class="ya-age">&lt;1m</span>
+        <button type="button" class="ya-btn" data-jump-view="workspace" data-focus-pane="claude">
+          Answer
+        </button>
+      </div>
+    </div>
+
+    <div class="ya-group">
+      <div class="ya-label is-done">FINISHED · <span data-agents-done-count>1</span></div>
+      <div class="ya-card">
+        <span class="y-dot is-running"></span>
+        <img src="/icons/gemini-cli.png" width="18" height="18" alt="" />
+        <div class="ya-card-text">
+          <strong>Run 420-prompt eval suite on v2.4</strong>
+          <span>eval-bench · gpu-node</span>
+        </div>
+        <span class="ya-meta">started by you</span>
+        <span class="ya-age">&lt;1m</span>
+        <button type="button" class="ya-btn" data-open-session="eval-bench-gemini">Review</button>
+      </div>
+      <div class="ya-card" data-agents-claude-done hidden>
+        <span class="y-dot is-running"></span>
+        <img src="/icons/claude-code.svg" width="18" height="18" alt="" />
+        <div class="ya-card-text">
+          <strong>Billing retry tests passed (14/14)</strong>
+          <span>acme-api · dev-box</span>
+        </div>
+        <span class="ya-meta">started by you</span>
+        <span class="ya-age">just now</span>
+        <button type="button" class="ya-btn" data-jump-view="changes">Review diff</button>
+      </div>
+    </div>
+
+    <div class="ya-group">
+      <div class="ya-label is-work">WORKING · 1</div>
+      <div class="ya-card">
+        <span class="y-dot is-working"></span>
+        <img src="/icons/codex.png" width="18" height="18" alt="" />
+        <div class="ya-card-text">
+          <strong>Update checkout pricing table for annual plans</strong>
+          <span>acme-web · dev-box</span>
+        </div>
+        <span class="ya-meta">started by you</span>
+        <span class="ya-age">12s</span>
+        <button type="button" class="ya-btn" data-open-session="acme-web-codex">Open</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="ya-groups" data-agents-groups="machine" hidden>
+    <div class="ya-group">
+      <div class="ya-label">DEV-BOX · 2</div>
+      <div class="ya-card">
+        <span class="y-dot is-needs"></span>
+        <img src="/icons/claude-code.svg" width="18" height="18" alt="" />
+        <div class="ya-card-text">
+          <strong>Approve running pnpm test -- billing?</strong>
+          <span>acme-api · Claude Code</span>
+        </div>
+        <span class="ya-meta">Needs you</span>
+        <button type="button" class="ya-btn" data-jump-view="workspace" data-focus-pane="claude">
+          Answer
+        </button>
+      </div>
+      <div class="ya-card">
+        <span class="y-dot is-working"></span>
+        <img src="/icons/codex.png" width="18" height="18" alt="" />
+        <div class="ya-card-text">
+          <strong>Update checkout pricing table for annual plans</strong>
+          <span>acme-web · Codex</span>
+        </div>
+        <span class="ya-meta">Working</span>
+        <button type="button" class="ya-btn" data-open-session="acme-web-codex">Open</button>
+      </div>
+    </div>
+
+    <div class="ya-group">
+      <div class="ya-label">GPU-NODE · 1</div>
+      <div class="ya-card">
+        <span class="y-dot is-running"></span>
+        <img src="/icons/gemini-cli.png" width="18" height="18" alt="" />
+        <div class="ya-card-text">
+          <strong>Run 420-prompt eval suite on v2.4</strong>
+          <span>eval-bench · Gemini CLI</span>
+        </div>
+        <span class="ya-meta">Finished</span>
+        <button type="button" class="ya-btn" data-open-session="eval-bench-gemini">Review</button>
+      </div>
+    </div>
+  </div>
+</div>

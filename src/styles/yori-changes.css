@@ -1,0 +1,268 @@
+/* Changes & Diffs — exact spec from `ui/changes.rs` & `ref-changes-sbs.png` */
+.y-changes {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 14px;
+  width: 100%;
+  min-height: 0;
+  padding: 14px;
+  border-radius: 14px;
+  background: #1b1c1f;
+  border: 1px solid rgba(215, 242, 90, 0.8);
+}
+
+.yc-left {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+
+.yc-branch-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.yc-branch-pill {
+  flex: 1;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 16px;
+  background: rgba(242, 242, 239, 0.1);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #f2f2ef;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.yc-pub-btn {
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 16px;
+  background: rgba(242, 242, 239, 0.1);
+  font-size: 0.74rem;
+  color: #b0b2b6;
+  display: inline-flex;
+  align-items: center;
+}
+
+.yc-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 34px;
+  padding: 3px;
+  border-radius: 17px;
+  background: #111214;
+  gap: 4px;
+}
+
+.yc-seg.is-compact {
+  display: inline-grid;
+  height: 32px;
+  border-radius: 16px;
+}
+
+.yc-seg-btn {
+  border: 0;
+  background: transparent;
+  color: #b0b2b6;
+  font-size: 0.74rem;
+  font-weight: 500;
+  padding: 0 10px;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.yc-seg-btn:hover {
+  background: #27292d;
+}
+
+.yc-seg-btn.is-active {
+  background: rgba(242, 242, 239, 0.14);
+  color: #f2f2ef;
+  font-weight: 600;
+}
+
+.yc-list-wrap {
+  flex: 1;
+  padding: 10px 8px;
+  border-radius: 14px;
+  background: rgba(242, 242, 239, 0.035);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+}
+
+.yc-group-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 6px;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: #8f9196;
+  margin-bottom: 4px;
+}
+
+.yc-mini-act {
+  border: 0;
+  background: transparent;
+  color: #8f9196;
+  font-size: 0.68rem;
+  cursor: pointer;
+}
+
+.yc-mini-act:hover {
+  color: #f2f2ef;
+}
+
+.yc-file-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 6px;
+  border-radius: 10px;
+}
+
+.yc-file-row[hidden] {
+  display: none;
+}
+
+.yc-file-row:hover {
+  background: rgba(39, 41, 45, 0.5);
+}
+
+.yc-file-row.is-selected {
+  background: #27292d;
+}
+
+.yc-check {
+  width: 15px;
+  height: 15px;
+  padding: 0;
+  line-height: 1;
+  border-radius: 4.5px;
+  border: 1px solid #8f9196;
+  background: #111214;
+  color: #111407;
+  font-size: 0.64rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.yc-check.is-checked {
+  background: #d7f25a;
+  border-color: #d7f25a;
+}
+
+.yc-file-btn {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: #f2f2ef;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.yc-path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.yc-stat {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  flex-shrink: 0;
+}
+
+.yc-stat em {
+  font-style: normal;
+}
+
+.yc-stat .t-green,
+.yc-diff-title .t-green {
+  color: #4cc38a;
+}
+
+.yc-stat .t-red,
+.yc-diff-title .t-red {
+  color: #ff8a8a;
+}
+
+.yc-commit-box {
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(242, 242, 239, 0.035);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.yc-commit-label {
+  font-size: 0.74rem;
+  color: #b0b2b6;
+}
+
+.yc-commit-input {
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid #36383d;
+  background: #111214;
+  color: #f2f2ef;
+  font-size: 0.8rem;
+  outline: none;
+}
+
+.yc-commit-input:focus {
+  border-color: #d7f25a;
+}
+
+.yc-commit-btn {
+  width: 100%;
+  height: 34px;
+  border-radius: 17px;
+  border: 0;
+  background: #d7f25a;
+  color: #111407;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.yc-commit-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.yc-commit-status {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #4cc38a;
+}
+
+@media (max-width: 920px) {
+  .y-changes {
+    grid-template-columns: 1fr;
+  }
+}

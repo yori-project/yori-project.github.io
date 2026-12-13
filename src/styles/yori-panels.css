@@ -1,0 +1,266 @@
+/* Agents view, File Viewer, and Session Chat — exact spec from `ui/agents_view.rs`, `ui/viewer.rs`, `ui/chat/` */
+.y-agents-view {
+  width: 100%;
+  border-radius: 14px;
+  background: #1b1c1f;
+  border: 1px solid rgba(215, 242, 90, 0.8);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow-y: auto;
+}
+
+.ya-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.ya-head h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: #f2f2ef;
+}
+
+.ya-head p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #b0b2b6;
+}
+
+.ya-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ya-seg-box {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 4px;
+  border-radius: 10px;
+  background: #1e1f22;
+  border: 1px solid #303237;
+  gap: 2px;
+}
+
+.ya-seg-btn {
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #b0b2b6;
+  font-size: 0.78rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.ya-seg-btn:hover {
+  background: #27292d;
+  color: #f2f2ef;
+}
+
+.ya-seg-btn.is-active {
+  background: #303237;
+  color: #f2f2ef;
+}
+
+.ya-mine-box {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  border: 1.4px solid #8f9196;
+  display: inline-grid;
+  place-items: center;
+  font-size: 0.58rem;
+}
+
+.ya-seg-btn.is-active .ya-mine-box {
+  border-color: #d7f25a;
+  color: #d7f25a;
+}
+
+.ya-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.ya-groups[hidden] {
+  display: none;
+}
+
+.ya-label {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: #8f9196;
+  margin-bottom: 8px;
+}
+
+.ya-label.is-needs {
+  color: #ff8a8a;
+}
+.ya-label.is-done {
+  color: #4cc38a;
+}
+.ya-label.is-work {
+  color: #d7f25a;
+}
+
+.ya-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #1e1f22;
+  border: 1px solid #303237;
+  margin-bottom: 8px;
+}
+
+.ya-card:hover {
+  background: #27292d;
+}
+
+.ya-card[hidden] {
+  display: none;
+}
+
+.ya-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+
+.ya-card-text strong {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #f2f2ef;
+}
+
+.ya-card-text span,
+.ya-age {
+  font-size: 0.78rem;
+  color: #b0b2b6;
+}
+
+.ya-meta {
+  font-size: 0.78rem;
+  color: #d4d5d8;
+}
+
+.ya-btn {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid #36383d;
+  background: transparent;
+  color: #f2f2ef;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.ya-btn:hover {
+  background: #27292d;
+}
+
+/* File Viewer (`ui/viewer.rs`): 40px header, exact 13-role syntax colours */
+.y-viewer {
+  width: 100%;
+  border-radius: 14px;
+  background: #1b1c1f;
+  border: 1px solid rgba(215, 242, 90, 0.8);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.yv-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  padding: 0 8px 0 12px;
+  border-bottom: 1px solid #232528;
+  background: #1b1c1f;
+}
+
+.yv-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.yv-file {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #f2f2ef;
+}
+
+.yv-path,
+.yv-meta {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  color: #8f9196;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.yv-code {
+  padding: 10px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.81rem;
+  line-height: 1.62;
+  overflow: auto;
+}
+
+.yv-line {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+}
+
+.yv-line span {
+  color: #8f9196;
+  text-align: right;
+  padding-right: 12px;
+  user-select: none;
+}
+
+.yv-line code {
+  white-space: pre;
+  color: #e6e6e3;
+}
+
+.yv-line em {
+  font-style: normal;
+}
+
+.syn-kw {
+  color: #c9a0ff;
+}
+.syn-type {
+  color: #56c2c7;
+}
+.syn-const {
+  color: #f2a93b;
+}
+.syn-fn {
+  color: #8ac2ff;
+}
+.syn-num {
+  color: #ffc56b;
+}

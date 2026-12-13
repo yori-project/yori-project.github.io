@@ -1,0 +1,395 @@
+---
+import { ACME_API_FILES, ACME_WEB_FILES, DEV_BOX_FOLDERS } from "../../data/sidebarTree";
+import type { TreeFile } from "../../data/sidebarTree";
+import YoriIcon from "./YoriIcon.astro";
+
+const childrenOf = (items: readonly TreeFile[] | undefined): readonly TreeFile[] => items ?? [];
+---
+
+<div class="ys-machine">
+  <div class="ys-machine-head">
+    <div class="ys-m-left">
+      <YoriIcon name="server" size={14} class="ys-m-icon" />
+      <span class="ys-m-name">dev-box</span>
+    </div>
+    <div class="ys-m-acts">
+      <button
+        type="button"
+        class="ys-mini-icon"
+        data-toggle-hidden="dev-box"
+        hidden
+        title="Show or hide hidden files"
+        aria-label="Toggle hidden files on dev-box"
+      >
+        <YoriIcon name="eye-off" size={12} />
+      </button>
+      <button
+        type="button"
+        class="ys-mini-icon"
+        data-toggle-machine-folders="dev-box"
+        title="Show or hide dev-box folders"
+        aria-label="Toggle dev-box folders"
+      >
+        <YoriIcon name="folder" size={12} />
+      </button>
+      <button
+        type="button"
+        class="ys-mini-icon"
+        data-jump-view="workspace"
+        title="New terminal on dev-box"
+        aria-label="New terminal on dev-box"
+      >
+        <YoriIcon name="terminal" size={12} />
+      </button>
+    </div>
+  </div>
+
+  <div class="ys-folder-browser" data-machine-folders="dev-box" hidden>
+    {
+      DEV_BOX_FOLDERS.map((entry) => (
+        <div
+          class="ys-tree-node"
+          data-hidden-entry={entry.hidden ? "true" : undefined}
+          hidden={entry.hidden}
+        >
+          <div class="ys-entry-row" style="--depth: 0; --base-indent: 0px;">
+            <button
+              type="button"
+              class="ys-entry-main"
+              data-toggle-folder={entry.kind === "folder" ? entry.id : undefined}
+              data-open-file={entry.kind === "file" ? entry.name : undefined}
+            >
+              <span class="ys-chev-slot" data-folder-chev={entry.id}>
+                {entry.kind === "folder" && <YoriIcon name="chevron" size={11} />}
+              </span>
+              <span class="ys-ico-slot">
+                <YoriIcon name={entry.kind === "folder" ? "folder" : "file"} size={11} />
+              </span>
+              <span class="ys-entry-name">{entry.name}</span>
+            </button>
+          </div>
+          {entry.children && (
+            <div class="ys-tree-children" data-folder-children={entry.id} hidden>
+              {entry.children.map((child) => (
+                <div class="ys-entry-row" style="--depth: 1; --base-indent: 0px;">
+                  <button
+                    type="button"
+                    class="ys-entry-main"
+                    data-jump-view={child.name === "acme-api" ? "workspace" : undefined}
+                    data-open-session={
+                      child.name === "acme-web"
+                        ? "acme-web-codex"
+                        : child.name === "eval-bench"
+                          ? "eval-bench-gemini"
+                          : undefined
+                    }
+                  >
+                    <span class="ys-chev-slot">
+                      <YoriIcon name="chevron" size={11} />
+                    </span>
+                    <span class="ys-ico-slot">
+                      <YoriIcon name="folder" size={11} />
+                    </span>
+                    <span class="ys-entry-name">{child.name}</span>
+                  </button>
+                  <div class="ys-hover-acts">
+                    {child.pinnable && (
+                      <button
+                        type="button"
+                        class="ys-hover-btn"
+                        data-pin-folder={child.name}
+                        title={`Pin or unpin ${child.name}`}
+                        aria-label={`Pin or unpin ${child.name}`}
+                      >
+                        <YoriIcon
+                          name={child.name === "eval-bench" ? "pin-outline" : "pin"}
+                          size={11}
+                        />
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      class="ys-hover-btn"
+                      data-jump-view="workspace"
+                      title={`New terminal in ${child.name}`}
+                    >
+                      <YoriIcon name="terminal" size={11} />
+                    </button>
+                    <button
+                      type="button"
+                      class="ys-hover-btn"
+                      data-copy={`~/projects/${child.name}`}
+                      title={`Copy path of ${child.name}`}
+                    >
+                      <YoriIcon name="copy" size={10} />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      ))
+    }
+  </div>
+
+  <!-- Real Pin Group (`ui/files/group_row.rs` + `model/sidebar.rs`: group indent=0, pins indent=12px, pin children indent=24px) -->
+  <div class="ys-pin-group" data-pin-group="acme">
+    <button
+      type="button"
+      class="ys-group-row"
+      data-toggle-pin-group="acme"
+      title="Group Acme on dev-box: click to collapse or expand"
+    >
+      <span class="ys-group-ico">
+        <YoriIcon name="group" size={11} />
+      </span>
+      <span class="ys-group-name">Acme</span>
+    </button>
+
+    <div class="ys-group-body" data-pin-group-body="acme">
+      <div class="ys-pin-block" data-pin-block="acme-web">
+        <div class="ys-pin-row is-in-group">
+          <button
+            type="button"
+            class="ys-pin-unpin"
+            data-toggle-pin-files="acme-web"
+            title="Pin acme-web on dev-box"
+            aria-label="Pin acme-web"
+          >
+            <YoriIcon name="pin" size={10} />
+          </button>
+          <button
+            type="button"
+            class="ys-pin-main"
+            data-toggle-pin-files="acme-web"
+            title="Pin acme-web on dev-box: show or hide its files"
+          >
+            <span>acme-web</span>
+          </button>
+          <div class="ys-hover-acts">
+            <button
+              type="button"
+              class="ys-hover-btn"
+              data-open-file="Pricing.tsx"
+              title="Open Pricing.tsx"
+            >
+              <YoriIcon name="code" size={11} />
+            </button>
+            <button
+              type="button"
+              class="ys-hover-btn"
+              data-open-session="acme-web-local"
+              title="New terminal in acme-web"
+            >
+              <YoriIcon name="terminal" size={11} />
+            </button>
+            <button
+              type="button"
+              class="ys-hover-btn"
+              data-open-session="acme-web-codex"
+              title="Open Codex in acme-web"
+            >
+              <img src="/icons/codex.png" width="11" height="11" alt="" />
+            </button>
+          </div>
+        </div>
+
+        <div class="ys-pin-files" data-pin-files="acme-web" hidden>
+          {
+            ACME_WEB_FILES.map((entry) => (
+              <div class="ys-entry-row" style="--depth: 0; --base-indent: 24px;">
+                <button
+                  type="button"
+                  class="ys-entry-main"
+                  data-open-file={entry.kind === "file" ? entry.name : "Pricing.tsx"}
+                >
+                  <span class="ys-chev-slot">
+                    {entry.kind === "folder" && <YoriIcon name="chevron" size={11} />}
+                  </span>
+                  <span class="ys-ico-slot">
+                    <YoriIcon name={entry.kind === "folder" ? "folder" : "file"} size={11} />
+                  </span>
+                  <span class="ys-entry-name">{entry.name}</span>
+                </button>
+              </div>
+            ))
+          }
+        </div>
+
+        <button
+          type="button"
+          class="ys-row is-indent-2"
+          data-open-session="acme-web-codex"
+          data-sidebar-row
+        >
+          <img src="/icons/codex.png" width="13" height="13" alt="" />
+          <span>Codex</span>
+        </button>
+      </div>
+
+      <div class="ys-pin-block" data-pin-block="acme-api">
+        <div class="ys-pin-row is-in-group">
+          <button
+            type="button"
+            class="ys-pin-unpin"
+            data-toggle-pin-files="acme-api"
+            title="Pin acme-api on dev-box"
+            aria-label="Pin acme-api"
+          >
+            <YoriIcon name="pin" size={10} />
+          </button>
+          <button
+            type="button"
+            class="ys-pin-main"
+            data-toggle-pin-files="acme-api"
+            title="Pin acme-api on dev-box: show or hide its files"
+          >
+            <span>acme-api</span>
+          </button>
+          <div class="ys-hover-acts">
+            <button
+              type="button"
+              class="ys-hover-btn"
+              data-open-file="retry.ts"
+              title="Open retry.ts"
+            >
+              <YoriIcon name="code" size={11} />
+            </button>
+            <button
+              type="button"
+              class="ys-hover-btn"
+              data-jump-view="workspace"
+              data-focus-pane="server"
+              title="New terminal in acme-api"
+            >
+              <YoriIcon name="terminal" size={11} />
+            </button>
+            <button
+              type="button"
+              class="ys-hover-btn"
+              data-jump-view="workspace"
+              data-focus-pane="claude"
+              title="Start Claude Code in acme-api"
+            >
+              <img src="/icons/claude-code.svg" width="11" height="11" alt="" />
+            </button>
+          </div>
+        </div>
+
+        <div class="ys-pin-files" data-pin-files="acme-api" hidden>
+          {
+            ACME_API_FILES.map((entry) => (
+              <div class="ys-tree-node">
+                <div class="ys-entry-row" style="--depth: 0; --base-indent: 24px;">
+                  <button
+                    type="button"
+                    class="ys-entry-main"
+                    data-toggle-folder={entry.kind === "folder" ? entry.id : undefined}
+                    data-open-file={entry.kind === "file" ? entry.name : undefined}
+                  >
+                    <span class="ys-chev-slot" data-folder-chev={entry.id}>
+                      {entry.kind === "folder" && <YoriIcon name="chevron" size={11} />}
+                    </span>
+                    <span class="ys-ico-slot">
+                      <YoriIcon name={entry.kind === "folder" ? "folder" : "file"} size={11} />
+                    </span>
+                    <span class="ys-entry-name">{entry.name}</span>
+                  </button>
+                </div>
+                {entry.children && (
+                  <div class="ys-tree-children" data-folder-children={entry.id} hidden>
+                    {entry.children.map((sub) => (
+                      <div class="ys-tree-node">
+                        <div class="ys-entry-row" style="--depth: 1; --base-indent: 24px;">
+                          <button type="button" class="ys-entry-main" data-toggle-folder={sub.id}>
+                            <span class="ys-chev-slot" data-folder-chev={sub.id}>
+                              <YoriIcon name="chevron" size={11} />
+                            </span>
+                            <span class="ys-ico-slot">
+                              <YoriIcon name="folder" size={11} />
+                            </span>
+                            <span class="ys-entry-name">{sub.name}</span>
+                          </button>
+                        </div>
+                        <div class="ys-tree-children" data-folder-children={sub.id} hidden>
+                          {childrenOf(sub.children).map((leaf) => (
+                            <div class="ys-entry-row" style="--depth: 2; --base-indent: 24px;">
+                              <button
+                                type="button"
+                                class="ys-entry-main"
+                                data-open-file={leaf.name}
+                              >
+                                <span class="ys-chev-slot" />
+                                <span class="ys-ico-slot">
+                                  <YoriIcon name="file" size={11} />
+                                </span>
+                                <span class="ys-entry-name">{leaf.name}</span>
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))
+          }
+        </div>
+
+        <button
+          type="button"
+          class="ys-row is-indent-2 is-open-tab"
+          data-jump-view="workspace"
+          data-focus-pane="server"
+          data-sidebar-row
+        >
+          <img src="/icons/python.png" width="13" height="13" alt="" />
+          <span>api-server</span>
+        </button>
+        <button
+          type="button"
+          class="ys-row is-indent-2 is-open-tab is-selected"
+          data-jump-view="workspace"
+          data-focus-pane="claude"
+          data-sidebar-row
+          data-sidebar-view="workspace"
+        >
+          <img src="/icons/claude-code.svg" width="13" height="13" alt="" />
+          <span>Claude Code</span>
+          <span class="ys-row-avatars" aria-hidden="true">
+            <span class="ys-row-av is-maya">MR</span>
+            <span class="ys-row-av is-sam">SK</span>
+          </span>
+        </button>
+        <button
+          type="button"
+          class="ys-row is-indent-2 is-open-tab"
+          data-open-file="retry.ts"
+          data-sidebar-row
+          data-sidebar-view="viewer"
+        >
+          <span class="ys-term-ico"><YoriIcon name="file" size={12} /></span>
+          <span>retry.ts</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ungrouped pin revealed when pinning eval-bench from the folder browser (indent=0, children=12px) -->
+  <div class="ys-pin-block" data-pin-block="eval-bench" hidden>
+    <div class="ys-pin-row">
+      <button
+        type="button"
+        class="ys-pin-unpin"
+        data-pin-folder="eval-bench"
+        title="Unpin eval-bench"
+        aria-label="Unpin eval-bench"
+      >
+        <YoriIcon name="pin" size={10} />
+      </button>
+      <span class="ys-pin-main">eval-bench</span>
+    </div>
+  </div>
+</div>
