@@ -1,0 +1,74 @@
+---
+import { SITE } from "../../data/site";
+---
+
+<aside class="yori-sidebar" aria-label="Workspace sidebar">
+  <div class="yori-traffic">
+    <div class="traffic-dots" aria-hidden="true">
+      <i></i><i></i><i></i>
+    </div>
+    <span class="sidebar-brand">
+      <img src="/yori-mark.svg" width="16" height="16" alt="" />
+      Yori
+    </span>
+  </div>
+
+  <div>
+    <div class="sidebar-section-label">Agents</div>
+    <div class="sidebar-list">
+      <div class="sidebar-row is-current">
+        <span class="sidebar-row-left">
+          <span class="dot dot-running"></span>
+          <span>api · Claude Code</span>
+        </span>
+        <span class="row-meta">done</span>
+      </div>
+      <div class="sidebar-row">
+        <span class="sidebar-row-left">
+          <span class="dot dot-working"></span>
+          <span>web · Codex</span>
+        </span>
+        <span class="row-meta">2m</span>
+      </div>
+      <div class="sidebar-row">
+        <span class="sidebar-row-left">
+          <span class="dot dot-needs"></span>
+          <span>infra · Antigravity</span>
+        </span>
+        <span class="row-meta">needs you</span>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="sidebar-section-label">Machines</div>
+    <div class="sidebar-list">
+      <div class="sidebar-row">
+        <span class="sidebar-row-left">
+          <span class="dot dot-running"></span>
+          <span>macbook-pro</span>
+        </span>
+        <span class="row-meta">local</span>
+      </div>
+      <div class="sidebar-row">
+        <span class="sidebar-row-left">
+          <span class="dot dot-running"></span>
+          <span>dev-linux</span>
+        </span>
+        <span class="row-meta">14 ms</span>
+      </div>
+      <div class="sidebar-row">
+        <span class="sidebar-row-left">
+          <span class="dot dot-running"></span>
+          <span>gpu-box</span>
+        </span>
+        <span class="row-meta">tokyo</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar-footer">
+    <span class="relay-pill"><span class="dot dot-running"></span> E2E QUIC</span>
+    <span data-latest-version>{SITE.fallbackRelease}</span>
+  </div>
+</aside>

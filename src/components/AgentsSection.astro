@@ -1,0 +1,194 @@
+---
+import { AGENTS } from "../data/site";
+---
+
+<section id="agents" class="section agents-section">
+  <div class="container">
+    <div class="section-header-center" data-reveal>
+      <span class="eyebrow">First-class AI coding agents</span>
+      <h2 class="section-heading">
+        Run ten agents across three machines.<br />Never lose track of one.
+      </h2>
+      <p class="section-sub">
+        Yori automatically recognizes your coding agents from its built-in catalog, tracks when they
+        are working, waiting for approval, or finished, and alerts you only when you're needed.
+      </p>
+    </div>
+
+    <div class="states-row" data-reveal>
+      <div class="state-card">
+        <span class="state-dot is-working"></span>
+        <div>
+          <strong>Working</strong>
+          <p>Runs quietly in the background on any machine while you stay in flow.</p>
+        </div>
+      </div>
+      <div class="state-card">
+        <span class="state-dot is-needs"></span>
+        <div>
+          <strong>Needs you</strong>
+          <p>Surfaces to the top of your sidebar with sound and desktop notification.</p>
+        </div>
+      </div>
+      <div class="state-card">
+        <span class="state-dot is-done"></span>
+        <div>
+          <strong>Finished</strong>
+          <p>Ready for review with inline git diffs, port chips, and conversation resume.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="agents-grid" data-reveal>
+      {
+        AGENTS.map((agent) => (
+          <div class="agent-card">
+            <div class="agent-icon-wrap" style={`--tint: ${agent.tint}`}>
+              <img src={agent.icon} width="26" height="26" alt={agent.name} loading="lazy" />
+            </div>
+            <div class="agent-meta">
+              <span class="agent-name">{agent.name}</span>
+              <code>{agent.command}</code>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .agents-section {
+    border-top: 1px solid var(--border-subtle);
+    background: radial-gradient(
+      ellipse 65% 45% at 50% 0%,
+      rgba(242, 169, 59, 0.06),
+      transparent 68%
+    );
+  }
+
+  .states-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .state-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-pane);
+    border-radius: 18px;
+    padding: 20px 22px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .state-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+
+  .state-dot.is-working {
+    background: var(--state-working);
+    box-shadow: 0 0 12px rgba(163, 184, 74, 0.55);
+  }
+
+  .state-dot.is-needs {
+    background: var(--state-needs);
+    box-shadow: 0 0 12px rgba(255, 107, 107, 0.7);
+  }
+
+  .state-dot.is-done {
+    background: var(--state-running);
+    box-shadow: 0 0 12px rgba(76, 195, 138, 0.55);
+  }
+
+  .state-card strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    margin-bottom: 4px;
+  }
+
+  .state-card p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .agents-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .agent-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-pane);
+    border-radius: 16px;
+    padding: 15px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition:
+      border-color 0.2s ease,
+      transform 0.22s var(--ease-apple);
+  }
+
+  .agent-card:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+  }
+
+  .agent-icon-wrap {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .agent-icon-wrap img {
+    display: block;
+    object-fit: contain;
+    border-radius: 5px;
+  }
+
+  .agent-meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .agent-name {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .agent-meta code {
+    font-size: 0.72rem;
+    color: var(--text-label);
+  }
+
+  @media (max-width: 980px) {
+    .agents-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .states-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,60 @@
+---
+import { DEMO_TABS } from "../data/demoScenarios";
+import WorkspaceSidebar from "./demo/WorkspaceSidebar.astro";
+import DemoPanes from "./demo/DemoPanes.astro";
+import "../styles/workspace-chrome.css";
+import "../styles/workspace-panes.css";
+---
+
+<div class="demo-wrap">
+  <div class="demo-controls">
+    <div class="demo-tabs" role="tablist" aria-label="Interactive Yori workspace views">
+      {
+        DEMO_TABS.map((tab, index) => (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={index === 0 ? "true" : "false"}
+            class:list={["demo-tab", index === 0 && "is-active"]}
+            data-demo-tab={tab.id}
+            data-demo-caption={tab.caption}
+          >
+            {tab.label}
+          </button>
+        ))
+      }
+    </div>
+    <p class="demo-caption" data-demo-caption>{DEMO_TABS[0].caption}</p>
+  </div>
+
+  <div class="yori-window" aria-label="Interactive Yori desktop workspace preview">
+    <WorkspaceSidebar />
+
+    <div class="yori-main">
+      <div class="yori-tabstrip" aria-hidden="true">
+        <div class="tab-pill is-active">
+          <img src="/icons/claude-code.svg" alt="" />
+          <span>api / refactor</span>
+          <span class="tab-badge">dev-linux</span>
+        </div>
+        <div class="tab-pill">
+          <img src="/icons/antigravity.png" alt="" />
+          <span>infra / relay</span>
+          <span class="tab-badge">gpu-box</span>
+        </div>
+        <div class="tab-pill">
+          <img src="/icons/codex.png" alt="" />
+          <span>web / preview</span>
+          <span class="tab-badge">macbook-pro</span>
+        </div>
+      </div>
+
+      <DemoPanes />
+    </div>
+  </div>
+</div>
+
+<script>
+  import { initWorkspaceDemo } from "../scripts/workspaceDemo";
+  initWorkspaceDemo();
+</script>

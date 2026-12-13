@@ -1,0 +1,259 @@
+---
+import { SITE } from "../data/site";
+
+const macZipUrl = `${SITE.appRepo}/releases/download/${SITE.fallbackRelease}/Yori-macos-aarch64.zip`;
+const sumsUrl = `${SITE.appRepo}/releases/download/${SITE.fallbackRelease}/SHA256SUMS`;
+const connectCmd = "yori connect user@your-server";
+const relayCmd =
+  "docker run -d --name yori-relay --restart unless-stopped -p 443:443/udp -p 443:443/tcp -v yori-relay-data:/data ghcr.io/yori-project/yori-relay:latest";
+---
+
+<section id="install" class="section install-section">
+  <div class="container">
+    <div class="install-shell" data-reveal>
+      <div class="install-head">
+        <span class="eyebrow">Get started in under a minute</span>
+        <h2 class="section-heading">Download Yori.</h2>
+        <p class="section-sub">
+          Free and open source under MIT / Apache-2.0. Signed releases with automatic in-app updates
+          across your Mac and every paired Linux server.
+        </p>
+      </div>
+
+      <div class="install-grid">
+        <div class="install-card is-primary">
+          <div class="card-kicker">Step 1 · Desktop App</div>
+          <h3>macOS (Apple Silicon)</h3>
+          <p>
+            Includes <code>Yori.app</code> and its installer. Signed with Yori's minisign release key.
+          </p>
+          <div class="install-buttons">
+            <a href={macZipUrl} data-release-asset="Yori-macos-aarch64.zip" class="btn btn-primary">
+              Download <span data-latest-version>{SITE.fallbackRelease}</span>
+            </a>
+            <a href={SITE.releasesUrl} target="_blank" rel="noreferrer" class="btn btn-secondary">
+              All releases ↗
+            </a>
+          </div>
+          <div class="verify-link">
+            <a href={sumsUrl} data-release-asset="SHA256SUMS" target="_blank" rel="noreferrer">
+              View SHA256SUMS &amp; minisign signature →
+            </a>
+          </div>
+        </div>
+
+        <div class="install-card">
+          <div class="card-kicker">Step 2 · Pair any Linux server</div>
+          <h3>One command over SSH</h3>
+          <p>
+            Installs the verified static Linux binary (<code>x86_64</code> or <code>aarch64</code>)
+            in the user's home — no root, no sudo — and pairs it with your Mac.
+          </p>
+          <div class="cmd-box">
+            <code>{connectCmd}</code>
+            <button type="button" class="copy-btn" data-copy={connectCmd}>Copy</button>
+          </div>
+          <div class="cmd-note">
+            Then forward any remote port with <code>yori forward dev:3000</code> or click its chip in
+            the pane bar.
+          </div>
+        </div>
+      </div>
+
+      <div class="selfhost-bar">
+        <div class="selfhost-copy">
+          <strong>Want your own private relay?</strong>
+          <span>Run the zero-knowledge relay anywhere with one scratch Docker container.</span>
+        </div>
+        <div class="cmd-box is-compact">
+          <code
+            >docker run -d -p 443:443/udp -p 443:443/tcp ghcr.io/yori-project/yori-relay:latest</code
+          >
+          <button type="button" class="copy-btn" data-copy={relayCmd}>Copy</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .install-section {
+    padding-bottom: clamp(80px, 11vw, 140px);
+  }
+
+  .install-shell {
+    background:
+      radial-gradient(ellipse 60% 55% at 20% 0%, rgba(215, 242, 90, 0.08), transparent 65%),
+      var(--bg-card);
+    border: 1px solid var(--border-pane);
+    border-radius: 28px;
+    padding: clamp(28px, 5vw, 56px);
+  }
+
+  .install-head {
+    margin-bottom: 36px;
+  }
+
+  .install-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .install-card {
+    background: var(--bg-pane);
+    border: 1px solid var(--border-pane);
+    border-radius: 20px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .install-card.is-primary {
+    border-color: rgba(215, 242, 90, 0.34);
+  }
+
+  .card-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-amber);
+  }
+
+  .install-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    margin: 0;
+  }
+
+  .install-card p {
+    margin: 0;
+    font-size: 0.94rem;
+    color: var(--text-muted);
+    line-height: 1.56;
+  }
+
+  .install-card code {
+    font-size: 0.85em;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-secondary);
+  }
+
+  .install-buttons {
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .verify-link {
+    margin-top: auto;
+    padding-top: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-label);
+  }
+
+  .verify-link a:hover {
+    color: var(--text-secondary);
+  }
+
+  .cmd-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-field);
+    border: 1px solid var(--border-pane);
+    margin-top: 6px;
+  }
+
+  .cmd-box code {
+    background: none;
+    padding: 0;
+    font-size: 0.82rem;
+    color: var(--accent-lime);
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .copy-btn {
+    border: 1px solid var(--border-strong);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition:
+      background 0.18s ease,
+      color 0.18s ease;
+  }
+
+  .copy-btn:hover {
+    background: rgba(255, 255, 255, 0.11);
+    color: var(--text-primary);
+  }
+
+  .cmd-note {
+    font-size: 0.84rem;
+    color: var(--text-label);
+    line-height: 1.5;
+  }
+
+  .selfhost-bar {
+    background: var(--bg-pane);
+    border: 1px solid var(--border-pane);
+    border-radius: 18px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .selfhost-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .selfhost-copy strong {
+    font-family: var(--font-display);
+    font-size: 0.98rem;
+  }
+
+  .selfhost-copy span {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  .cmd-box.is-compact {
+    margin-top: 0;
+    max-width: 100%;
+    flex: 1 1 360px;
+  }
+
+  .cmd-box.is-compact code {
+    color: var(--text-secondary);
+    font-size: 0.76rem;
+  }
+
+  @media (max-width: 860px) {
+    .install-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

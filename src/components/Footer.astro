@@ -1,0 +1,60 @@
+---
+import { SITE } from "../data/site";
+---
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-left">
+      <img src="/yori-mark.svg" width="24" height="24" alt="" class="footer-mark" />
+      <span>Yori · Open source under MIT OR Apache-2.0</span>
+    </div>
+
+    <div class="footer-links">
+      <a href={SITE.appRepo} target="_blank" rel="noreferrer">App</a>
+      <a href={SITE.daemonRepo} target="_blank" rel="noreferrer">Daemon</a>
+      <a href={SITE.relayRepo} target="_blank" rel="noreferrer">Relay</a>
+      <a href={SITE.releasesUrl} target="_blank" rel="noreferrer">Releases</a>
+      <a href={`${SITE.githubOrg}/.github/blob/main/SECURITY.md`} target="_blank" rel="noreferrer"
+        >Security</a
+      >
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--border-subtle);
+    padding: 32px 0 48px;
+  }
+
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 0.86rem;
+    color: var(--text-label);
+  }
+
+  .footer-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .footer-mark {
+    border-radius: 6px;
+  }
+
+  .footer-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .footer-links a:hover {
+    color: var(--text-primary);
+  }
+</style>

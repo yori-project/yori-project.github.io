@@ -1,0 +1,339 @@
+---
+
+---
+
+<section id="features" class="section">
+  <div class="container">
+    <div class="section-header-center" data-reveal>
+      <span class="eyebrow">Engineered from first principles</span>
+      <h2 class="section-heading">Built like a native tool.<br />Works like a network.</h2>
+      <p class="section-sub">
+        Every piece of Yori is designed around one idea: your terminals belong to your machines,
+        never to a fragile window or SSH pipe.
+      </p>
+    </div>
+
+    <div class="bento-grid">
+      <article class="bento-card bento-wide" data-reveal>
+        <div class="bento-tag">Persistence</div>
+        <h3>Close the app. Upgrade the daemon. Lose nothing.</h3>
+        <p>
+          Programs run inside lightweight per-machine holders that outlive the desktop app and even
+          daemon restarts. When you update Yori, the new daemon adopts every live terminal in place.
+        </p>
+        <div class="timeline" aria-hidden="true">
+          <div class="t-step"><span>App quits</span><small>Holders keep running</small></div>
+          <div class="t-step"><span>Wi-Fi drops</span><small>Auto-reconnects</small></div>
+          <div class="t-step"><span>Daemon upgrades</span><small>In-place handover</small></div>
+          <div class="t-step is-lime">
+            <span>0 processes lost</span><small>Exact scrollback back</small>
+          </div>
+        </div>
+      </article>
+
+      <article class="bento-card" data-reveal>
+        <div class="bento-tag">Performance</div>
+        <h3>Pure Rust &amp; GPU. Zero Electron.</h3>
+        <p>
+          Rendered directly on the GPU with <code>wgpu</code> and powered by
+          <code>libghostty-vt</code> for spec-accurate colours, wide glyphs, and sub-frame input latency.
+        </p>
+        <div class="stat-row">
+          <div>
+            <strong>wgpu</strong>
+            <span>Metal &amp; Vulkan</span>
+          </div>
+          <div>
+            <strong>Ghostty VT</strong>
+            <span>Terminal core</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="bento-card" data-reveal>
+        <div class="bento-tag">Port Forwarding</div>
+        <h3>One click to localhost.</h3>
+        <p>
+          Listening dev servers surface as chips right in the pane bar and open in your browser over
+          a separate, yielding QUIC stream — while agent-harness internal ports stay hidden.
+        </p>
+        <div class="chip-preview" aria-hidden="true">
+          <span class="mini-chip is-accent">5173 → 5174 ↗</span>
+          <span class="mini-chip">8080 ↗</span>
+          <span class="mini-chip is-muted">39739 hidden</span>
+        </div>
+      </article>
+
+      <article class="bento-card bento-wide" data-reveal>
+        <div class="bento-tag">Global Connectivity</div>
+        <h3>Direct when close. Smart relays everywhere else.</h3>
+        <p>
+          Yori connects directly over QUIC on your LAN or Tailscale mesh. Behind strict NAT, it
+          automatically probes hosted multi-region relays (Tokyo &amp; London) and picks the lowest
+          latency — or point any machine at your own self-hosted relay in Settings.
+        </p>
+        <div class="route-strip" aria-hidden="true">
+          <div class="route-pill is-best">
+            <span class="r-dot"></span>
+            <span>Direct QUIC</span>
+            <strong>14 ms</strong>
+          </div>
+          <div class="route-pill">
+            <span class="r-dot r-amber"></span>
+            <span>London Relay</span>
+            <strong>21 ms</strong>
+          </div>
+          <div class="route-pill">
+            <span class="r-dot r-blue"></span>
+            <span>Tokyo Relay</span>
+            <strong>18 ms</strong>
+          </div>
+        </div>
+      </article>
+
+      <article class="bento-card" data-reveal>
+        <div class="bento-tag">Live Multiplayer</div>
+        <h3>One driver. Explicit handover.</h3>
+        <p>
+          Share a session with a 6-digit confirmation code. Everyone sees live output, only the
+          active driver can type, and encrypted session chat keeps discussion right next to the
+          shell.
+        </p>
+      </article>
+
+      <article class="bento-card bento-wide" data-reveal>
+        <div class="bento-tag">Files &amp; Git Built In</div>
+        <h3>Review diffs and stage hunks on any server.</h3>
+        <p>
+          Browse project trees, inspect syntax-highlighted diffs, and stage, unstage, or discard
+          files and hunks across your local Mac and remote Linux servers — no SSHFS mounts or sync
+          tools.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .bento-card {
+    background: linear-gradient(180deg, rgba(28, 29, 33, 0.92) 0%, rgba(22, 23, 25, 0.96) 100%);
+    border: 1px solid var(--border-pane);
+    border-radius: var(--radius-card);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition:
+      border-color 0.25s ease,
+      transform 0.28s var(--ease-apple);
+  }
+
+  .bento-card:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+  }
+
+  .bento-wide {
+    grid-column: span 2;
+  }
+
+  .bento-tag {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-amber);
+  }
+
+  .bento-card h3 {
+    font-family: var(--font-display);
+    font-size: clamp(1.28rem, 2vw, 1.56rem);
+    font-weight: 700;
+    letter-spacing: -0.028em;
+    line-height: 1.18;
+    margin: 0;
+    color: var(--text-primary);
+  }
+
+  .bento-card p {
+    margin: 0;
+    font-size: 0.96rem;
+    color: var(--text-muted);
+    line-height: 1.58;
+  }
+
+  .bento-card code {
+    font-size: 0.85em;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-secondary);
+  }
+
+  .timeline {
+    margin-top: auto;
+    padding-top: 14px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .t-step {
+    padding: 11px 12px;
+    border-radius: 12px;
+    background: var(--bg-pane);
+    border: 1px solid var(--border-pane);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .t-step span {
+    font-family: var(--font-display);
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .t-step small {
+    font-family: var(--font-mono);
+    font-size: 0.69rem;
+    color: var(--text-label);
+  }
+
+  .t-step.is-lime {
+    background: rgba(215, 242, 90, 0.12);
+    border-color: rgba(215, 242, 90, 0.38);
+  }
+
+  .t-step.is-lime span {
+    color: var(--accent-lime);
+  }
+
+  .stat-row {
+    margin-top: auto;
+    padding-top: 14px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .stat-row > div {
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--bg-pane);
+    border: 1px solid var(--border-pane);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .stat-row strong {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    color: var(--accent-lime);
+  }
+
+  .stat-row span {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-label);
+  }
+
+  .chip-preview {
+    margin-top: auto;
+    padding-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .mini-chip {
+    padding: 6px 11px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-pane);
+    border: 1px solid var(--border-pane);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+  }
+
+  .mini-chip.is-accent {
+    background: rgba(215, 242, 90, 0.12);
+    border-color: rgba(215, 242, 90, 0.4);
+    color: var(--accent-lime);
+  }
+
+  .mini-chip.is-muted {
+    color: var(--text-label);
+    text-decoration: line-through;
+    opacity: 0.65;
+  }
+
+  .route-strip {
+    margin-top: 14px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .route-pill {
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-pane);
+    border: 1px solid var(--border-pane);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+  }
+
+  .route-pill strong {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-primary);
+  }
+
+  .route-pill.is-best {
+    border-color: rgba(76, 195, 138, 0.45);
+    background: rgba(76, 195, 138, 0.08);
+  }
+
+  .r-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--state-running);
+    flex-shrink: 0;
+  }
+
+  .r-amber {
+    background: var(--accent-amber);
+  }
+  .r-blue {
+    background: var(--state-driver);
+  }
+
+  @media (max-width: 900px) {
+    .bento-grid {
+      grid-template-columns: 1fr;
+    }
+    .bento-wide {
+      grid-column: span 1;
+    }
+    .timeline {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .route-strip {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,186 @@
+---
+import { REPOS } from "../data/site";
+---
+
+<section id="security" class="section security-section">
+  <div class="container">
+    <div class="section-header-center" data-reveal>
+      <span class="eyebrow">Zero-trust architecture</span>
+      <h2 class="section-heading">Your keys. Your machines.<br />Even the relay sees nothing.</h2>
+      <p class="section-sub">
+        Yori requires no cloud account. Machines authenticate directly with Ed25519 device keys,
+        speak end-to-end TLS over QUIC, and verify every update against a pinned release key.
+      </p>
+    </div>
+
+    <div class="pillars" data-reveal>
+      <div class="pillar">
+        <div class="pillar-num">01</div>
+        <h3>End-to-end encrypted QUIC</h3>
+        <p>
+          Every session runs inside mutual TLS between paired device keys. Relays only forward
+          opaque packets — they can never read terminal output, forge input, or grant access.
+        </p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">02</div>
+        <h3>Human-verified pairing</h3>
+        <p>
+          New devices and shared sessions are confirmed by matching a six-digit code on both
+          screens. No central server ever vouches for an identity.
+        </p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">03</div>
+        <h3>Signed, open-source releases</h3>
+        <p>
+          Every release ships with <code>minisign</code>-verified <code>SHA256SUMS</code> and clean MIT
+          / Apache-2.0 Rust source split into three auditable repositories.
+        </p>
+      </div>
+    </div>
+
+    <div class="repos-grid" data-reveal>
+      {
+        REPOS.map((repo) => (
+          <a href={repo.url} target="_blank" rel="noreferrer" class="repo-card">
+            <div class="repo-head">
+              <span class="repo-name">yori-project/{repo.name}</span>
+              <span class="repo-arrow" aria-hidden="true">
+                ↗
+              </span>
+            </div>
+            <div class="repo-role">{repo.role}</div>
+            <p>{repo.description}</p>
+            <div class="repo-artifact">
+              <code>{repo.artifact}</code>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .security-section {
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .pillar {
+    background: var(--bg-card);
+    border: 1px solid var(--border-pane);
+    border-radius: 20px;
+    padding: 28px;
+  }
+
+  .pillar-num {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--accent-lime);
+    margin-bottom: 12px;
+  }
+
+  .pillar h3 {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0 0 10px;
+  }
+
+  .pillar p {
+    margin: 0;
+    font-size: 0.93rem;
+    color: var(--text-muted);
+    line-height: 1.58;
+  }
+
+  .pillar code {
+    font-size: 0.85em;
+    padding: 2px 5px;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-secondary);
+  }
+
+  .repos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .repo-card {
+    background: var(--bg-pane);
+    border: 1px solid var(--border-pane);
+    border-radius: 20px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition:
+      border-color 0.22s ease,
+      transform 0.24s var(--ease-apple);
+  }
+
+  .repo-card:hover {
+    border-color: rgba(215, 242, 90, 0.45);
+    transform: translateY(-2px);
+  }
+
+  .repo-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    color: var(--text-primary);
+  }
+
+  .repo-arrow {
+    color: var(--accent-lime);
+  }
+
+  .repo-role {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--accent-amber);
+  }
+
+  .repo-card p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
+  .repo-artifact {
+    margin-top: auto;
+    padding-top: 12px;
+  }
+
+  .repo-artifact code {
+    font-size: 0.74rem;
+    padding: 5px 9px;
+    border-radius: 8px;
+    background: var(--bg-field);
+    border: 1px solid var(--border-pane);
+    color: var(--text-secondary);
+    display: inline-block;
+  }
+
+  @media (max-width: 900px) {
+    .pillars,
+    .repos-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
