@@ -19,7 +19,7 @@ export const SITE = {
   description:
     "A fast, native terminal workspace across every machine you own — persistent sessions, AI coding agents, one-click port previews, built-in git diffs, and live sharing.",
   url: "https://yori-project.github.io",
-  fallbackRelease: "v0.1.11",
+  fallbackRelease: "v0.1.14",
   githubOrg: "https://github.com/yori-project",
   appRepo: "https://github.com/yori-project/yori",
   daemonRepo: "https://github.com/yori-project/yori-daemon",

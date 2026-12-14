@@ -1,7 +1,7 @@
 ---
 import { SITE } from "../data/site";
 
-const macZipUrl = `${SITE.appRepo}/releases/download/${SITE.fallbackRelease}/Yori-macos-aarch64.zip`;
+const macDmgUrl = `${SITE.appRepo}/releases/download/${SITE.fallbackRelease}/Yori-macos-aarch64.dmg`;
 const pairCmd = "yori pair --anywhere";
 ---
 
@@ -15,7 +15,7 @@ const pairCmd = "yori pair --anywhere";
           single terminal.
         </p>
         <div class="install-buttons">
-          <a href={macZipUrl} data-release-asset="Yori-macos-aarch64.zip" class="btn btn-primary">
+          <a href={macDmgUrl} data-release-asset="Yori-macos-aarch64.dmg" class="btn btn-primary">
             Download <span data-latest-version>{SITE.fallbackRelease}</span>
           </a>
           <a href={SITE.releasesUrl} target="_blank" rel="noreferrer" class="btn btn-secondary">
