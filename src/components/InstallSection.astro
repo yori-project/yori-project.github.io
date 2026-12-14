@@ -10,16 +10,35 @@ const pairCmd = "yori pair --anywhere";
       <div class="install-col">
         <h2 class="section-heading">Get Yori</h2>
         <p class="section-sub">
-          Free and open source for Apple Silicon macOS. Updates inside the app without closing a
-          single terminal.
+          Free and open source for Apple Silicon macOS and Linux desktops (.deb &amp; .rpm).
+          Self-contained packages include both the desktop app and <code>yori</code> daemon.
         </p>
         <div class="install-buttons">
           <a href={SITE.macDmgUrl} data-release-asset={SITE.macDmgAsset} class="btn btn-primary">
-            Download <span data-latest-version>{SITE.fallbackRelease}</span>
+            macOS .dmg <span data-latest-version>{SITE.fallbackRelease}</span>
           </a>
-          <a href={SITE.releasesUrl} target="_blank" rel="noreferrer" class="btn btn-secondary">
-            All releases ↗
+          <a
+            href={SITE.releasesUrl}
+            data-release-asset={SITE.linuxDebAmd64Asset}
+            class="btn btn-secondary"
+          >
+            Linux .deb (x86_64)
           </a>
+          <a
+            href={SITE.releasesUrl}
+            data-release-asset={SITE.linuxRpmX8664Asset}
+            class="btn btn-secondary"
+          >
+            Linux .rpm (x86_64)
+          </a>
+        </div>
+        <div class="install-meta install-links">
+          <span>Linux ARM64:</span>
+          <a href={SITE.releasesUrl} data-release-asset={SITE.linuxDebArm64Asset}>.deb</a>
+          <span aria-hidden="true">·</span>
+          <a href={SITE.releasesUrl} data-release-asset={SITE.linuxRpmAarch64Asset}>.rpm</a>
+          <span aria-hidden="true">·</span>
+          <a href={SITE.releasesUrl} target="_blank" rel="noreferrer">All releases ↗</a>
         </div>
       </div>
 
@@ -138,6 +157,23 @@ const pairCmd = "yori pair --anywhere";
     font-family: var(--font-mono);
     font-size: 0.75rem;
     color: var(--text-label);
+  }
+
+  .install-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .install-links a {
+    color: var(--text-secondary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .install-links a:hover {
+    color: var(--text-primary);
   }
 
   @media (max-width: 860px) {
