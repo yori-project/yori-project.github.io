@@ -1,20 +1,11 @@
 import type { DemoViewId } from "../data/demoScenarios";
 import { initChangesDemo } from "./changesDemo";
+import { initDownloads } from "./downloads";
 import { initGlobeCanvas } from "./globeCanvas";
 import { initOverlaysDemo } from "./overlaysDemo";
 import { initPairingDemo, type PairingController } from "./pairingDemo";
 import { initSessionViewerDemo } from "./sessionViewerDemo";
 import { initSidebarDemo } from "./sidebarDemo";
-
-interface GithubReleaseAsset {
-  name?: string;
-  browser_download_url?: string;
-}
-
-interface GithubReleaseResponse {
-  tag_name?: string;
-  assets?: GithubReleaseAsset[];
-}
 
 const VIEW_TO_GROUP: Record<DemoViewId, string> = {
   workspace: "acme-api",
@@ -40,7 +31,7 @@ export function initWorkspaceDemo(): void {
   initChangesDemo();
   initGlobeCanvas();
   initCopyButtons();
-  void hydrateLatestRelease();
+  initDownloads();
 }
 
 function initViewSwitcher(onViewChange: (id: DemoViewId) => void): (id: DemoViewId) => void {
@@ -280,42 +271,5 @@ function initCopyButtons(): void {
         // Ignore clipboard errors on non-secure origins.
       }
     });
-  }
-}
-
-function indexReleaseAssets(assets: readonly GithubReleaseAsset[]): Map<string, string> {
-  const byName = new Map<string, string>();
-  for (const item of assets) {
-    if (item.name && item.browser_download_url) {
-      byName.set(item.name, item.browser_download_url);
-    }
-  }
-  return byName;
-}
-
-function applyReleaseAssets(tag: string, assetsByName: ReadonlyMap<string, string>): void {
-  for (const el of document.querySelectorAll<HTMLElement>("[data-latest-version]")) {
-    el.textContent = tag;
-  }
-  for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-release-asset]")) {
-    const asset = link.dataset.releaseAsset;
-    const directUrl = asset ? assetsByName.get(asset) : undefined;
-    if (directUrl) {
-      link.href = directUrl;
-    }
-  }
-}
-
-async function hydrateLatestRelease(): Promise<void> {
-  try {
-    const res = await fetch("https://api.github.com/repos/yori-project/yori/releases/latest", {
-      headers: { Accept: "application/vnd.github+json" },
-    });
-    if (!res.ok) return;
-    const data = (await res.json()) as GithubReleaseResponse;
-    if (!data.tag_name || !/^v\d+\.\d+\.\d+/.test(data.tag_name)) return;
-    applyReleaseAssets(data.tag_name, indexReleaseAssets(data.assets ?? []));
-  } catch {
-    // Keep static fallback release links intact if offline.
   }
 }

@@ -1,0 +1,257 @@
+---
+import { DOWNLOADS } from "../data/downloads";
+import { SITE } from "../data/site";
+---
+
+<div class="download-split" data-download-split>
+  <a href={SITE.macDmgUrl} data-download-primary class="download-main">
+    <span class="os-icon" data-os-icon="macos">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path
+          d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.68-.83 1.14-1.99 1.01-3.15-.98.04-2.16.65-2.86 1.48-.62.72-1.17 1.9-1.02 3.03 1.09.08 2.2-.55 2.87-1.36Z"
+        ></path>
+      </svg>
+    </span>
+    <span class="os-icon" data-os-icon="linux" hidden>
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+        <path d="m7 9 3 3-3 3"></path>
+        <path d="M13 15h4"></path>
+      </svg>
+    </span>
+    <span data-hero-download-label>Download for macOS</span>
+  </a>
+  <button
+    type="button"
+    class="download-toggle"
+    data-download-menu-toggle
+    aria-label="Choose platform and package format"
+    aria-haspopup="menu"
+    aria-expanded="false"
+  >
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.4"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="m6 9 6 6 6-6"></path>
+    </svg>
+  </button>
+
+  <div class="download-menu" data-download-menu role="menu" hidden>
+    <div class="download-menu-head">
+      <span>Choose platform</span>
+      <span data-latest-version>{SITE.fallbackRelease}</span>
+    </div>
+    {
+      DOWNLOADS.map((item) => (
+        <a
+          href={item.fallbackUrl}
+          class="download-option"
+          role="menuitemradio"
+          aria-checked="false"
+          data-download-option={item.id}
+        >
+          <span class="download-option-copy">
+            <span class="download-option-title">{item.menuTitle}</span>
+            <span class="download-option-sub">{item.menuSub}</span>
+          </span>
+          <span class="download-option-right">
+            <span class="download-option-badge">{item.formatBadge}</span>
+            <span class="download-option-dot" aria-hidden="true" />
+          </span>
+        </a>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .download-split {
+    position: relative;
+    display: inline-flex;
+    align-items: stretch;
+    border-radius: var(--radius-pill);
+    background: var(--accent-lime);
+    color: var(--accent-lime-ink);
+    box-shadow: 0 10px 34px rgba(215, 242, 90, 0.22);
+    transition:
+      transform 0.22s var(--ease-apple),
+      background 0.22s var(--ease-apple),
+      box-shadow 0.22s var(--ease-apple);
+  }
+
+  .download-split:hover {
+    background: #e1f875;
+    transform: translateY(-1px);
+    box-shadow: 0 14px 40px rgba(215, 242, 90, 0.3);
+  }
+
+  .download-main {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 13px 18px 13px 24px;
+    font-family: var(--font-display);
+    font-size: 0.96rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    border-radius: var(--radius-pill) 0 0 var(--radius-pill);
+  }
+
+  .os-icon {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .os-icon[hidden] {
+    display: none;
+  }
+
+  .download-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 16px 0 12px;
+    border: 0;
+    border-left: 1px solid rgba(17, 20, 7, 0.16);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
+    transition: background 0.16s ease;
+  }
+
+  .download-toggle:hover {
+    background: rgba(17, 20, 7, 0.08);
+  }
+
+  .download-toggle svg {
+    transition: transform 0.2s var(--ease-apple);
+  }
+
+  .download-split.is-open .download-toggle svg {
+    transform: rotate(180deg);
+  }
+
+  .download-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 288px;
+    padding: 6px;
+    border-radius: 16px;
+    background: rgba(24, 25, 29, 0.96);
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    border: 1px solid var(--border-strong);
+    box-shadow:
+      0 20px 50px rgba(0, 0, 0, 0.55),
+      0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+    text-align: left;
+    color: var(--text-primary);
+    z-index: 40;
+  }
+
+  .download-menu[hidden] {
+    display: none;
+  }
+
+  .download-menu-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px 8px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--text-label);
+  }
+
+  .download-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 10px;
+    border-radius: 10px;
+    transition: background 0.15s ease;
+  }
+
+  .download-option:hover {
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  .download-option.is-selected {
+    background: rgba(215, 242, 90, 0.1);
+  }
+
+  .download-option-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .download-option-title {
+    font-family: var(--font-display);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .download-option-sub {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+  }
+
+  .download-option-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .download-option-badge {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+  }
+
+  .download-option.is-selected .download-option-badge {
+    border-color: rgba(215, 242, 90, 0.35);
+    color: var(--accent-lime);
+  }
+
+  .download-option-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: transparent;
+  }
+
+  .download-option.is-selected .download-option-dot {
+    background: var(--accent-lime);
+  }
+</style>

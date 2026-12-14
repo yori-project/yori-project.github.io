@@ -10,36 +10,69 @@ const pairCmd = "yori pair --anywhere";
       <div class="install-col">
         <h2 class="section-heading">Get Yori</h2>
         <p class="section-sub">
-          Free and open source for Apple Silicon macOS and Linux desktops (.deb &amp; .rpm).
-          Self-contained packages include both the desktop app and <code>yori</code> daemon.
+          Free and open source for macOS and Linux. Self-contained packages include the desktop app
+          and <code>yori</code> daemon.
         </p>
+
+        <div class="platform-picker">
+          <div class="seg-track" role="group" aria-label="Operating system">
+            <button
+              type="button"
+              class="seg-btn is-active"
+              data-platform-tab="macos"
+              aria-pressed="true"
+            >
+              macOS
+            </button>
+            <button
+              type="button"
+              class="seg-btn"
+              data-platform-tab="linux-deb"
+              aria-pressed="false"
+            >
+              Linux .deb
+            </button>
+            <button
+              type="button"
+              class="seg-btn"
+              data-platform-tab="linux-rpm"
+              aria-pressed="false"
+            >
+              Linux .rpm
+            </button>
+          </div>
+
+          <div
+            class="seg-track seg-track-arch"
+            data-arch-group
+            role="group"
+            aria-label="Architecture"
+            hidden
+          >
+            <button
+              type="button"
+              class="seg-btn is-active"
+              data-arch-tab="x86_64"
+              aria-pressed="true"
+            >
+              x86_64
+            </button>
+            <button type="button" class="seg-btn" data-arch-tab="arm64" aria-pressed="false">
+              ARM64
+            </button>
+          </div>
+        </div>
+
         <div class="install-buttons">
-          <a href={SITE.macDmgUrl} data-release-asset={SITE.macDmgAsset} class="btn btn-primary">
-            macOS .dmg <span data-latest-version>{SITE.fallbackRelease}</span>
+          <a href={SITE.macDmgUrl} data-download-primary class="btn btn-primary">
+            Download <span data-latest-version>{SITE.fallbackRelease}</span>
           </a>
-          <a
-            href={SITE.releasesUrl}
-            data-release-asset={SITE.linuxDebAmd64Asset}
-            class="btn btn-secondary"
-          >
-            Linux .deb (x86_64)
-          </a>
-          <a
-            href={SITE.releasesUrl}
-            data-release-asset={SITE.linuxRpmX8664Asset}
-            class="btn btn-secondary"
-          >
-            Linux .rpm (x86_64)
+          <a href={SITE.releasesUrl} target="_blank" rel="noreferrer" class="btn btn-secondary">
+            All releases ↗
           </a>
         </div>
-        <div class="install-meta install-links">
-          <span>Linux ARM64:</span>
-          <a href={SITE.releasesUrl} data-release-asset={SITE.linuxDebArm64Asset}>.deb</a>
-          <span aria-hidden="true">·</span>
-          <a href={SITE.releasesUrl} data-release-asset={SITE.linuxRpmAarch64Asset}>.rpm</a>
-          <span aria-hidden="true">·</span>
-          <a href={SITE.releasesUrl} target="_blank" rel="noreferrer">All releases ↗</a>
-        </div>
+
+        <div class="install-meta" data-install-meta>Yori-macos-aarch64.dmg · Apple Silicon</div>
       </div>
 
       <div class="install-divider" aria-hidden="true"></div>
@@ -106,11 +139,64 @@ const pairCmd = "yori pair --anywhere";
     line-height: 1.56;
   }
 
+  .platform-picker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 2px;
+  }
+
+  .seg-track {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px;
+    border-radius: 11px;
+    background: var(--bg-field);
+    border: 1px solid var(--border-pane);
+    gap: 2px;
+  }
+
+  .seg-track[hidden] {
+    display: none;
+  }
+
+  .seg-btn {
+    border: 0;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition:
+      background 0.16s ease,
+      color 0.16s ease;
+  }
+
+  .seg-btn:hover {
+    color: var(--text-primary);
+  }
+
+  .seg-btn.is-active {
+    background: var(--bg-selected);
+    color: var(--text-primary);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+
+  .seg-track-arch .seg-btn {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    padding: 6px 10px;
+  }
+
   .install-buttons {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    margin-top: 6px;
+    margin-top: 2px;
   }
 
   .cmd-box {
@@ -157,23 +243,6 @@ const pairCmd = "yori pair --anywhere";
     font-family: var(--font-mono);
     font-size: 0.75rem;
     color: var(--text-label);
-  }
-
-  .install-links {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .install-links a {
-    color: var(--text-secondary);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  .install-links a:hover {
-    color: var(--text-primary);
   }
 
   @media (max-width: 860px) {

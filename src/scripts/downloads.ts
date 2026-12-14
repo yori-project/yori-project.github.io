@@ -1,0 +1,228 @@
+import {
+  DEFAULT_DOWNLOAD_ID,
+  DOWNLOADS,
+  detectDownloadFromHints,
+  getDownloadById,
+  resolveDownloadId,
+  type DownloadId,
+  type DownloadTarget,
+  type LinuxArch,
+  type PlatformFamily,
+} from "../data/downloads";
+
+interface GithubReleaseAsset {
+  name?: string;
+  browser_download_url?: string;
+}
+
+interface GithubReleaseResponse {
+  tag_name?: string;
+  assets?: GithubReleaseAsset[];
+}
+
+interface NavigatorUAData {
+  platform?: string;
+  getHighEntropyValues?: (hints: string[]) => Promise<{ architecture?: string; platform?: string }>;
+}
+
+const RELEASE_API = "https://api.github.com/repos/yori-project/yori/releases/latest";
+
+export function initDownloads(): void {
+  const assetsByName = new Map<string, string>();
+  let activeId: DownloadId = DEFAULT_DOWNLOAD_ID;
+  let lastLinuxArch: LinuxArch = "x86_64";
+
+  const urlFor = (target: DownloadTarget): string =>
+    assetsByName.get(target.asset) ?? target.fallbackUrl;
+
+  const render = (): void => {
+    const target = getDownloadById(activeId);
+    if (target.os === "linux") {
+      lastLinuxArch = target.arch;
+    }
+    syncPrimaryLinks(target, urlFor(target));
+    syncMenuItems(activeId, urlFor);
+    syncInstallControls(target, lastLinuxArch);
+  };
+
+  const select = (id: DownloadId): void => {
+    activeId = id;
+    render();
+  };
+
+  bindMenuDropdown(select);
+  bindInstallControls(
+    () => lastLinuxArch,
+    () => getDownloadById(activeId).family,
+    select,
+  );
+  render();
+
+  void detectVisitorDownload().then((detected) => {
+    select(detected);
+  });
+  void hydrateReleaseAssets(assetsByName, render);
+}
+
+async function detectVisitorDownload(): Promise<DownloadId> {
+  const nav = navigator as Navigator & { userAgentData?: NavigatorUAData };
+  let platformHint = nav.userAgentData?.platform ?? "";
+  let archHint = "";
+  try {
+    const entropy = await nav.userAgentData?.getHighEntropyValues?.(["platform", "architecture"]);
+    if (entropy?.platform) platformHint = entropy.platform;
+    if (entropy?.architecture) archHint = entropy.architecture;
+  } catch {
+    // Fall back to standard platform/userAgent strings.
+  }
+  return detectDownloadFromHints(platformHint, navigator.userAgent ?? "", archHint);
+}
+
+async function hydrateReleaseAssets(
+  assetsByName: Map<string, string>,
+  onUpdated: () => void,
+): Promise<void> {
+  try {
+    const res = await fetch(RELEASE_API, { headers: { Accept: "application/vnd.github+json" } });
+    if (!res.ok) return;
+    const data = (await res.json()) as GithubReleaseResponse;
+    if (!data.tag_name || !/^v\d+\.\d+\.\d+/.test(data.tag_name)) return;
+
+    for (const el of document.querySelectorAll<HTMLElement>("[data-latest-version]")) {
+      el.textContent = data.tag_name;
+    }
+    for (const item of data.assets ?? []) {
+      if (item.name && item.browser_download_url) {
+        assetsByName.set(item.name, item.browser_download_url);
+      }
+    }
+    onUpdated();
+  } catch {
+    // Keep static fallback URLs intact if offline.
+  }
+}
+
+function syncPrimaryLinks(target: DownloadTarget, href: string): void {
+  for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-download-primary]")) {
+    link.href = href;
+    link.title = target.asset;
+  }
+  for (const label of document.querySelectorAll<HTMLElement>("[data-hero-download-label]")) {
+    label.textContent = target.heroLabel;
+  }
+  for (const icon of document.querySelectorAll<HTMLElement>("[data-os-icon]")) {
+    icon.hidden = icon.dataset.osIcon !== target.os;
+  }
+}
+
+function syncMenuItems(activeId: DownloadId, urlFor: (target: DownloadTarget) => string): void {
+  for (const item of document.querySelectorAll<HTMLAnchorElement>("[data-download-option]")) {
+    const id = item.dataset.downloadOption as DownloadId | undefined;
+    if (!id) continue;
+    const target = getDownloadById(id);
+    item.href = urlFor(target);
+    const selected = id === activeId;
+    item.classList.toggle("is-selected", selected);
+    item.setAttribute("aria-checked", String(selected));
+  }
+}
+
+function syncInstallControls(target: DownloadTarget, arch: LinuxArch): void {
+  for (const tab of document.querySelectorAll<HTMLButtonElement>("[data-platform-tab]")) {
+    const active = tab.dataset.platformTab === target.family;
+    tab.classList.toggle("is-active", active);
+    tab.setAttribute("aria-pressed", String(active));
+  }
+  const archGroup = document.querySelector<HTMLElement>("[data-arch-group]");
+  if (archGroup) {
+    archGroup.hidden = target.os !== "linux";
+  }
+  for (const btn of document.querySelectorAll<HTMLButtonElement>("[data-arch-tab]")) {
+    const active = btn.dataset.archTab === arch;
+    btn.classList.toggle("is-active", active);
+    btn.setAttribute("aria-pressed", String(active));
+  }
+  const meta = document.querySelector<HTMLElement>("[data-install-meta]");
+  if (meta) {
+    meta.textContent = target.metaNote;
+  }
+}
+
+function bindMenuDropdown(onSelect: (id: DownloadId) => void): void {
+  const wrapper = document.querySelector<HTMLElement>("[data-download-split]");
+  const toggle = document.querySelector<HTMLButtonElement>("[data-download-menu-toggle]");
+  const menu = document.querySelector<HTMLElement>("[data-download-menu]");
+  if (!wrapper || !toggle || !menu) return;
+
+  const setOpen = (open: boolean): void => {
+    menu.hidden = !open;
+    wrapper.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+  };
+
+  toggle.addEventListener("click", (event) => {
+    event.stopPropagation();
+    setOpen(menu.hidden);
+  });
+
+  bindMenuOptions(menu, onSelect, () => setOpen(false));
+  bindMenuDismiss(wrapper, menu, toggle, () => setOpen(false));
+}
+
+function bindMenuOptions(
+  menu: HTMLElement,
+  onSelect: (id: DownloadId) => void,
+  close: () => void,
+): void {
+  for (const item of menu.querySelectorAll<HTMLAnchorElement>("[data-download-option]")) {
+    item.addEventListener("click", () => {
+      const id = item.dataset.downloadOption as DownloadId | undefined;
+      if (id && DOWNLOADS.some((d) => d.id === id)) {
+        onSelect(id);
+      }
+      close();
+    });
+  }
+}
+
+function bindMenuDismiss(
+  wrapper: HTMLElement,
+  menu: HTMLElement,
+  toggle: HTMLButtonElement,
+  close: () => void,
+): void {
+  document.addEventListener("click", (event) => {
+    if (!menu.hidden && !wrapper.contains(event.target as Node)) {
+      close();
+    }
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !menu.hidden) {
+      close();
+      toggle.focus();
+    }
+  });
+}
+
+function bindInstallControls(
+  getArch: () => LinuxArch,
+  getFamily: () => PlatformFamily,
+  onSelect: (id: DownloadId) => void,
+): void {
+  for (const tab of document.querySelectorAll<HTMLButtonElement>("[data-platform-tab]")) {
+    tab.addEventListener("click", () => {
+      const family = tab.dataset.platformTab as PlatformFamily | undefined;
+      if (family) {
+        onSelect(resolveDownloadId(family, getArch()));
+      }
+    });
+  }
+  for (const btn of document.querySelectorAll<HTMLButtonElement>("[data-arch-tab]")) {
+    btn.addEventListener("click", () => {
+      const arch = btn.dataset.archTab as LinuxArch | undefined;
+      if (arch) {
+        onSelect(resolveDownloadId(getFamily(), arch));
+      }
+    });
+  }
+}

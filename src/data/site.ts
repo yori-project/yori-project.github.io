@@ -16,10 +16,6 @@ export interface RepoLink {
 const APP_REPO = "https://github.com/yori-project/yori";
 const FALLBACK_RELEASE = "v0.1.14";
 const MAC_DMG_ASSET = "Yori-macos-aarch64.dmg";
-const LINUX_DEB_AMD64_ASSET = "Yori-linux-amd64.deb";
-const LINUX_DEB_ARM64_ASSET = "Yori-linux-arm64.deb";
-const LINUX_RPM_X86_64_ASSET = "Yori-linux-x86_64.rpm";
-const LINUX_RPM_AARCH64_ASSET = "Yori-linux-aarch64.rpm";
 
 export const SITE = {
   name: "Yori",
@@ -35,10 +31,6 @@ export const SITE = {
   releasesUrl: `${APP_REPO}/releases/latest`,
   macDmgAsset: MAC_DMG_ASSET,
   macDmgUrl: `${APP_REPO}/releases/download/${FALLBACK_RELEASE}/${MAC_DMG_ASSET}`,
-  linuxDebAmd64Asset: LINUX_DEB_AMD64_ASSET,
-  linuxDebArm64Asset: LINUX_DEB_ARM64_ASSET,
-  linuxRpmX8664Asset: LINUX_RPM_X86_64_ASSET,
-  linuxRpmAarch64Asset: LINUX_RPM_AARCH64_ASSET,
 } as const;
 
 export const AGENTS: readonly AgentItem[] = [
