@@ -65,7 +65,7 @@ export function initGlobeCanvas(): void {
     mapBaseBrightness: 0.04,
     baseColor: [0.22, 0.24, 0.28],
     markerColor: LIME_RGB,
-    glowColor: [0.055, 0.058, 0.068],
+    glowColor: [0.11, 0.135, 0.155],
     scale: SCALE,
     markerElevation: ELEV,
     arcWidth: 0.55,

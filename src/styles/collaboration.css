@@ -1,3 +1,7 @@
+.collab-section {
+  overflow-x: clip;
+}
+
 .collab-split {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
@@ -70,11 +74,27 @@
   touch-action: none;
 }
 
+.collab-globe-stage::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 42% 38%, rgba(215, 242, 90, 0.22), transparent 60%),
+    radial-gradient(circle at 68% 62%, rgba(90, 169, 255, 0.2), transparent 62%),
+    radial-gradient(circle at 30% 72%, rgba(242, 169, 59, 0.12), transparent 58%);
+  filter: blur(46px);
+  pointer-events: none;
+  z-index: 0;
+}
+
 .collab-globe-stage.is-dragging {
   cursor: grabbing;
 }
 
 .collab-globe-canvas {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
   display: block;
@@ -124,6 +144,10 @@
 }
 
 @media (max-width: 900px) {
+  .collab-section {
+    overflow-x: clip;
+  }
+
   .collab-split {
     grid-template-columns: 1fr;
   }
