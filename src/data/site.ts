@@ -13,18 +13,24 @@ export interface RepoLink {
   readonly url: string;
 }
 
+const APP_REPO = "https://github.com/yori-project/yori";
+const FALLBACK_RELEASE = "v0.1.14";
+const MAC_DMG_ASSET = "Yori-macos-aarch64.dmg";
+
 export const SITE = {
   name: "Yori",
   tagline: "Terminals that never die.",
   description:
     "A fast, native terminal workspace across every machine you own — persistent sessions, AI coding agents, one-click port previews, built-in git diffs, and live sharing.",
   url: "https://yori-project.github.io",
-  fallbackRelease: "v0.1.14",
+  fallbackRelease: FALLBACK_RELEASE,
   githubOrg: "https://github.com/yori-project",
-  appRepo: "https://github.com/yori-project/yori",
+  appRepo: APP_REPO,
   daemonRepo: "https://github.com/yori-project/yori-daemon",
   relayRepo: "https://github.com/yori-project/yori-relay",
-  releasesUrl: "https://github.com/yori-project/yori/releases/latest",
+  releasesUrl: `${APP_REPO}/releases/latest`,
+  macDmgAsset: MAC_DMG_ASSET,
+  macDmgUrl: `${APP_REPO}/releases/download/${FALLBACK_RELEASE}/${MAC_DMG_ASSET}`,
 } as const;
 
 export const AGENTS: readonly AgentItem[] = [
