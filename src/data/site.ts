@@ -25,7 +25,7 @@ export const SITE = {
   name: "Yori",
   tagline: "Terminals that never die.",
   description:
-    "A fast, native terminal workspace across every machine you own — persistent sessions, AI coding agents, one-click port previews, built-in git diffs, and live sharing.",
+    "A fast, native terminal workspace across every machine you own — persistent sessions, AI coding agents, one-click port previews, built-in file editor & git diffs, and live sharing.",
   url: "https://yori-project.github.io",
   fallbackRelease: FALLBACK_RELEASE,
   githubOrg: "https://github.com/yori-project",
@@ -95,7 +95,7 @@ export const REPOS: readonly RepoLink[] = [
     name: "yori",
     role: "Desktop App",
     description:
-      "The native macOS and Linux app — workspace, split panes, file tree, git diffs, and agent sidebar.",
+      "The native macOS and Linux app — workspace, split panes, file editor, git diffs, and agent sidebar.",
     url: SITE.appRepo,
   },
   {

@@ -1,4 +1,4 @@
-/* Agents view, File Viewer, and Session Chat — exact spec from `ui/agents_view.rs`, `ui/viewer.rs`, `ui/chat/` */
+/* Agents view, File Editor, and Session Chat — exact spec from `ui/agents_view.rs`, `ui/viewer.rs`, `ui/chat/` */
 .y-agents-view {
   width: 100%;
   border-radius: 14px;
@@ -176,7 +176,7 @@
   background: #27292d;
 }
 
-/* File Viewer (`ui/viewer.rs`): 40px header, exact 13-role syntax colours */
+/* File Editor (`ui/viewer.rs`): 40px header, exact 13-role syntax colours */
 .y-viewer {
   width: 100%;
   border-radius: 14px;
@@ -210,6 +210,18 @@
   color: #f2f2ef;
 }
 
+.yv-dirty {
+  color: #d7f25a;
+  font-size: 0.86rem;
+  line-height: 1;
+  margin-left: -4px;
+}
+
+.yv-dirty[hidden],
+.yv-save[hidden] {
+  display: none;
+}
+
 .yv-path,
 .yv-meta {
   font-family: var(--font-sans);
@@ -220,17 +232,52 @@
   gap: 10px;
 }
 
+.yv-status.is-dirty {
+  color: #d7f25a;
+}
+
+.yv-status.is-saved {
+  color: #4cc38a;
+}
+
+.yv-save {
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(215, 242, 90, 0.45);
+  background: rgba(215, 242, 90, 0.12);
+  color: #d7f25a;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.yv-save:hover {
+  background: rgba(215, 242, 90, 0.2);
+}
+
+.y-tab.is-dirty svg {
+  color: #d7f25a;
+}
+
 .yv-code {
   padding: 10px 14px;
   font-family: var(--font-mono);
   font-size: 0.81rem;
   line-height: 1.62;
   overflow: auto;
+  cursor: text;
 }
 
 .yv-line {
   display: grid;
   grid-template-columns: 36px minmax(0, 1fr);
+  border-radius: 4px;
+}
+
+.yv-line:focus-within {
+  background: rgba(255, 255, 255, 0.035);
 }
 
 .yv-line span {
@@ -243,6 +290,12 @@
 .yv-line code {
   white-space: pre;
   color: #e6e6e3;
+  caret-color: #d7f25a;
+  min-height: 1.62em;
+}
+
+.yv-line code:focus {
+  outline: none;
 }
 
 .yv-line em {

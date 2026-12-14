@@ -36,7 +36,7 @@ export const DEMO_TABS: readonly DemoTab[] = [
   { id: "pairing", label: "Live Pairing" },
   { id: "changes", label: "Changes & Diffs" },
   { id: "agents", label: "Agents" },
-  { id: "viewer", label: "File Viewer" },
+  { id: "viewer", label: "File Editor" },
 ];
 
 export const INITIAL_CHAT: readonly ChatMessage[] = [

@@ -1,6 +1,7 @@
 import { DEMO_FILES, type DemoFileDoc, type DemoFileId } from "../data/demoFiles";
 import type { DemoViewId } from "../data/demoScenarios";
 import { DEMO_SESSIONS, type DemoSession, type DemoSessionId } from "../data/demoSessions";
+import { initFileEditorDemo } from "./fileEditorDemo";
 
 export interface SessionViewerController {
   readonly openSession: (id: DemoSessionId) => void;
@@ -18,10 +19,12 @@ export function initSessionViewerDemo(
     selectView("session");
   };
 
+  const editor = initFileEditorDemo();
+
   const openFile = (id: DemoFileId): void => {
     const doc = DEMO_FILES[id];
-    renderFileViewer(doc);
     updateFilesTab(doc);
+    editor.loadFile(doc);
     selectView("viewer");
     highlightFileSidebarRow(id);
   };
@@ -125,35 +128,6 @@ function highlightFileSidebarRow(id: DemoFileId): void {
   for (const row of document.querySelectorAll<HTMLButtonElement>("[data-sidebar-row]")) {
     row.classList.toggle("is-selected", row.dataset.openFile === id);
   }
-}
-
-function renderFileViewer(doc: DemoFileDoc): void {
-  setText("[data-viewer-name]", doc.name);
-  setText("[data-viewer-path]", doc.pathLabel);
-  setText("[data-viewer-lang]", doc.language);
-
-  const codeHost = document.querySelector<HTMLElement>("[data-viewer-code]");
-  if (!codeHost) return;
-  const rows = doc.lines.map((tokens, index) => {
-    const line = document.createElement("div");
-    line.className = "yv-line";
-    const num = document.createElement("span");
-    num.textContent = String(index + 1);
-    const code = document.createElement("code");
-    for (const tok of tokens) {
-      if (tok.cls) {
-        const em = document.createElement("em");
-        em.className = `syn-${tok.cls}`;
-        em.textContent = tok.text;
-        code.appendChild(em);
-      } else {
-        code.appendChild(document.createTextNode(tok.text));
-      }
-    }
-    line.append(num, code);
-    return line;
-  });
-  codeHost.replaceChildren(...rows);
 }
 
 function updateFilesTab(doc: DemoFileDoc): void {
