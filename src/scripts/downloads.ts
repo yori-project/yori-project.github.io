@@ -1,6 +1,5 @@
 import {
   DEFAULT_DOWNLOAD_ID,
-  DOWNLOADS,
   detectDownloadFromHints,
   getDownloadById,
   resolveDownloadId,
@@ -44,7 +43,7 @@ export function initDownloads(): void {
       lastLinuxArch = target.arch;
     }
     syncPrimaryLinks(target, urlFor(target));
-    syncMenuItems(activeId, urlFor);
+    syncMenuRows(target, lastLinuxArch, urlFor);
     syncInstallControls(target, lastLinuxFormat, lastLinuxArch);
   };
 
@@ -53,7 +52,7 @@ export function initDownloads(): void {
     render();
   };
 
-  bindMenuDropdown(select);
+  bindMenuDropdown(() => lastLinuxArch, select);
   bindInstallControls(
     () => lastLinuxFormat,
     () => lastLinuxArch,
@@ -118,15 +117,28 @@ function syncPrimaryLinks(target: DownloadTarget, href: string): void {
   }
 }
 
-function syncMenuItems(activeId: DownloadId, urlFor: (target: DownloadTarget) => string): void {
-  for (const item of document.querySelectorAll<HTMLAnchorElement>("[data-download-option]")) {
-    const id = item.dataset.downloadOption as DownloadId | undefined;
-    if (!id) continue;
-    const target = getDownloadById(id);
-    item.href = urlFor(target);
-    const selected = id === activeId;
-    item.classList.toggle("is-selected", selected);
-    item.setAttribute("aria-checked", String(selected));
+function menuRowTarget(family: string, arch: LinuxArch): DownloadTarget {
+  if (family === "deb") return getDownloadById(resolveDownloadId("linux", "deb", arch));
+  if (family === "rpm") return getDownloadById(resolveDownloadId("linux", "rpm", arch));
+  return getDownloadById("macos-arm64");
+}
+
+function syncMenuRows(
+  active: DownloadTarget,
+  arch: LinuxArch,
+  urlFor: (target: DownloadTarget) => string,
+): void {
+  const activeKey = active.os === "macos" ? "macos" : active.format;
+  for (const row of document.querySelectorAll<HTMLElement>("[data-menu-row]")) {
+    row.classList.toggle("is-selected", (row.dataset.menuRow ?? "") === activeKey);
+  }
+  for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-menu-family]")) {
+    const family = link.dataset.menuFamily ?? "";
+    link.href = urlFor(menuRowTarget(family, arch));
+    link.setAttribute("aria-checked", String(family === activeKey));
+  }
+  for (const sel of document.querySelectorAll<HTMLSelectElement>("[data-menu-arch]")) {
+    sel.value = arch;
   }
 }
 
@@ -156,7 +168,7 @@ function syncInstallControls(target: DownloadTarget, format: LinuxFormat, arch: 
   }
 }
 
-function bindMenuDropdown(onSelect: (id: DownloadId) => void): void {
+function bindMenuDropdown(getArch: () => LinuxArch, onSelect: (id: DownloadId) => void): void {
   const wrapper = document.querySelector<HTMLElement>("[data-download-split]");
   const toggle = document.querySelector<HTMLButtonElement>("[data-download-menu-toggle]");
   const menu = document.querySelector<HTMLElement>("[data-download-menu]");
@@ -173,22 +185,28 @@ function bindMenuDropdown(onSelect: (id: DownloadId) => void): void {
     setOpen(menu.hidden);
   });
 
-  bindMenuOptions(menu, onSelect, () => setOpen(false));
+  bindMenuOptions(menu, getArch, onSelect, () => setOpen(false));
   bindMenuDismiss(wrapper, menu, toggle, () => setOpen(false));
 }
 
 function bindMenuOptions(
   menu: HTMLElement,
+  getArch: () => LinuxArch,
   onSelect: (id: DownloadId) => void,
   close: () => void,
 ): void {
-  for (const item of menu.querySelectorAll<HTMLAnchorElement>("[data-download-option]")) {
-    item.addEventListener("click", () => {
-      const id = item.dataset.downloadOption as DownloadId | undefined;
-      if (id && DOWNLOADS.some((d) => d.id === id)) {
-        onSelect(id);
-      }
+  for (const link of menu.querySelectorAll<HTMLAnchorElement>("[data-menu-family]")) {
+    link.addEventListener("click", () => {
+      onSelect(menuRowTarget(link.dataset.menuFamily ?? "", getArch()).id);
       close();
+    });
+  }
+  for (const sel of menu.querySelectorAll<HTMLSelectElement>("[data-menu-arch]")) {
+    sel.addEventListener("click", (event) => event.stopPropagation());
+    sel.addEventListener("change", () => {
+      const fmt = sel.dataset.menuArch === "rpm" ? "rpm" : "deb";
+      const arch = sel.value === "arm64" ? "arm64" : "x86_64";
+      onSelect(resolveDownloadId("linux", fmt, arch));
     });
   }
 }

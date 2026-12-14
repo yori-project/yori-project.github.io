@@ -1,5 +1,4 @@
 ---
-import { DOWNLOADS } from "../data/downloads";
 import { SITE } from "../data/site";
 ---
 
@@ -59,26 +58,66 @@ import { SITE } from "../data/site";
       <span>Choose platform</span>
       <span data-latest-version>{SITE.fallbackRelease}</span>
     </div>
-    {
-      DOWNLOADS.map((item) => (
-        <a
-          href={item.fallbackUrl}
-          class="download-option"
-          role="menuitemradio"
-          aria-checked="false"
-          data-download-option={item.id}
-        >
-          <span class="download-option-copy">
-            <span class="download-option-title">{item.menuTitle}</span>
-            <span class="download-option-sub">{item.menuSub}</span>
-          </span>
-          <span class="download-option-right">
-            <span class="download-option-badge">{item.formatBadge}</span>
-            <span class="download-option-dot" aria-hidden="true" />
-          </span>
-        </a>
-      ))
-    }
+
+    <div class="download-row" data-menu-row="macos">
+      <a
+        href={SITE.macDmgUrl}
+        class="download-row-link"
+        role="menuitemradio"
+        aria-checked="false"
+        data-menu-family="macos"
+      >
+        <span class="download-option-copy">
+          <span class="download-option-title">macOS</span>
+          <span class="download-option-sub">Apple Silicon</span>
+        </span>
+        <span class="download-option-badge">.dmg</span>
+      </a>
+    </div>
+
+    <div class="download-row" data-menu-row="deb">
+      <a
+        href={SITE.releasesUrl}
+        class="download-row-link"
+        role="menuitemradio"
+        aria-checked="false"
+        data-menu-family="deb"
+      >
+        <span class="download-option-copy">
+          <span class="download-option-title">Ubuntu</span>
+          <span class="download-option-sub">Debian · .deb</span>
+        </span>
+      </a>
+      <label class="arch-select-wrap">
+        <span class="sr-only">Ubuntu architecture</span>
+        <select class="arch-select" data-menu-arch="deb">
+          <option value="x86_64">x86_64</option>
+          <option value="arm64">ARM64</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="download-row" data-menu-row="rpm">
+      <a
+        href={SITE.releasesUrl}
+        class="download-row-link"
+        role="menuitemradio"
+        aria-checked="false"
+        data-menu-family="rpm"
+      >
+        <span class="download-option-copy">
+          <span class="download-option-title">Fedora / RHEL</span>
+          <span class="download-option-sub">SUSE · .rpm</span>
+        </span>
+      </a>
+      <label class="arch-select-wrap">
+        <span class="sr-only">Fedora architecture</span>
+        <select class="arch-select" data-menu-arch="rpm">
+          <option value="x86_64">x86_64</option>
+          <option value="arm64">ARM64</option>
+        </select>
+      </label>
+    </div>
   </div>
 </div>
 
@@ -155,7 +194,7 @@ import { SITE } from "../data/site";
     top: calc(100% + 10px);
     left: 50%;
     transform: translateX(-50%);
-    width: 288px;
+    width: 304px;
     padding: 6px;
     border-radius: 16px;
     background: rgba(24, 25, 29, 0.96);
@@ -186,22 +225,32 @@ import { SITE } from "../data/site";
     color: var(--text-label);
   }
 
-  .download-option {
+  .download-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding: 9px 10px;
+    gap: 8px;
+    padding: 4px 6px 4px 10px;
     border-radius: 10px;
     transition: background 0.15s ease;
   }
 
-  .download-option:hover {
-    background: rgba(255, 255, 255, 0.07);
+  .download-row:hover {
+    background: rgba(255, 255, 255, 0.06);
   }
 
-  .download-option.is-selected {
+  .download-row.is-selected {
     background: rgba(215, 242, 90, 0.1);
+  }
+
+  .download-row-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+    padding: 5px 4px 5px 0;
   }
 
   .download-option-copy {
@@ -218,40 +267,81 @@ import { SITE } from "../data/site";
   }
 
   .download-option-sub {
-    font-size: 0.76rem;
+    font-size: 0.74rem;
     color: var(--text-muted);
-  }
-
-  .download-option-right {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
   }
 
   .download-option-badge {
     font-family: var(--font-mono);
     font-size: 0.72rem;
-    padding: 2px 7px;
-    border-radius: 6px;
+    padding: 3px 8px;
+    border-radius: 7px;
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid var(--border-subtle);
     color: var(--text-secondary);
   }
 
-  .download-option.is-selected .download-option-badge {
+  .download-row.is-selected .download-option-badge {
     border-color: rgba(215, 242, 90, 0.35);
     color: var(--accent-lime);
   }
 
-  .download-option-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: transparent;
+  .arch-select-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
   }
 
-  .download-option.is-selected .download-option-dot {
-    background: var(--accent-lime);
+  .arch-select-wrap::after {
+    content: "";
+    position: absolute;
+    right: 9px;
+    width: 6px;
+    height: 6px;
+    border-right: 1.5px solid var(--text-muted);
+    border-bottom: 1.5px solid var(--text-muted);
+    transform: translateY(-2px) rotate(45deg);
+    pointer-events: none;
+  }
+
+  .arch-select {
+    appearance: none;
+    -webkit-appearance: none;
+    background: var(--bg-field);
+    border: 1px solid var(--border-pane);
+    border-radius: 8px;
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    padding: 5px 24px 5px 9px;
+    cursor: pointer;
+    transition:
+      border-color 0.15s ease,
+      color 0.15s ease;
+  }
+
+  .arch-select:hover,
+  .arch-select:focus-visible {
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+    outline: none;
+  }
+
+  .download-row.is-selected .arch-select {
+    border-color: rgba(215, 242, 90, 0.38);
+    color: var(--accent-lime);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
   }
 </style>

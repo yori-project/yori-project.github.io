@@ -14,9 +14,6 @@ export interface DownloadTarget {
   readonly arch: LinuxArch;
   readonly asset: string;
   readonly heroLabel: string;
-  readonly menuTitle: string;
-  readonly menuSub: string;
-  readonly formatBadge: string;
   readonly metaNote: string;
   readonly fallbackUrl: string;
 }
@@ -31,9 +28,6 @@ export const DOWNLOADS: readonly DownloadTarget[] = [
     arch: "arm64",
     asset: "Yori-macos-aarch64.dmg",
     heroLabel: "Download for macOS",
-    menuTitle: "macOS",
-    menuSub: "Apple Silicon",
-    formatBadge: ".dmg",
     metaNote: "Yori-macos-aarch64.dmg · Apple Silicon",
     fallbackUrl: `${SITE.appRepo}/releases/download/${SITE.fallbackRelease}/Yori-macos-aarch64.dmg`,
   },
@@ -44,10 +38,7 @@ export const DOWNLOADS: readonly DownloadTarget[] = [
     arch: "x86_64",
     asset: "Yori-linux-amd64.deb",
     heroLabel: "Download for Linux",
-    menuTitle: "Debian / Ubuntu",
-    menuSub: "x86_64",
-    formatBadge: ".deb",
-    metaNote: "Yori-linux-amd64.deb · Debian & Ubuntu (x86_64)",
+    metaNote: "Yori-linux-amd64.deb · Ubuntu / Debian (x86_64)",
     fallbackUrl: SITE.releasesUrl,
   },
   {
@@ -57,10 +48,7 @@ export const DOWNLOADS: readonly DownloadTarget[] = [
     arch: "arm64",
     asset: "Yori-linux-arm64.deb",
     heroLabel: "Download for Linux",
-    menuTitle: "Debian / Ubuntu",
-    menuSub: "ARM64",
-    formatBadge: ".deb",
-    metaNote: "Yori-linux-arm64.deb · Debian & Ubuntu (ARM64)",
+    metaNote: "Yori-linux-arm64.deb · Ubuntu / Debian (ARM64)",
     fallbackUrl: SITE.releasesUrl,
   },
   {
@@ -70,10 +58,7 @@ export const DOWNLOADS: readonly DownloadTarget[] = [
     arch: "x86_64",
     asset: "Yori-linux-x86_64.rpm",
     heroLabel: "Download for Linux",
-    menuTitle: "Fedora / RHEL / SUSE",
-    menuSub: "x86_64",
-    formatBadge: ".rpm",
-    metaNote: "Yori-linux-x86_64.rpm · Fedora, RHEL & SUSE (x86_64)",
+    metaNote: "Yori-linux-x86_64.rpm · Fedora / RHEL / SUSE (x86_64)",
     fallbackUrl: SITE.releasesUrl,
   },
   {
@@ -83,10 +68,7 @@ export const DOWNLOADS: readonly DownloadTarget[] = [
     arch: "arm64",
     asset: "Yori-linux-aarch64.rpm",
     heroLabel: "Download for Linux",
-    menuTitle: "Fedora / RHEL / SUSE",
-    menuSub: "ARM64",
-    formatBadge: ".rpm",
-    metaNote: "Yori-linux-aarch64.rpm · Fedora, RHEL & SUSE (ARM64)",
+    metaNote: "Yori-linux-aarch64.rpm · Fedora / RHEL / SUSE (ARM64)",
     fallbackUrl: SITE.releasesUrl,
   },
 ];
