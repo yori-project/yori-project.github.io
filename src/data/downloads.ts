@@ -3,13 +3,14 @@ import { SITE } from "./site";
 export type DownloadId =
   "macos-arm64" | "linux-deb-amd64" | "linux-deb-arm64" | "linux-rpm-x86_64" | "linux-rpm-aarch64";
 
-export type PlatformFamily = "macos" | "linux-deb" | "linux-rpm";
+export type DownloadOs = "macos" | "linux";
+export type LinuxFormat = "deb" | "rpm";
 export type LinuxArch = "x86_64" | "arm64";
 
 export interface DownloadTarget {
   readonly id: DownloadId;
-  readonly family: PlatformFamily;
-  readonly os: "macos" | "linux";
+  readonly os: DownloadOs;
+  readonly format: LinuxFormat | "dmg";
   readonly arch: LinuxArch;
   readonly asset: string;
   readonly heroLabel: string;
@@ -25,8 +26,8 @@ export const DEFAULT_DOWNLOAD_ID: DownloadId = "macos-arm64";
 export const DOWNLOADS: readonly DownloadTarget[] = [
   {
     id: "macos-arm64",
-    family: "macos",
     os: "macos",
+    format: "dmg",
     arch: "arm64",
     asset: "Yori-macos-aarch64.dmg",
     heroLabel: "Download for macOS",
@@ -38,11 +39,11 @@ export const DOWNLOADS: readonly DownloadTarget[] = [
   },
   {
     id: "linux-deb-amd64",
-    family: "linux-deb",
     os: "linux",
+    format: "deb",
     arch: "x86_64",
     asset: "Yori-linux-amd64.deb",
-    heroLabel: "Download for Linux (.deb)",
+    heroLabel: "Download for Linux",
     menuTitle: "Debian / Ubuntu",
     menuSub: "x86_64",
     formatBadge: ".deb",
@@ -51,11 +52,11 @@ export const DOWNLOADS: readonly DownloadTarget[] = [
   },
   {
     id: "linux-deb-arm64",
-    family: "linux-deb",
     os: "linux",
+    format: "deb",
     arch: "arm64",
     asset: "Yori-linux-arm64.deb",
-    heroLabel: "Download for Linux (.deb)",
+    heroLabel: "Download for Linux",
     menuTitle: "Debian / Ubuntu",
     menuSub: "ARM64",
     formatBadge: ".deb",
@@ -64,11 +65,11 @@ export const DOWNLOADS: readonly DownloadTarget[] = [
   },
   {
     id: "linux-rpm-x86_64",
-    family: "linux-rpm",
     os: "linux",
+    format: "rpm",
     arch: "x86_64",
     asset: "Yori-linux-x86_64.rpm",
-    heroLabel: "Download for Linux (.rpm)",
+    heroLabel: "Download for Linux",
     menuTitle: "Fedora / RHEL / SUSE",
     menuSub: "x86_64",
     formatBadge: ".rpm",
@@ -77,11 +78,11 @@ export const DOWNLOADS: readonly DownloadTarget[] = [
   },
   {
     id: "linux-rpm-aarch64",
-    family: "linux-rpm",
     os: "linux",
+    format: "rpm",
     arch: "arm64",
     asset: "Yori-linux-aarch64.rpm",
-    heroLabel: "Download for Linux (.rpm)",
+    heroLabel: "Download for Linux",
     menuTitle: "Fedora / RHEL / SUSE",
     menuSub: "ARM64",
     formatBadge: ".rpm",
@@ -94,9 +95,13 @@ export function getDownloadById(id: DownloadId): DownloadTarget {
   return DOWNLOADS.find((item) => item.id === id) ?? DOWNLOADS[0];
 }
 
-export function resolveDownloadId(family: PlatformFamily, arch: LinuxArch): DownloadId {
-  if (family === "macos") return "macos-arm64";
-  if (family === "linux-rpm") {
+export function resolveDownloadId(
+  os: DownloadOs,
+  format: LinuxFormat,
+  arch: LinuxArch,
+): DownloadId {
+  if (os === "macos") return "macos-arm64";
+  if (format === "rpm") {
     return arch === "arm64" ? "linux-rpm-aarch64" : "linux-rpm-x86_64";
   }
   return arch === "arm64" ? "linux-deb-arm64" : "linux-deb-amd64";
@@ -114,5 +119,5 @@ export function detectDownloadFromHints(
   const archText = `${archHint} ${platformHint} ${userAgent}`.toLowerCase();
   const isArm = /arm64|aarch64/.test(archText);
   const isRpm = /fedora|red hat|rhel|centos|rocky|alma|suse|opensuse/.test(combined);
-  return resolveDownloadId(isRpm ? "linux-rpm" : "linux-deb", isArm ? "arm64" : "x86_64");
+  return resolveDownloadId("linux", isRpm ? "rpm" : "deb", isArm ? "arm64" : "x86_64");
 }

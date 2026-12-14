@@ -5,9 +5,10 @@ import {
   getDownloadById,
   resolveDownloadId,
   type DownloadId,
+  type DownloadOs,
   type DownloadTarget,
   type LinuxArch,
-  type PlatformFamily,
+  type LinuxFormat,
 } from "../data/downloads";
 
 interface GithubReleaseAsset {
@@ -30,6 +31,7 @@ const RELEASE_API = "https://api.github.com/repos/yori-project/yori/releases/lat
 export function initDownloads(): void {
   const assetsByName = new Map<string, string>();
   let activeId: DownloadId = DEFAULT_DOWNLOAD_ID;
+  let lastLinuxFormat: LinuxFormat = "deb";
   let lastLinuxArch: LinuxArch = "x86_64";
 
   const urlFor = (target: DownloadTarget): string =>
@@ -38,11 +40,12 @@ export function initDownloads(): void {
   const render = (): void => {
     const target = getDownloadById(activeId);
     if (target.os === "linux") {
+      lastLinuxFormat = target.format === "rpm" ? "rpm" : "deb";
       lastLinuxArch = target.arch;
     }
     syncPrimaryLinks(target, urlFor(target));
     syncMenuItems(activeId, urlFor);
-    syncInstallControls(target, lastLinuxArch);
+    syncInstallControls(target, lastLinuxFormat, lastLinuxArch);
   };
 
   const select = (id: DownloadId): void => {
@@ -52,8 +55,8 @@ export function initDownloads(): void {
 
   bindMenuDropdown(select);
   bindInstallControls(
+    () => lastLinuxFormat,
     () => lastLinuxArch,
-    () => getDownloadById(activeId).family,
     select,
   );
   render();
@@ -127,20 +130,25 @@ function syncMenuItems(activeId: DownloadId, urlFor: (target: DownloadTarget) =>
   }
 }
 
-function syncInstallControls(target: DownloadTarget, arch: LinuxArch): void {
-  for (const tab of document.querySelectorAll<HTMLButtonElement>("[data-platform-tab]")) {
-    const active = tab.dataset.platformTab === target.family;
-    tab.classList.toggle("is-active", active);
-    tab.setAttribute("aria-pressed", String(active));
-  }
-  const archGroup = document.querySelector<HTMLElement>("[data-arch-group]");
-  if (archGroup) {
-    archGroup.hidden = target.os !== "linux";
-  }
-  for (const btn of document.querySelectorAll<HTMLButtonElement>("[data-arch-tab]")) {
-    const active = btn.dataset.archTab === arch;
+function syncToggleGroup(
+  selector: string,
+  attr: "osTab" | "formatTab" | "archTab",
+  value: string,
+): void {
+  for (const btn of document.querySelectorAll<HTMLButtonElement>(selector)) {
+    const active = btn.dataset[attr] === value;
     btn.classList.toggle("is-active", active);
     btn.setAttribute("aria-pressed", String(active));
+  }
+}
+
+function syncInstallControls(target: DownloadTarget, format: LinuxFormat, arch: LinuxArch): void {
+  syncToggleGroup("[data-os-tab]", "osTab", target.os);
+  syncToggleGroup("[data-format-tab]", "formatTab", format);
+  syncToggleGroup("[data-arch-tab]", "archTab", arch);
+
+  for (const el of document.querySelectorAll<HTMLElement>("[data-linux-only]")) {
+    el.hidden = target.os !== "linux";
   }
   const meta = document.querySelector<HTMLElement>("[data-install-meta]");
   if (meta) {
@@ -205,24 +213,26 @@ function bindMenuDismiss(
 }
 
 function bindInstallControls(
+  getFormat: () => LinuxFormat,
   getArch: () => LinuxArch,
-  getFamily: () => PlatformFamily,
   onSelect: (id: DownloadId) => void,
 ): void {
-  for (const tab of document.querySelectorAll<HTMLButtonElement>("[data-platform-tab]")) {
+  for (const tab of document.querySelectorAll<HTMLButtonElement>("[data-os-tab]")) {
     tab.addEventListener("click", () => {
-      const family = tab.dataset.platformTab as PlatformFamily | undefined;
-      if (family) {
-        onSelect(resolveDownloadId(family, getArch()));
-      }
+      const os = tab.dataset.osTab as DownloadOs | undefined;
+      if (os) onSelect(resolveDownloadId(os, getFormat(), getArch()));
+    });
+  }
+  for (const btn of document.querySelectorAll<HTMLButtonElement>("[data-format-tab]")) {
+    btn.addEventListener("click", () => {
+      const fmt = btn.dataset.formatTab as LinuxFormat | undefined;
+      if (fmt) onSelect(resolveDownloadId("linux", fmt, getArch()));
     });
   }
   for (const btn of document.querySelectorAll<HTMLButtonElement>("[data-arch-tab]")) {
     btn.addEventListener("click", () => {
       const arch = btn.dataset.archTab as LinuxArch | undefined;
-      if (arch) {
-        onSelect(resolveDownloadId(getFamily(), arch));
-      }
+      if (arch) onSelect(resolveDownloadId("linux", getFormat(), arch));
     });
   }
 }

@@ -16,35 +16,37 @@ const pairCmd = "yori pair --anywhere";
 
         <div class="platform-picker">
           <div class="seg-track" role="group" aria-label="Operating system">
-            <button
-              type="button"
-              class="seg-btn is-active"
-              data-platform-tab="macos"
-              aria-pressed="true"
-            >
+            <button type="button" class="seg-btn is-active" data-os-tab="macos" aria-pressed="true">
               macOS
             </button>
-            <button
-              type="button"
-              class="seg-btn"
-              data-platform-tab="linux-deb"
-              aria-pressed="false"
-            >
-              Linux .deb
-            </button>
-            <button
-              type="button"
-              class="seg-btn"
-              data-platform-tab="linux-rpm"
-              aria-pressed="false"
-            >
-              Linux .rpm
+            <button type="button" class="seg-btn" data-os-tab="linux" aria-pressed="false">
+              Linux
             </button>
           </div>
 
           <div
-            class="seg-track seg-track-arch"
-            data-arch-group
+            class="seg-track seg-track-mono"
+            data-linux-only
+            role="group"
+            aria-label="Package format"
+            hidden
+          >
+            <button
+              type="button"
+              class="seg-btn is-active"
+              data-format-tab="deb"
+              aria-pressed="true"
+            >
+              .deb
+            </button>
+            <button type="button" class="seg-btn" data-format-tab="rpm" aria-pressed="false">
+              .rpm
+            </button>
+          </div>
+
+          <div
+            class="seg-track seg-track-mono"
+            data-linux-only
             role="group"
             aria-label="Architecture"
             hidden
@@ -186,7 +188,7 @@ const pairCmd = "yori pair --anywhere";
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
   }
 
-  .seg-track-arch .seg-btn {
+  .seg-track-mono .seg-btn {
     font-family: var(--font-mono);
     font-size: 0.74rem;
     padding: 6px 10px;
