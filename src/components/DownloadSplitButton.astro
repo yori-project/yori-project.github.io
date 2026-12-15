@@ -11,6 +11,13 @@ import { SITE } from "../data/site";
         ></path>
       </svg>
     </span>
+    <span class="os-icon" data-os-icon="windows" hidden>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path
+          d="M3 4.5 11.2 3.3v8.1H3V4.5Zm9.4-1.4L21 2v9.4h-8.6V3.1ZM3 12.6h8.2v8.1L3 19.5v-6.9Zm9.4 0H21V22l-8.6-1.1v-8.3Z"
+        ></path>
+      </svg>
+    </span>
     <span class="os-icon" data-os-icon="linux" hidden>
       <svg
         width="16"
@@ -72,6 +79,22 @@ import { SITE } from "../data/site";
           <span class="download-option-sub">Apple Silicon</span>
         </span>
         <span class="download-option-badge">.dmg</span>
+      </a>
+    </div>
+
+    <div class="download-row" data-menu-row="windows">
+      <a
+        href={SITE.winZipUrl}
+        class="download-row-link"
+        role="menuitemradio"
+        aria-checked="false"
+        data-menu-family="windows"
+      >
+        <span class="download-option-copy">
+          <span class="download-option-title">Windows</span>
+          <span class="download-option-sub">x86_64 · Linux servers</span>
+        </span>
+        <span class="download-option-badge">.zip</span>
       </a>
     </div>
 

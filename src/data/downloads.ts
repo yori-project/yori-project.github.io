@@ -1,16 +1,21 @@
 import { SITE } from "./site";
 
 export type DownloadId =
-  "macos-arm64" | "linux-deb-amd64" | "linux-deb-arm64" | "linux-rpm-x86_64" | "linux-rpm-aarch64";
+  | "macos-arm64"
+  | "windows-x86_64"
+  | "linux-deb-amd64"
+  | "linux-deb-arm64"
+  | "linux-rpm-x86_64"
+  | "linux-rpm-aarch64";
 
-export type DownloadOs = "macos" | "linux";
+export type DownloadOs = "macos" | "windows" | "linux";
 export type LinuxFormat = "deb" | "rpm";
 export type LinuxArch = "x86_64" | "arm64";
 
 export interface DownloadTarget {
   readonly id: DownloadId;
   readonly os: DownloadOs;
-  readonly format: LinuxFormat | "dmg";
+  readonly format: LinuxFormat | "dmg" | "zip";
   readonly arch: LinuxArch;
   readonly asset: string;
   readonly heroLabel: string;
@@ -19,6 +24,10 @@ export interface DownloadTarget {
 }
 
 export const DEFAULT_DOWNLOAD_ID: DownloadId = "macos-arm64";
+
+function fallbackAssetUrl(asset: string): string {
+  return `${SITE.appRepo}/releases/download/${SITE.fallbackRelease}/${asset}`;
+}
 
 export const DOWNLOADS: readonly DownloadTarget[] = [
   {
@@ -29,7 +38,17 @@ export const DOWNLOADS: readonly DownloadTarget[] = [
     asset: "Yori-macos-aarch64.dmg",
     heroLabel: "Download for macOS",
     metaNote: "Yori-macos-aarch64.dmg · Apple Silicon",
-    fallbackUrl: `${SITE.appRepo}/releases/download/${SITE.fallbackRelease}/Yori-macos-aarch64.dmg`,
+    fallbackUrl: fallbackAssetUrl("Yori-macos-aarch64.dmg"),
+  },
+  {
+    id: "windows-x86_64",
+    os: "windows",
+    format: "zip",
+    arch: "x86_64",
+    asset: "Yori-windows-x86_64.zip",
+    heroLabel: "Download for Windows",
+    metaNote: "Yori-windows-x86_64.zip · x86_64 · Remote Linux servers",
+    fallbackUrl: fallbackAssetUrl("Yori-windows-x86_64.zip"),
   },
   {
     id: "linux-deb-amd64",
@@ -39,7 +58,7 @@ export const DOWNLOADS: readonly DownloadTarget[] = [
     asset: "Yori-linux-amd64.deb",
     heroLabel: "Download for Linux",
     metaNote: "Yori-linux-amd64.deb · Ubuntu / Debian (x86_64)",
-    fallbackUrl: SITE.releasesUrl,
+    fallbackUrl: fallbackAssetUrl("Yori-linux-amd64.deb"),
   },
   {
     id: "linux-deb-arm64",
@@ -49,7 +68,7 @@ export const DOWNLOADS: readonly DownloadTarget[] = [
     asset: "Yori-linux-arm64.deb",
     heroLabel: "Download for Linux",
     metaNote: "Yori-linux-arm64.deb · Ubuntu / Debian (ARM64)",
-    fallbackUrl: SITE.releasesUrl,
+    fallbackUrl: fallbackAssetUrl("Yori-linux-arm64.deb"),
   },
   {
     id: "linux-rpm-x86_64",
@@ -59,7 +78,7 @@ export const DOWNLOADS: readonly DownloadTarget[] = [
     asset: "Yori-linux-x86_64.rpm",
     heroLabel: "Download for Linux",
     metaNote: "Yori-linux-x86_64.rpm · Fedora / RHEL / SUSE (x86_64)",
-    fallbackUrl: SITE.releasesUrl,
+    fallbackUrl: fallbackAssetUrl("Yori-linux-x86_64.rpm"),
   },
   {
     id: "linux-rpm-aarch64",
@@ -69,7 +88,7 @@ export const DOWNLOADS: readonly DownloadTarget[] = [
     asset: "Yori-linux-aarch64.rpm",
     heroLabel: "Download for Linux",
     metaNote: "Yori-linux-aarch64.rpm · Fedora / RHEL / SUSE (ARM64)",
-    fallbackUrl: SITE.releasesUrl,
+    fallbackUrl: fallbackAssetUrl("Yori-linux-aarch64.rpm"),
   },
 ];
 
@@ -83,6 +102,7 @@ export function resolveDownloadId(
   arch: LinuxArch,
 ): DownloadId {
   if (os === "macos") return "macos-arm64";
+  if (os === "windows") return "windows-x86_64";
   if (format === "rpm") {
     return arch === "arm64" ? "linux-rpm-aarch64" : "linux-rpm-x86_64";
   }
@@ -95,6 +115,9 @@ export function detectDownloadFromHints(
   archHint: string,
 ): DownloadId {
   const combined = `${platformHint} ${userAgent}`.toLowerCase();
+  if (/\bwindows\b|\bwin(?:32|64)\b|\bwow64\b/.test(combined)) {
+    return "windows-x86_64";
+  }
   if (!combined.includes("linux") || combined.includes("android")) {
     return DEFAULT_DOWNLOAD_ID;
   }

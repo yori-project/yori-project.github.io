@@ -10,14 +10,17 @@ const pairCmd = "yori pair --anywhere";
       <div class="install-col">
         <h2 class="section-heading">Get Yori</h2>
         <p class="section-sub">
-          Free and open source for macOS and Linux. Self-contained packages include the desktop app
-          and <code>yori</code> daemon.
+          Free and open source for macOS, Linux, and Windows. macOS and Linux packages include the
+          desktop app and <code>yori</code> daemon; Windows connects directly to your Linux servers.
         </p>
 
         <div class="platform-picker">
           <div class="seg-track" role="group" aria-label="Operating system">
             <button type="button" class="seg-btn is-active" data-os-tab="macos" aria-pressed="true">
               macOS
+            </button>
+            <button type="button" class="seg-btn" data-os-tab="windows" aria-pressed="false">
+              Windows
             </button>
             <button type="button" class="seg-btn" data-os-tab="linux" aria-pressed="false">
               Linux

@@ -14,8 +14,9 @@ export interface RepoLink {
 }
 
 const APP_REPO = "https://github.com/yori-project/yori";
-const FALLBACK_RELEASE = "v0.1.14";
+const FALLBACK_RELEASE = "v0.1.19";
 const MAC_DMG_ASSET = "Yori-macos-aarch64.dmg";
+const WIN_ZIP_ASSET = "Yori-windows-x86_64.zip";
 
 export const SITE = {
   name: "Yori",
@@ -31,6 +32,8 @@ export const SITE = {
   releasesUrl: `${APP_REPO}/releases/latest`,
   macDmgAsset: MAC_DMG_ASSET,
   macDmgUrl: `${APP_REPO}/releases/download/${FALLBACK_RELEASE}/${MAC_DMG_ASSET}`,
+  winZipAsset: WIN_ZIP_ASSET,
+  winZipUrl: `${APP_REPO}/releases/download/${FALLBACK_RELEASE}/${WIN_ZIP_ASSET}`,
 } as const;
 
 export const AGENTS: readonly AgentItem[] = [
@@ -87,7 +90,7 @@ export const REPOS: readonly RepoLink[] = [
     name: "yori",
     role: "Desktop App",
     description:
-      "The native macOS and Linux app — workspace, split panes, file editor, git diffs, and agent sidebar.",
+      "The native macOS, Linux, and Windows app — workspace, split panes, file editor, git diffs, and agent sidebar.",
     url: SITE.appRepo,
   },
   {

@@ -118,6 +118,7 @@ function syncPrimaryLinks(target: DownloadTarget, href: string): void {
 }
 
 function menuRowTarget(family: string, arch: LinuxArch): DownloadTarget {
+  if (family === "windows") return getDownloadById("windows-x86_64");
   if (family === "deb") return getDownloadById(resolveDownloadId("linux", "deb", arch));
   if (family === "rpm") return getDownloadById(resolveDownloadId("linux", "rpm", arch));
   return getDownloadById("macos-arm64");
@@ -128,7 +129,7 @@ function syncMenuRows(
   arch: LinuxArch,
   urlFor: (target: DownloadTarget) => string,
 ): void {
-  const activeKey = active.os === "macos" ? "macos" : active.format;
+  const activeKey = active.os === "linux" ? active.format : active.os;
   for (const row of document.querySelectorAll<HTMLElement>("[data-menu-row]")) {
     row.classList.toggle("is-selected", (row.dataset.menuRow ?? "") === activeKey);
   }
