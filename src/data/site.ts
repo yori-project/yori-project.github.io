@@ -24,6 +24,9 @@ export const SITE = {
   description:
     "A fast, native terminal workspace across every machine you own — persistent sessions, AI coding agents, one-click port previews, built-in file editor & git diffs, and live sharing.",
   url: "https://yori-project.github.io",
+  ogImage: "https://yori-project.github.io/og-image.png",
+  ogImageAlt:
+    "Yori — Terminals that never die. Native terminal workspace with persistent sessions, AI coding agents, port previews, and live sharing.",
   fallbackRelease: FALLBACK_RELEASE,
   githubOrg: "https://github.com/yori-project",
   appRepo: APP_REPO,
