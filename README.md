@@ -11,6 +11,12 @@ pnpm run build        # astro check (strict TypeScript) + static build into dist
 pnpm run format:check # Prettier formatting check
 ```
 
+## Panel catalogue
+
+Deploy the verified `public/panels/approvals.json` and `public/panels/catalog.json` together.
+Preserve their exact bytes. Follow the [catalogue operator guide](https://github.com/yori-project/plugins/blob/main/docs/operator.md)
+to verify the signature, generation and served files before advancing the checkpoint.
+
 ## Custom Domain & Screenshots
 
 - **Custom domain:** Add a `public/CNAME` file containing your domain, update `site` in `astro.config.ts`, and point your DNS record at GitHub Pages.
