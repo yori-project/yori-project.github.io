@@ -1,0 +1,60 @@
+---
+import AgentTerminal from "./AgentTerminal.astro";
+import FilePreview from "./FilePreview.astro";
+import ChangesPreview from "./ChangesPreview.astro";
+import BrowserPreview from "./BrowserPreview.astro";
+import AgentCompatibility from "./AgentCompatibility.astro";
+import "../../styles/agent-kit.css";
+import "../../styles/agent-kit-previews.css";
+import "../../styles/agent-browser.css";
+---
+
+<section id="agent-kit" class="section ak-section" data-agent-kit>
+  <div class="container">
+    <div class="ak-header" data-reveal>
+      <span class="ak-eyebrow">YORI AGENT KIT</span>
+      <h2 class="section-heading">Your agents can show you their work.</h2>
+      <p class="section-sub">
+        An agent running on a remote Linux server can open files, bring up Git changes, and inspect
+        a live browser right inside your Yori desktop. <strong>You stay in control.</strong>
+      </p>
+    </div>
+
+    <div class="ak-window" data-reveal>
+      <div class="ak-bridge-bar">
+        <div class="ak-bridge-route">
+          <span class="ak-node">dev-box · Linux</span>
+          <span class="ak-wire" aria-hidden="true"></span>
+          <span class="ak-wire-label">Encrypted QUIC / relay</span>
+          <span class="ak-wire" aria-hidden="true"></span>
+          <span class="ak-node is-local">Your desktop</span>
+        </div>
+        <span class="ak-sim-tag">Interactive simulation</span>
+      </div>
+
+      <div class="ak-split">
+        <AgentTerminal />
+        <div class="ak-result-host">
+          <FilePreview />
+          <ChangesPreview />
+          <BrowserPreview />
+        </div>
+      </div>
+
+      <div class="ak-status-bar" aria-live="polite" data-ak-status data-tone="ok">
+        ✓ Opened beside the terminal. Your active editor is untouched.
+      </div>
+    </div>
+
+    <p class="ak-caption" data-ak-caption>
+      Opens a read-only split beside the agent. Your focus and unsaved edits stay intact.
+    </p>
+
+    <AgentCompatibility />
+  </div>
+</section>
+
+<script>
+  import { initAgentKitDemo } from "../../scripts/agent-kit/agentKitDemo";
+  initAgentKitDemo();
+</script>

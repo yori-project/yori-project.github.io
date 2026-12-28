@@ -36,14 +36,6 @@ function initBrowserTabs(): void {
 }
 
 function initBrowserActions(): void {
-  const cdpBtn = document.querySelector<HTMLButtonElement>("[data-toggle-cdp]");
-  const cdpBanner = document.querySelector<HTMLElement>("[data-cdp-banner]");
-  cdpBtn?.addEventListener("click", () => {
-    const active = cdpBtn.classList.toggle("is-active");
-    cdpBtn.setAttribute("aria-pressed", String(active));
-    if (cdpBanner) cdpBanner.hidden = !active;
-  });
-
   const sendBtn = document.querySelector<HTMLButtonElement>("[data-browser-send-invoice]");
   const list = document.querySelector<HTMLElement>("[data-invoice-list]");
   let nextInvoice = 96;

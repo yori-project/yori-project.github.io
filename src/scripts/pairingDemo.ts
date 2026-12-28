@@ -1,13 +1,9 @@
-import type { DemoViewId } from "../data/demoScenarios";
-
 export interface PairingController {
   readonly setActive: (active: boolean) => void;
+  readonly toggleDriver: () => void;
 }
 
-export function initPairingDemo(
-  selectView: (id: DemoViewId) => void,
-  setChatOpen: (open: boolean) => void,
-): PairingController {
+export function initPairingDemo(setChatOpen: (open: boolean) => void): PairingController {
   let driver: "maya" | "you" = "maya";
   let pairingOn = false;
 
@@ -24,6 +20,11 @@ export function initPairingDemo(
     claudePane?.classList.toggle("is-shared-you", pairingOn && !isMaya);
   };
 
+  const toggleDriver = (): void => {
+    driver = driver === "maya" ? "you" : "maya";
+    renderDriver();
+  };
+
   const setActive = (active: boolean): void => {
     pairingOn = active;
     split?.classList.toggle("is-single", active);
@@ -37,22 +38,12 @@ export function initPairingDemo(
   for (const btn of document.querySelectorAll<HTMLButtonElement>("[data-toggle-driver]")) {
     btn.addEventListener("click", (event) => {
       event.stopPropagation();
-      driver = driver === "maya" ? "you" : "maya";
-      renderDriver();
-    });
-  }
-
-  for (const btn of document.querySelectorAll<HTMLElement>("[data-try-pairing]")) {
-    btn.addEventListener("click", () => {
-      selectView("pairing");
-      document
-        .querySelector<HTMLElement>("[data-yori-window]")
-        ?.scrollIntoView({ behavior: "smooth", block: "center" });
+      toggleDriver();
     });
   }
 
   renderDriver();
-  return { setActive };
+  return { setActive, toggleDriver };
 }
 
 function syncDriverIndicators(isMaya: boolean): void {

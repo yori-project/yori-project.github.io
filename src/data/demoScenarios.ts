@@ -1,11 +1,6 @@
 export type DemoViewId =
   "workspace" | "browser" | "desktop" | "pairing" | "changes" | "agents" | "viewer" | "session";
 
-export interface DemoTab {
-  readonly id: DemoViewId;
-  readonly label: string;
-}
-
 export interface DiffLine {
   readonly kind: "ctx" | "add" | "del" | "fold";
   readonly oldNum?: string;
@@ -31,16 +26,6 @@ export interface ChatMessage {
   readonly time: string;
   readonly text: string;
 }
-
-export const DEMO_TABS: readonly DemoTab[] = [
-  { id: "workspace", label: "Workspace" },
-  { id: "browser", label: "Browser" },
-  { id: "desktop", label: "Remote Desktop" },
-  { id: "pairing", label: "Live Pairing" },
-  { id: "changes", label: "Changes & Diffs" },
-  { id: "agents", label: "Agents" },
-  { id: "viewer", label: "File Editor" },
-];
 
 export const INITIAL_CHAT: readonly ChatMessage[] = [
   {

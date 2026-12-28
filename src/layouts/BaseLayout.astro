@@ -53,6 +53,9 @@ const { title = `${SITE.name} — ${SITE.tagline}`, description = SITE.descripti
   <body>
     <slot />
     <script>
+      import { initSiteControls } from "../scripts/siteControls";
+      initSiteControls();
+
       const items = document.querySelectorAll<HTMLElement>("[data-reveal]");
       if ("IntersectionObserver" in window) {
         const io = new IntersectionObserver(

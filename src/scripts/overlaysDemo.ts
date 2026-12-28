@@ -75,7 +75,9 @@ function initShareModal(): () => void {
   const makeBtn = document.querySelector<HTMLButtonElement>("[data-make-code]");
 
   const open = (): void => {
-    if (overlay) overlay.hidden = false;
+    if (!overlay) return;
+    overlay.hidden = false;
+    makeBtn?.focus();
   };
   const close = (): void => {
     if (overlay) overlay.hidden = true;
@@ -87,6 +89,9 @@ function initShareModal(): () => void {
   document.querySelector<HTMLButtonElement>("[data-close-share]")?.addEventListener("click", close);
   overlay?.addEventListener("click", (event) => {
     if (event.target === overlay) close();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && overlay && !overlay.hidden) close();
   });
 
   for (const btn of document.querySelectorAll<HTMLButtonElement>("[data-share-opt]")) {

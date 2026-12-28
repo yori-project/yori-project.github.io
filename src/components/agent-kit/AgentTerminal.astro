@@ -1,0 +1,54 @@
+---
+import { AGENT_TOOLS } from "../../data/agentKit";
+import YoriIcon from "../demo/YoriIcon.astro";
+---
+
+<section class="ak-term-pane" aria-label="Remote coding agent terminal">
+  <header class="ak-pane-head">
+    <div class="ak-ph-left">
+      <img src="/icons/claude-code.svg" width="14" height="14" alt="" />
+      <span class="ak-dot is-lime"></span>
+      <strong>Claude Code</strong>
+    </div>
+    <span class="ak-ph-meta">
+      <YoriIcon name="branch" size={11} /> feat/billing
+    </span>
+  </header>
+
+  <div class="ak-term-body">
+    <div class="ak-tline ak-t-dim">~/acme-api · dev-box</div>
+    <div class="ak-tline ak-t-copy">
+      I've updated the billing retry policy and verified the idempotency header. Pick a tool call
+      below to watch it open directly in your desktop:
+    </div>
+
+    <div class="ak-tool-label">TRY A TOOL CALL</div>
+
+    <div class="ak-tools" role="group" aria-label="Agent Kit tool calls">
+      {
+        AGENT_TOOLS.map((tool, index) => (
+          <button
+            type="button"
+            class:list={["ak-tool-btn", index === 0 && "is-active"]}
+            data-ak-tool={tool.id}
+            aria-pressed={index === 0 ? "true" : "false"}
+          >
+            <span class="ak-tool-arrow" aria-hidden="true">
+              ▶
+            </span>
+            <span class="ak-tool-meta">
+              <span class="ak-tool-name">{tool.name}</span>
+              <span class="ak-tool-target">{tool.target}</span>
+            </span>
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="ak-caret-row" aria-hidden="true">
+      <span class="ak-caret-prompt">&gt;</span>
+      <span class="ak-caret"></span>
+      <span class="ak-caret-note">Focus stays here — never stolen</span>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,52 @@
+---
+import { AGENT_KIT_HIGHLIGHT_LINES } from "../../data/agentKit";
+import { DEMO_FILES } from "../../data/demoFiles";
+
+const doc = DEMO_FILES["retry.ts"];
+const visibleLines = doc.lines.slice(0, 15);
+---
+
+<section
+  class="ak-result-pane is-highlighted"
+  data-ak-pane="file"
+  aria-label="Read-only file split"
+>
+  <header class="ak-pane-head">
+    <div class="ak-file-tabs">
+      <span class="ak-file-tab is-active">
+        <strong>retry.ts</strong>
+        <span class="ak-ro-badge">Read only</span>
+      </span>
+      <span class="ak-file-tab is-untouched" title="Your unsaved edits remain untouched">
+        notes.md <span class="ak-dirty-dot" aria-label="unsaved">•</span>
+      </span>
+    </div>
+    <span class="ak-ph-meta">src/billing/retry.ts</span>
+  </header>
+
+  <div class="ak-code-body">
+    {
+      visibleLines.map((tokens, idx) => {
+        const lineNum = idx + 1;
+        const hit = AGENT_KIT_HIGHLIGHT_LINES.has(lineNum);
+        return (
+          <div class:list={["ak-code-row", hit && "is-hit"]}>
+            <span class="ak-line-num">{lineNum}</span>
+            <code class="ak-line-code">
+              {tokens.length === 0
+                ? "\u00a0"
+                : tokens.map((tok) =>
+                    tok.cls ? <em class={`syn-${tok.cls}`}>{tok.text}</em> : tok.text,
+                  )}
+            </code>
+          </div>
+        );
+      })
+    }
+  </div>
+
+  <footer class="ak-result-foot">
+    <span>Highlighted by Claude Code · L9–12</span>
+    <span>Read-only overlay · edits stay safe</span>
+  </footer>
+</section>

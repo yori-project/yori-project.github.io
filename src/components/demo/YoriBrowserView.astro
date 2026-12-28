@@ -27,16 +27,9 @@ import YoriIcon from "./YoriIcon.astro";
       <span class="yb-tunnel-pill" title="Forwarded over encrypted QUIC from dev-box">
         dev-box:8080 · E2E
       </span>
-      <button
-        type="button"
-        class="yb-cdp-pill is-active"
-        data-toggle-cdp
-        aria-pressed="true"
-        title="Toggle Claude Code MCP browser inspection"
-      >
-        <img src="/icons/claude-code.svg" width="12" height="12" alt="" />
-        <span>Agent MCP</span>
-      </button>
+      <span class="yb-profile-pill" title="Personal preview profile — isolated from agent browser">
+        Personal preview
+      </span>
       <button
         type="button"
         class="y-act"
@@ -83,14 +76,6 @@ import YoriIcon from "./YoriIcon.astro";
         <button type="button" class="yb-app-cta" data-browser-send-invoice>
           + Send test invoice
         </button>
-      </div>
-
-      <div class="yb-cdp-banner" data-cdp-banner>
-        <span class="yb-cdp-dot"></span>
-        <span>
-          <strong>Claude Code</strong> is attached via in-process DevTools MCP — inspecting DOM &amp;
-          network with zero open debug ports.
-        </span>
       </div>
 
       <div class="yb-metrics">

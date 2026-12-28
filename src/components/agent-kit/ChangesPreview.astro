@@ -1,0 +1,58 @@
+---
+import { DEMO_DIFF_FILES } from "../../data/demoScenarios";
+import YoriIcon from "../demo/YoriIcon.astro";
+
+const targetDiff = DEMO_DIFF_FILES[1];
+const visibleDiffLines = targetDiff.lines.slice(0, 14);
+---
+
+<section class="ak-result-pane" data-ak-pane="changes" hidden aria-label="Targeted Git changes">
+  <header class="ak-pane-head">
+    <div class="ak-ph-left">
+      <YoriIcon name="branch" size={13} />
+      <strong>Git Changes</strong>
+      <span class="ak-ph-meta">feat/billing</span>
+    </div>
+    <span class="ak-diff-counts">
+      <span class="ak-add">+24</span>
+      <span class="ak-del">−11</span>
+    </span>
+  </header>
+
+  <div class="ak-changes-grid">
+    <aside class="ak-changes-files" aria-label="Changed files">
+      {
+        DEMO_DIFF_FILES.map((file) => {
+          const isTarget = file.id === targetDiff.id;
+          return (
+            <div class:list={["ak-cf-row", isTarget && "is-selected"]}>
+              <span class="ak-cf-name">{file.path.split("/").pop()}</span>
+              <span class="ak-cf-stat">+{file.added}</span>
+            </div>
+          );
+        })
+      }
+    </aside>
+
+    <div class="ak-diff-view">
+      <div class="ak-diff-path">{targetDiff.path} · {targetDiff.hunkHeader}</div>
+      <div class="ak-diff-lines">
+        {
+          visibleDiffLines.map((line) => (
+            <div class:list={["ak-diff-line", `is-${line.kind}`]}>
+              <span class="ak-diff-sign">
+                {line.kind === "add" ? "+" : line.kind === "del" ? "−" : " "}
+              </span>
+              <code>{line.text}</code>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <footer class="ak-result-foot">
+    <span>Scrolled directly to src/routes/invoices.ts</span>
+    <span>Agent terminal stays open beside it</span>
+  </footer>
+</section>

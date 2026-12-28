@@ -1,0 +1,400 @@
+---
+import YoriIcon from "./demo/YoriIcon.astro";
+---
+
+<div class="conn-wrap" data-connection-demo>
+  <div class="conn-glow" aria-hidden="true"></div>
+  <div class="conn-window" aria-label="Interactive remote persistence simulation">
+    <header class="conn-head">
+      <div class="conn-head-left">
+        <span class="conn-live-dot"></span>
+        <YoriIcon name="server" size={13} />
+        <strong>dev-box</strong>
+        <span class="conn-dim">· Linux</span>
+        <span class="conn-session">acme-api</span>
+      </div>
+      <div class="conn-pill" data-conn-pill data-state="lan">
+        <span class="conn-pill-dot"></span>
+        <span data-conn-label>Direct LAN</span>
+      </div>
+    </header>
+
+    <div class="conn-panes">
+      <section class="conn-pane">
+        <div class="conn-panebar">
+          <div class="conn-pb-left">
+            <img src="/icons/python.png" width="13" height="13" alt="" />
+            <span class="conn-dot is-green"></span>
+            <span>api-server</span>
+          </div>
+          <a
+            href="#workspace"
+            class="conn-port-chip"
+            data-hero-open-browser
+            title="Preview :8080 in the Workspace Chromium browser"
+          >
+            :8080 ↗
+          </a>
+        </div>
+        <div class="conn-term">
+          <div class="ctl is-dim">$ pnpm dev</div>
+          <div class="ctl"><span class="ct-green">✓</span> ACME API v2.4 ready in 148ms</div>
+          <div class="ctl">&nbsp;</div>
+          <div class="ctl">
+            <span class="ct-dim">15:41:02</span>
+            <span class="ct-green">GET </span> /health <span class="ct-green">200</span>
+          </div>
+          <div class="ctl">
+            <span class="ct-dim">15:41:19</span>
+            <span class="ct-amber">WARN</span> POST /invoices <span class="ct-amber">429</span>
+          </div>
+          <div class="ctl is-dim">Retry scheduled with ±25% jitter…</div>
+          <div class="ctl conn-new-line" data-conn-server-after hidden>
+            <span class="ct-dim">15:41:20</span>
+            <span class="ct-blue">POST</span> /invoices <span class="ct-green">201 ok</span>
+            <span class="ct-dim">38ms</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="conn-pane is-focused">
+        <div class="conn-panebar">
+          <div class="conn-pb-left">
+            <img src="/icons/claude-code.svg" width="13" height="13" alt="" />
+            <span class="conn-dot is-lime"></span>
+            <span>Claude Code</span>
+          </div>
+          <span class="conn-branch">
+            <YoriIcon name="branch" size={11} /> feat/billing
+          </span>
+        </div>
+        <div class="conn-term">
+          <div class="ctl">
+            <span class="ct-bold">&gt;</span> Fix billing retries and add idempotency keys
+          </div>
+          <div class="ctl">&nbsp;</div>
+          <div class="ctl"><span class="ct-green">✓</span> Read src/billing/retry.ts</div>
+          <div class="ctl"><span class="ct-green">✓</span> Updated src/routes/invoices.ts</div>
+          <div class="ctl" data-conn-agent-running>
+            <span class="ct-lime">●</span> Running <code>pnpm test -- billing</code>…
+          </div>
+          <div class="ctl conn-new-line" data-conn-agent-done hidden>
+            <span class="ct-green">✓</span> 14 billing tests passed <span class="ct-dim"
+              >(184ms)</span
+            >
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="conn-foot">
+      <div class="conn-foot-left" aria-live="polite">
+        <span class="conn-echo-dot"></span>
+        <span data-conn-status>Instant local typing</span>
+      </div>
+      <button type="button" class="conn-switch-btn" data-switch-wifi>Switch Wi-Fi</button>
+    </footer>
+  </div>
+
+  <p class="conn-caption">
+    Direct on LAN · Encrypted relay anywhere · Local typing predictions make high-latency servers
+    feel instant (never predicted for passwords)
+  </p>
+</div>
+
+<script>
+  import { initConnectionDemo } from "../scripts/connectionDemo";
+  initConnectionDemo();
+</script>
+
+<style>
+  .conn-wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .conn-glow {
+    position: absolute;
+    inset: -32px -40px -44px;
+    border-radius: 44px;
+    background: radial-gradient(
+      ellipse 64% 58% at 50% 42%,
+      rgba(215, 242, 90, 0.16),
+      transparent 72%
+    );
+    filter: blur(42px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .conn-window {
+    position: relative;
+    z-index: 1;
+    border-radius: 20px;
+    background: #111215;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow:
+      0 32px 90px rgba(0, 0, 0, 0.72),
+      0 0 0 1px rgba(215, 242, 90, 0.06);
+    overflow: hidden;
+    text-align: left;
+  }
+
+  .conn-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    background: #161719;
+    border-bottom: 1px solid #232528;
+  }
+
+  .conn-head-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--text-primary);
+  }
+
+  .conn-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--state-running);
+  }
+
+  .conn-dim {
+    color: var(--text-muted);
+  }
+
+  .conn-session {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-secondary);
+  }
+
+  .conn-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 11px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    background: rgba(76, 195, 138, 0.14);
+    color: var(--state-running);
+    border: 1px solid rgba(76, 195, 138, 0.32);
+    transition:
+      background 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .conn-pill[data-state="reconnecting"] {
+    background: rgba(242, 169, 59, 0.15);
+    color: var(--accent-amber);
+    border-color: rgba(242, 169, 59, 0.42);
+  }
+
+  .conn-pill[data-state="relay"] {
+    background: rgba(90, 169, 255, 0.14);
+    color: #8ac2ff;
+    border-color: rgba(90, 169, 255, 0.35);
+  }
+
+  .conn-pill-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .conn-panes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 10px;
+    background: #09090b;
+  }
+
+  .conn-pane {
+    border-radius: 14px;
+    background: #1b1c1f;
+    border: 1px solid #2a2c30;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 238px;
+  }
+
+  .conn-pane.is-focused {
+    border-color: rgba(215, 242, 90, 0.65);
+  }
+
+  .conn-panebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+    border-bottom: 1px solid #232528;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .conn-pb-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .conn-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+  }
+
+  .conn-dot.is-green {
+    background: var(--state-running);
+  }
+
+  .conn-dot.is-lime {
+    background: var(--accent-lime);
+  }
+
+  .conn-port-chip {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    padding: 2px 9px;
+    border-radius: var(--radius-pill);
+    background: rgba(215, 242, 90, 0.12);
+    color: var(--accent-lime);
+  }
+
+  .conn-branch {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+
+  .conn-term {
+    padding: 14px 16px;
+    font-family: var(--font-mono);
+    font-size: 0.81rem;
+    line-height: 1.65;
+    color: #e6e6e3;
+    flex: 1;
+  }
+
+  .ctl {
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .ctl.is-dim,
+  .ct-dim {
+    color: #7c828f;
+  }
+
+  .ct-bold {
+    font-weight: 700;
+  }
+  .ct-green {
+    color: #4cc38a;
+  }
+  .ct-amber {
+    color: #f2a93b;
+  }
+  .ct-blue {
+    color: #8ac2ff;
+  }
+  .ct-lime {
+    color: #d7f25a;
+  }
+
+  .conn-new-line {
+    margin-top: 2px;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: rgba(76, 195, 138, 0.1);
+  }
+
+  .conn-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    background: #161719;
+    border-top: 1px solid #232528;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+  }
+
+  .conn-foot-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .conn-echo-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-lime);
+  }
+
+  .conn-switch-btn {
+    height: 32px;
+    padding: 0 14px;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(215, 242, 90, 0.45);
+    background: rgba(215, 242, 90, 0.12);
+    color: var(--accent-lime);
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background 0.18s ease,
+      border-color 0.18s ease;
+  }
+
+  .conn-switch-btn:hover:not(:disabled) {
+    background: rgba(215, 242, 90, 0.22);
+    border-color: var(--accent-lime);
+  }
+
+  .conn-switch-btn:disabled {
+    opacity: 0.65;
+    cursor: wait;
+  }
+
+  .conn-caption {
+    margin: 16px auto 0;
+    text-align: center;
+    font-size: 0.84rem;
+    color: var(--text-label);
+    max-width: 720px;
+  }
+
+  @media (max-width: 780px) {
+    .conn-panes {
+      grid-template-columns: 1fr;
+    }
+
+    .conn-pane {
+      min-height: 175px;
+    }
+  }
+</style>

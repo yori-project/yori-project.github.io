@@ -1,0 +1,51 @@
+---
+import { AGENT_KIT_COMMANDS } from "../../data/agentKit";
+import { AGENTS } from "../../data/site";
+
+const primaryAgents = AGENTS.slice(0, 5);
+const extraAgents = AGENTS.slice(5);
+---
+
+<div class="ak-compat">
+  <div class="ak-cmd-grid">
+    <div class="ak-cmd-row">
+      <span class="ak-cmd-label">CLI</span>
+      <div class="ak-cmd-pills">
+        {AGENT_KIT_COMMANDS.cli.map((cmd) => <code>{cmd}</code>)}
+      </div>
+    </div>
+    <div class="ak-cmd-row">
+      <span class="ak-cmd-label">MCP</span>
+      <div class="ak-cmd-pills">
+        {AGENT_KIT_COMMANDS.mcp.map((cmd) => <code>{cmd}</code>)}
+      </div>
+    </div>
+  </div>
+
+  <div class="ak-agents-strip">
+    <p class="ak-agents-copy">
+      Track status, answer approvals, and resume conversations across every machine.
+    </p>
+    <div class="ak-agents-list">
+      {
+        primaryAgents.map((agent) => (
+          <span class="ak-agent-chip">
+            <img src={agent.icon} width="15" height="15" alt="" />
+            <span>{agent.name}</span>
+          </span>
+        ))
+      }
+      {
+        extraAgents.map((agent) => (
+          <span class="ak-agent-chip" data-ak-extra-agent hidden>
+            <img src={agent.icon} width="15" height="15" alt="" />
+            <span>{agent.name}</span>
+          </span>
+        ))
+      }
+      <button type="button" class="ak-agent-more" data-ak-more-agents aria-expanded="false">
+        +{extraAgents.length} more
+      </button>
+    </div>
+  </div>
+</div>

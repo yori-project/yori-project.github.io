@@ -1,0 +1,39 @@
+---
+import WorkspaceChapters from "./WorkspaceChapters.astro";
+import WorkspaceDemo from "../WorkspaceDemo.astro";
+import ProductivityIndex from "./ProductivityIndex.astro";
+---
+
+<section id="workspace" class="section ws-section">
+  <div class="container">
+    <div class="section-header" data-reveal>
+      <h2 class="section-heading">Explore the workspace</h2>
+      <p class="section-sub">
+        Everything you need to build, review, and work together across machines — in one native
+        window.
+      </p>
+    </div>
+
+    <WorkspaceChapters />
+  </div>
+
+  <div class="ws-demo-host" id="ws-demo-viewport" role="tabpanel" aria-labelledby="ws-tab-build">
+    <WorkspaceDemo />
+  </div>
+
+  <div class="container">
+    <ProductivityIndex />
+  </div>
+</section>
+
+<style>
+  .ws-section {
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .ws-demo-host {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+</style>

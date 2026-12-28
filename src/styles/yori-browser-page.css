@@ -12,8 +12,7 @@
   gap: 14px;
 }
 
-.yb-page[hidden],
-.yb-cdp-banner[hidden] {
+.yb-page[hidden] {
   display: none;
 }
 
@@ -75,26 +74,6 @@
 
 .yb-app-cta:hover {
   background: #e3f97d;
-}
-
-.yb-cdp-banner {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 12px;
-  border-radius: 10px;
-  background: rgba(230, 126, 94, 0.1);
-  border: 1px solid rgba(230, 126, 94, 0.32);
-  font-size: 0.76rem;
-  color: #ffd5c7;
-}
-
-.yb-cdp-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #e67e5e;
-  flex-shrink: 0;
 }
 
 .yb-metrics {

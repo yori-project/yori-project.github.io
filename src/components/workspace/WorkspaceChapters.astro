@@ -1,0 +1,164 @@
+---
+import { WORKSPACE_CHAPTERS } from "../../data/workspaceChapters";
+---
+
+<div class="ws-chapters" data-workspace-chapters>
+  <div class="ws-nav" role="tablist" aria-label="Workspace capability chapters">
+    {
+      WORKSPACE_CHAPTERS.map((chapter, index) => (
+        <button
+          type="button"
+          role="tab"
+          id={`ws-tab-${chapter.id}`}
+          class:list={["ws-tab", index === 0 && "is-active"]}
+          aria-selected={index === 0 ? "true" : "false"}
+          aria-controls="ws-demo-viewport"
+          tabindex={index === 0 ? 0 : -1}
+          data-ws-chapter={chapter.id}
+          data-ws-default-view={chapter.defaultView}
+        >
+          <span class="ws-num">{chapter.number}</span>
+          <span class="ws-title">{chapter.title}</span>
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="ws-meta-row">
+    {
+      WORKSPACE_CHAPTERS.map((chapter, index) => (
+        <div class="ws-panel-meta" data-ws-meta={chapter.id} hidden={index !== 0}>
+          <p class="ws-desc">{chapter.description}</p>
+          <div class="ws-actions">
+            {chapter.actions.map((action) => (
+              <button
+                type="button"
+                class="ws-action-link"
+                data-ws-action-view={action.view}
+                data-ws-keep-chapter={chapter.id}
+                data-ws-open-file={action.openFile}
+                data-ws-open-share={action.openShare ? "true" : undefined}
+                data-ws-toggle-driver={action.toggleDriver ? "true" : undefined}
+              >
+                {action.label} →
+              </button>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .ws-chapters {
+    margin-bottom: 24px;
+  }
+
+  .ws-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .ws-tab {
+    position: relative;
+    border: 0;
+    background: transparent;
+    padding: 12px 0 14px;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    cursor: pointer;
+    color: var(--text-muted);
+    font-family: var(--font-display);
+    font-size: 0.96rem;
+    font-weight: 600;
+    transition: color 0.18s ease;
+  }
+
+  .ws-tab:hover {
+    color: var(--text-primary);
+  }
+
+  .ws-tab.is-active {
+    color: var(--text-primary);
+  }
+
+  .ws-tab::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--accent-lime);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.22s var(--ease-apple);
+  }
+
+  .ws-tab.is-active::after {
+    transform: scaleX(1);
+  }
+
+  .ws-num {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-label);
+  }
+
+  .ws-tab.is-active .ws-num {
+    color: var(--accent-lime);
+  }
+
+  .ws-meta-row {
+    padding-top: 16px;
+  }
+
+  .ws-panel-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 28px;
+    flex-wrap: wrap;
+  }
+
+  .ws-panel-meta[hidden] {
+    display: none;
+  }
+
+  .ws-desc {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    max-width: 680px;
+    line-height: 1.54;
+  }
+
+  .ws-actions {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .ws-action-link {
+    min-height: 34px;
+    padding: 0 13px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-pane);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition:
+      border-color 0.18s ease,
+      color 0.18s ease;
+  }
+
+  .ws-action-link:hover {
+    border-color: var(--accent-lime);
+    color: var(--accent-lime);
+  }
+</style>

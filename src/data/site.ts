@@ -20,9 +20,9 @@ const WIN_ZIP_ASSET = "Yori-windows-x86_64.zip";
 
 export const SITE = {
   name: "Yori",
-  tagline: "Terminals that never die.",
+  tagline: "One workspace. Every machine.",
   description:
-    "A fast, remote-first native workspace across every machine you own — persistent terminals with instant typing predictions, AI coding agents, built-in Chromium browser, remote desktop viewer, file editor & git diffs, and live sharing.",
+    "Run persistent terminals and coding agents across every machine you own — with Yori Agent Kit, instant typing predictions, built-in Chromium browser, remote desktop, file editor & Git diffs, and live sharing.",
   url: "https://yori-project.github.io",
   ogImage: "https://yori-project.github.io/og-image.png",
   ogImageAlt:

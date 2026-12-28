@@ -1,0 +1,120 @@
+---
+import YoriIcon from "../demo/YoriIcon.astro";
+---
+
+<section
+  class="ak-result-pane"
+  data-ak-pane="browser"
+  hidden
+  aria-label="Isolated agent Chromium pane"
+>
+  <!-- State 1: Explicit permission request -->
+  <div class="ak-b-consent" data-ak-browser-consent>
+    <header class="ak-pane-head">
+      <div class="ak-ph-left">
+        <YoriIcon name="globe" size={13} />
+        <strong>Chromium</strong>
+      </div>
+      <span class="ak-iso-badge">Isolated browser</span>
+    </header>
+
+    <div class="ak-consent-body">
+      <div class="ak-consent-icon" aria-hidden="true">
+        <img src="/icons/claude-code.svg" width="22" height="22" alt="" />
+      </div>
+      <h4>Claude Code wants to control this browser pane.</h4>
+      <code class="ak-consent-url">http://localhost:8080/billing</code>
+      <p>
+        The agent can navigate and inspect this page over DevTools MCP. Your personal browser
+        profile, logins, and tabs stay completely separate.
+      </p>
+      <div class="ak-consent-actions">
+        <button type="button" class="ak-btn-secondary" data-ak-deny>Deny</button>
+        <button type="button" class="ak-btn-allow" data-ak-allow>Allow</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- State 2: Denied -->
+  <div class="ak-b-denied" data-ak-browser-denied hidden>
+    <header class="ak-pane-head">
+      <div class="ak-ph-left">
+        <YoriIcon name="globe" size={13} />
+        <strong>Chromium</strong>
+      </div>
+      <span class="ak-iso-badge">Isolated browser</span>
+    </header>
+
+    <div class="ak-consent-body">
+      <h4>Browser access denied.</h4>
+      <p>No isolated browser process was launched and no page data was shared with the agent.</p>
+      <button type="button" class="ak-btn-secondary" data-ak-retry>Ask again</button>
+    </div>
+  </div>
+
+  <!-- State 3: Allowed (driving / stopped / complete) -->
+  <div class="ak-b-live" data-ak-browser-live hidden>
+    <header class="ak-drive-bar is-driving" data-ak-driving-bar>
+      <div class="ak-drive-left">
+        <span class="ak-drive-dot"></span>
+        <strong>Agent driving · Claude Code</strong>
+      </div>
+      <button type="button" class="ak-stop-btn" data-ak-stop>Stop</button>
+    </header>
+
+    <header class="ak-drive-bar is-stopped" data-ak-stopped-bar hidden>
+      <div class="ak-drive-left">
+        <span>Agent stopped — manual control active</span>
+      </div>
+      <button type="button" class="ak-btn-mini" data-ak-retry>Request again</button>
+    </header>
+
+    <header class="ak-drive-bar is-complete" data-ak-complete-bar hidden>
+      <div class="ak-drive-left">
+        <span class="ak-done-dot"></span>
+        <strong>Inspection complete · Claude Code</strong>
+      </div>
+      <button type="button" class="ak-btn-mini" data-ak-retry>Replay</button>
+    </header>
+
+    <div class="ak-b-urlbar">
+      <span class="ak-b-nav" aria-hidden="true">← → ↻</span>
+      <code class="ak-b-url">http://localhost:8080/billing</code>
+      <span class="ak-b-engine">Chromium</span>
+    </div>
+
+    <div class="ak-b-page">
+      <div class="ak-b-app">
+        <strong>Acme Billing</strong>
+        <span>dev-box:8080 · isolated profile</span>
+      </div>
+
+      <div class="ak-b-metrics" data-ak-inspect-target>
+        <div class="ak-b-metric">
+          <span>Retry policy</span>
+          <strong>4 attempts · 5s cap</strong>
+        </div>
+        <div class="ak-b-metric">
+          <span>Backoff jitter</span>
+          <strong>±25%</strong>
+        </div>
+        <div class="ak-b-metric">
+          <span>Success rate</span>
+          <strong class="is-green">99.98%</strong>
+        </div>
+      </div>
+
+      <div class="ak-b-row">
+        <code>INV-0095</code>
+        <span class="ak-b-warn">429 → 201 Retried</span>
+        <span>412ms</span>
+      </div>
+    </div>
+
+    <footer class="ak-mcp-log">
+      <span class="ak-mcp-tag">DevTools · MCP</span>
+      <span class="ak-mcp-item" data-ak-mcp-dom hidden>✓ DOM inspected</span>
+      <span class="ak-mcp-item" data-ak-mcp-net hidden>✓ POST /v1/invoices → 201</span>
+    </footer>
+  </div>
+</section>

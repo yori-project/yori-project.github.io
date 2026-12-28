@@ -1,5 +1,4 @@
 ---
-import { DEMO_TABS } from "../data/demoScenarios";
 import YoriSidebar from "./demo/YoriSidebar.astro";
 import YoriTabStrip from "./demo/YoriTabStrip.astro";
 import YoriWorkspaceView from "./demo/YoriWorkspaceView.astro";
@@ -28,26 +27,7 @@ import "../styles/yori-overlays.css";
 ---
 
 <div class="demo-wrap">
-  <div class="demo-controls">
-    <div class="demo-tabs" role="tablist" aria-label="Interactive Yori views">
-      {
-        DEMO_TABS.map((tab, index) => (
-          <button
-            type="button"
-            role="tab"
-            aria-selected={index === 0 ? "true" : "false"}
-            class:list={["demo-tab", index === 0 && "is-active"]}
-            data-demo-tab={tab.id}
-          >
-            {tab.label}
-          </button>
-        ))
-      }
-    </div>
-  </div>
-
   <div class="yori-frame-wrap">
-    <div class="yori-glow" aria-hidden="true"></div>
     <div class="yori-window" data-yori-window aria-label="Interactive Yori desktop app">
       <YoriSidebar />
 

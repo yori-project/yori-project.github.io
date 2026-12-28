@@ -1,8 +1,8 @@
+import type { DemoFileId } from "../data/demoFiles";
 import type { DemoViewId } from "../data/demoScenarios";
+import type { ChapterId } from "../data/workspaceChapters";
 import { initBrowserDesktopDemo } from "./browserDesktopDemo";
 import { initChangesDemo } from "./changesDemo";
-import { initDownloads } from "./downloads";
-import { initGlobeCanvas } from "./globeCanvas";
 import { initOverlaysDemo } from "./overlaysDemo";
 import { initPairingDemo, type PairingController } from "./pairingDemo";
 import { initSessionViewerDemo } from "./sessionViewerDemo";
@@ -19,39 +19,42 @@ const VIEW_TO_GROUP: Record<DemoViewId, string> = {
   agents: "agents",
 };
 
+const VIEW_TO_CHAPTER: Record<DemoViewId, ChapterId> = {
+  viewer: "build",
+  changes: "build",
+  workspace: "run",
+  browser: "run",
+  desktop: "run",
+  session: "run",
+  agents: "agents",
+  pairing: "multiplayer",
+};
+
 export function initWorkspaceDemo(): void {
   let pairing: PairingController | undefined;
   const selectView = initViewSwitcher((id) => pairing?.setActive(id === "pairing"));
   const toggleSidebar = initSidebarDemo();
   const { toggle: toggleChat, setOpen: setChatOpen } = initChatDrawer();
-  pairing = initPairingDemo(selectView, setChatOpen);
-  const { openSession } = initSessionViewerDemo(selectView);
+  pairing = initPairingDemo(setChatOpen);
+  const { openSession, openFile } = initSessionViewerDemo(selectView);
   initPaneFocus(selectView);
   initBrowserDesktopDemo(selectView);
   initOverlaysDemo({ selectView, openSession, toggleChat, toggleSidebar });
+  initChapters(selectView, openFile, () => pairing?.toggleDriver());
   initPortToggle(selectView);
   initClaudeApproval();
   initAgentsControls();
   initChangesDemo();
-  initGlobeCanvas();
-  initCopyButtons();
-  initDownloads();
+  selectView("viewer");
 }
 
 function initViewSwitcher(onViewChange: (id: DemoViewId) => void): (id: DemoViewId) => void {
-  const tabs = document.querySelectorAll<HTMLButtonElement>("[data-demo-tab]");
   const mirrors = document.querySelectorAll<HTMLButtonElement>("[data-demo-tab-mirror]");
   const groups = document.querySelectorAll<HTMLElement>("[data-tab-group]");
   const panels = document.querySelectorAll<HTMLElement>("[data-demo-panel]");
 
   const selectView = (id: DemoViewId): void => {
-    const activeTabId: DemoViewId = id === "session" ? "workspace" : id;
     const panelId: DemoViewId = id === "pairing" ? "workspace" : id;
-    for (const btn of tabs) {
-      const active = btn.dataset.demoTab === activeTabId;
-      btn.setAttribute("aria-selected", String(active));
-      btn.classList.toggle("is-active", active);
-    }
     for (const btn of mirrors) {
       btn.classList.toggle(
         "is-active",
@@ -64,16 +67,11 @@ function initViewSwitcher(onViewChange: (id: DemoViewId) => void): (id: DemoView
     for (const panel of panels) {
       panel.hidden = panel.dataset.demoPanel !== panelId;
     }
+    syncChapterHighlight(VIEW_TO_CHAPTER[id]);
     syncSidebarHighlight(panelId);
     onViewChange(id);
   };
 
-  for (const btn of tabs) {
-    btn.addEventListener("click", () => {
-      const id = btn.dataset.demoTab as DemoViewId | undefined;
-      if (id) selectView(id);
-    });
-  }
   for (const btn of mirrors) {
     btn.addEventListener("click", () => {
       const id = btn.dataset.demoTabMirror as DemoViewId | undefined;
@@ -81,6 +79,81 @@ function initViewSwitcher(onViewChange: (id: DemoViewId) => void): (id: DemoView
     });
   }
   return selectView;
+}
+
+function initChapters(
+  selectView: (id: DemoViewId) => void,
+  openFile: (id: DemoFileId) => void,
+  toggleDriver: () => void,
+): void {
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-ws-chapter]"));
+
+  const activateTab = (tab: HTMLButtonElement): void => {
+    const view = tab.dataset.wsDefaultView as DemoViewId | undefined;
+    const chapter = tab.dataset.wsChapter as ChapterId | undefined;
+    if (view) selectView(view);
+    if (chapter) syncChapterHighlight(chapter);
+  };
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => activateTab(tab));
+    tab.addEventListener("keydown", (event) => {
+      const nextIndex = nextTabIndex(event.key, index, tabs.length);
+      if (nextIndex === undefined) return;
+      event.preventDefault();
+      tabs[nextIndex].focus();
+      activateTab(tabs[nextIndex]);
+    });
+  });
+
+  bindChapterActions(selectView, openFile, toggleDriver);
+  document
+    .querySelector<HTMLElement>("[data-hero-open-browser]")
+    ?.addEventListener("click", () => selectView("browser"));
+}
+
+function nextTabIndex(key: string, current: number, total: number): number | undefined {
+  if (key === "ArrowRight") return (current + 1) % total;
+  if (key === "ArrowLeft") return (current - 1 + total) % total;
+  if (key === "Home") return 0;
+  if (key === "End") return total - 1;
+  return undefined;
+}
+
+function bindChapterActions(
+  selectView: (id: DemoViewId) => void,
+  openFile: (id: DemoFileId) => void,
+  toggleDriver: () => void,
+): void {
+  for (const btn of document.querySelectorAll<HTMLButtonElement>("[data-ws-action-view]")) {
+    btn.addEventListener("click", () => {
+      const file = btn.dataset.wsOpenFile as DemoFileId | undefined;
+      const view = btn.dataset.wsActionView as DemoViewId | undefined;
+      const keepChapter = btn.dataset.wsKeepChapter as ChapterId | undefined;
+      if (file) openFile(file);
+      else if (view) selectView(view);
+      if (keepChapter) syncChapterHighlight(keepChapter);
+      if (btn.dataset.wsOpenShare === "true") {
+        document.querySelector<HTMLButtonElement>("[data-open-share]")?.click();
+      }
+      if (btn.dataset.wsToggleDriver === "true") toggleDriver();
+    });
+  }
+}
+
+function syncChapterHighlight(activeChapter: ChapterId): void {
+  for (const tab of document.querySelectorAll<HTMLButtonElement>("[data-ws-chapter]")) {
+    const active = tab.dataset.wsChapter === activeChapter;
+    tab.classList.toggle("is-active", active);
+    tab.setAttribute("aria-selected", String(active));
+    tab.tabIndex = active ? 0 : -1;
+  }
+  for (const meta of document.querySelectorAll<HTMLElement>("[data-ws-meta]")) {
+    meta.hidden = meta.dataset.wsMeta !== activeChapter;
+  }
+  document
+    .getElementById("ws-demo-viewport")
+    ?.setAttribute("aria-labelledby", `ws-tab-${activeChapter}`);
 }
 
 function syncSidebarHighlight(id: DemoViewId): void {
@@ -165,12 +238,8 @@ function initAgentsControls(): void {
   for (const btn of buttons) {
     btn.addEventListener("click", () => {
       const mode = btn.dataset.agentsSort;
-      for (const other of buttons) {
-        other.classList.toggle("is-active", other === btn);
-      }
-      for (const group of groups) {
-        group.hidden = group.dataset.agentsGroups !== mode;
-      }
+      for (const other of buttons) other.classList.toggle("is-active", other === btn);
+      for (const group of groups) group.hidden = group.dataset.agentsGroups !== mode;
     });
   }
 
@@ -228,10 +297,8 @@ function initChatDrawer(): { toggle: () => void; setOpen: (open: boolean) => voi
 function buildYourMessage(text: string): HTMLElement {
   const row = document.createElement("div");
   row.className = "ych-msg is-yours";
-
   const col = document.createElement("div");
   col.className = "ych-bubble-col";
-
   const meta = document.createElement("div");
   meta.className = "ych-meta";
   const name = document.createElement("strong");
@@ -239,7 +306,6 @@ function buildYourMessage(text: string): HTMLElement {
   const time = document.createElement("span");
   time.textContent = "now";
   meta.append(name, time);
-
   const bubble = document.createElement("div");
   bubble.className = "ych-bubble";
   bubble.textContent = text;
@@ -251,23 +317,4 @@ function buildYourMessage(text: string): HTMLElement {
 function toggleHidden(selector: string, hidden: boolean): void {
   const el = document.querySelector<HTMLElement>(selector);
   if (el) el.hidden = hidden;
-}
-
-function initCopyButtons(): void {
-  for (const btn of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
-    btn.addEventListener("click", async () => {
-      const text = btn.dataset.copy;
-      if (!text) return;
-      try {
-        await navigator.clipboard.writeText(text);
-        const original = btn.textContent;
-        btn.textContent = "Copied";
-        window.setTimeout(() => {
-          btn.textContent = original;
-        }, 1600);
-      } catch {
-        // Ignore clipboard errors on non-secure origins.
-      }
-    });
-  }
 }
