@@ -96,7 +96,7 @@ function initQuickActions(selectView: (id: DemoViewId) => void): void {
     const live = micBtn.classList.toggle("is-mic-live");
     micBtn.setAttribute("aria-pressed", String(live));
     micBtn.title = live
-      ? "Microphone pass-through active to dev-box (click to mute)"
-      : "Toggle microphone pass-through to remote machine";
+      ? "Microphone pass-through live to paired machine (click to mute)"
+      : "Quick Action: Toggle microphone pass-through to any paired machine";
   });
 }

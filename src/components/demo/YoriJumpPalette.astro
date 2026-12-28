@@ -84,6 +84,13 @@ import YoriIcon from "./YoriIcon.astro";
         </span>
         <span class="y-ji-meta">window · ⌘⇧B</span>
       </button>
+      <button type="button" class="y-jump-item" data-jump-cmd="mic">
+        <span class="y-ji-left">
+          <span class="y-ji-ico"><YoriIcon name="mic" size={12} /></span>
+          <span>Toggle microphone pass-through</span>
+        </span>
+        <span class="y-ji-meta">route mic to any paired machine</span>
+      </button>
       <button type="button" class="y-jump-item" data-jump-cmd="workspace">
         <span class="y-ji-left">
           <span class="y-ji-ico"><YoriIcon name="bolt" size={12} /></span>
@@ -105,7 +112,7 @@ import YoriIcon from "./YoriIcon.astro";
         <span><kbd>↑↓</kbd> move</span>
         <span><kbd>↵</kbd> open</span>
       </div>
-      <span data-jump-count>11 results</span>
+      <span data-jump-count>12 results</span>
     </footer>
   </div>
 </div>

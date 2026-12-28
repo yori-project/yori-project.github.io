@@ -131,6 +131,7 @@ function initJumpPalette(handlers: OverlayHandlers, openShare: () => void): void
     if (cmd === "chat") handlers.toggleChat();
     else if (cmd === "sidebar") handlers.toggleSidebar();
     else if (cmd === "share") openShare();
+    else if (cmd === "mic") document.querySelector<HTMLButtonElement>("[data-qa-mic]")?.click();
     else if (
       cmd === "workspace" ||
       cmd === "browser" ||
