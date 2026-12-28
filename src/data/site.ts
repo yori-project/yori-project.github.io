@@ -14,7 +14,7 @@ export interface RepoLink {
 }
 
 const APP_REPO = "https://github.com/yori-project/yori";
-const FALLBACK_RELEASE = "v0.1.19";
+const FALLBACK_RELEASE = "v0.1.50";
 const MAC_DMG_ASSET = "Yori-macos-aarch64.dmg";
 const WIN_ZIP_ASSET = "Yori-windows-x86_64.zip";
 
@@ -22,16 +22,17 @@ export const SITE = {
   name: "Yori",
   tagline: "Terminals that never die.",
   description:
-    "A fast, native terminal workspace across every machine you own — persistent sessions, AI coding agents, one-click port previews, built-in file editor & git diffs, and live sharing.",
+    "A fast, remote-first native workspace across every machine you own — persistent terminals with instant typing predictions, AI coding agents, built-in Chromium browser, remote desktop viewer, file editor & git diffs, and live sharing.",
   url: "https://yori-project.github.io",
   ogImage: "https://yori-project.github.io/og-image.png",
   ogImageAlt:
-    "Yori — Terminals that never die. Native terminal workspace with persistent sessions, AI coding agents, port previews, and live sharing.",
+    "Yori — Terminals that never die. Remote-first native workspace with persistent sessions, typing predictions, AI coding agents, built-in browser, remote desktop, and live sharing.",
   fallbackRelease: FALLBACK_RELEASE,
   githubOrg: "https://github.com/yori-project",
   appRepo: APP_REPO,
   daemonRepo: "https://github.com/yori-project/yori-daemon",
   relayRepo: "https://github.com/yori-project/yori-relay",
+  pluginsRepo: "https://github.com/yori-project/plugins",
   releasesUrl: `${APP_REPO}/releases/latest`,
   macDmgAsset: MAC_DMG_ASSET,
   macDmgUrl: `${APP_REPO}/releases/download/${FALLBACK_RELEASE}/${MAC_DMG_ASSET}`,
@@ -93,7 +94,7 @@ export const REPOS: readonly RepoLink[] = [
     name: "yori",
     role: "Desktop App",
     description:
-      "The native macOS, Linux, and Windows app — workspace, split panes, file editor, git diffs, and agent sidebar.",
+      "The native macOS, Linux, and Windows app — persistent terminals, typing predictions, built-in Chromium browser, remote desktop, file editor, and agent sidebar.",
     url: SITE.appRepo,
   },
   {
@@ -109,5 +110,12 @@ export const REPOS: readonly RepoLink[] = [
     description:
       "Connects your machines anywhere in the world without ever seeing your screen or keystrokes.",
     url: SITE.relayRepo,
+  },
+  {
+    name: "plugins",
+    role: "Panel Extensions · Coming Soon",
+    description:
+      "Sandboxed native panels — like private Notes & Kanban and Checklists — right beside your terminals.",
+    url: SITE.pluginsRepo,
   },
 ];

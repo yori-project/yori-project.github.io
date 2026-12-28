@@ -3,6 +3,8 @@ import { DEMO_TABS } from "../data/demoScenarios";
 import YoriSidebar from "./demo/YoriSidebar.astro";
 import YoriTabStrip from "./demo/YoriTabStrip.astro";
 import YoriWorkspaceView from "./demo/YoriWorkspaceView.astro";
+import YoriBrowserView from "./demo/YoriBrowserView.astro";
+import YoriRemoteDesktopView from "./demo/YoriRemoteDesktopView.astro";
 import YoriSessionView from "./demo/YoriSessionView.astro";
 import YoriChangesView from "./demo/YoriChangesView.astro";
 import YoriAgentsView from "./demo/YoriAgentsView.astro";
@@ -18,6 +20,9 @@ import "../styles/yori-pairing.css";
 import "../styles/yori-changes.css";
 import "../styles/yori-diff.css";
 import "../styles/yori-panels.css";
+import "../styles/yori-browser.css";
+import "../styles/yori-browser-page.css";
+import "../styles/yori-desktop.css";
 import "../styles/yori-chat.css";
 import "../styles/yori-overlays.css";
 ---
@@ -52,6 +57,8 @@ import "../styles/yori-overlays.css";
         <div class="y-stage">
           <div class="y-canvas">
             <YoriWorkspaceView />
+            <YoriBrowserView />
+            <YoriRemoteDesktopView />
             <YoriSessionView />
             <YoriChangesView />
             <YoriAgentsView />

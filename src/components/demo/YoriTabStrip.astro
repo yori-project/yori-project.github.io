@@ -29,6 +29,17 @@ import YoriIcon from "./YoriIcon.astro";
           <span class="y-tab-label">Changes</span>
           <span class="y-tab-x" aria-hidden="true">×</span>
         </button>
+        <button
+          type="button"
+          class="y-tab"
+          data-demo-tab-mirror="browser"
+          data-group-of="acme-api"
+          title="Chromium Browser · localhost:8080"
+        >
+          <YoriIcon name="globe" size={12} />
+          <span class="y-tab-label">Browser</span>
+          <span class="y-tab-x" aria-hidden="true">×</span>
+        </button>
       </div>
 
       <div class="y-group-pill" data-tab-group="session" data-dynamic-session-group hidden>
@@ -61,6 +72,20 @@ import YoriIcon from "./YoriIcon.astro";
         >
           <YoriIcon name="file" size={13} />
           <span class="y-tab-label" data-files-tab-label>retry.ts</span>
+          <span class="y-tab-x" aria-hidden="true">×</span>
+        </button>
+      </div>
+
+      <div class="y-group-pill is-solo" data-tab-group="desktop">
+        <button
+          type="button"
+          class="y-tab"
+          data-demo-tab-mirror="desktop"
+          data-group-of="desktop"
+          title="Remote Desktop · studio (TailRemote)"
+        >
+          <YoriIcon name="desktop" size={13} />
+          <span class="y-tab-label">studio</span>
           <span class="y-tab-x" aria-hidden="true">×</span>
         </button>
       </div>
@@ -122,15 +147,70 @@ import YoriIcon from "./YoriIcon.astro";
         <span class="y-nt-label">Antigravity</span>
         <kbd class="y-nt-num">4</kbd>
       </button>
+      <button type="button" class="y-nt-row" data-newtab-pick="browser">
+        <span class="y-nt-ico"><YoriIcon name="globe" size={13} /></span>
+        <span class="y-nt-label">Browser (Chromium)</span>
+        <kbd class="y-nt-key">⌘⇧B</kbd>
+      </button>
+      <button type="button" class="y-nt-row" data-newtab-pick="desktop">
+        <span class="y-nt-ico"><YoriIcon name="desktop" size={13} /></span>
+        <span class="y-nt-label">Remote Desktop · studio</span>
+        <kbd class="y-nt-num">5</kbd>
+      </button>
     </div>
   </div>
 
-  <button type="button" class="y-search-pill" data-open-jump title="Jump anywhere">
-    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.4"></circle>
-      <path d="M10.5 10.5 13.5 13.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"
-      ></path>
-    </svg>
-    <kbd>⌘K</kbd>
-  </button>
+  <div class="y-topbar-right">
+    <div class="y-qa-pill" aria-label="Customisable Quick Actions">
+      <button
+        type="button"
+        class="y-qa-btn"
+        data-qa-view="browser"
+        title="Quick Action: Open Chromium browser"
+        aria-label="Open Chromium browser"
+      >
+        <YoriIcon name="globe" size={13} />
+      </button>
+      <button
+        type="button"
+        class="y-qa-btn"
+        data-qa-view="desktop"
+        title="Quick Action: Open Remote Desktop (studio)"
+        aria-label="Open Remote Desktop"
+      >
+        <YoriIcon name="desktop" size={13} />
+      </button>
+      <button
+        type="button"
+        class="y-qa-btn"
+        data-qa-mic
+        aria-pressed="false"
+        title="Quick Action: Toggle microphone pass-through to dev-box"
+        aria-label="Toggle microphone pass-through"
+      >
+        <YoriIcon name="mic" size={13} />
+      </button>
+      <button
+        type="button"
+        class="y-qa-btn"
+        data-open-jump
+        title="Quick Action: Run a saved Snippet"
+        aria-label="Run a saved snippet"
+      >
+        <YoriIcon name="bolt" size={13} />
+      </button>
+    </div>
+
+    <button type="button" class="y-search-pill" data-open-jump title="Jump anywhere">
+      <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.4"></circle>
+        <path
+          d="M10.5 10.5 13.5 13.5"
+          stroke="currentColor"
+          stroke-width="1.4"
+          stroke-linecap="round"></path>
+      </svg>
+      <kbd>⌘K</kbd>
+    </button>
+  </div>
 </header>

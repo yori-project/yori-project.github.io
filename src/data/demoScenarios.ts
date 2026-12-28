@@ -1,4 +1,5 @@
-export type DemoViewId = "workspace" | "pairing" | "changes" | "agents" | "viewer" | "session";
+export type DemoViewId =
+  "workspace" | "browser" | "desktop" | "pairing" | "changes" | "agents" | "viewer" | "session";
 
 export interface DemoTab {
   readonly id: DemoViewId;
@@ -33,6 +34,8 @@ export interface ChatMessage {
 
 export const DEMO_TABS: readonly DemoTab[] = [
   { id: "workspace", label: "Workspace" },
+  { id: "browser", label: "Browser" },
+  { id: "desktop", label: "Remote Desktop" },
   { id: "pairing", label: "Live Pairing" },
   { id: "changes", label: "Changes & Diffs" },
   { id: "agents", label: "Agents" },

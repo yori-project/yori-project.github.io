@@ -1,0 +1,103 @@
+---
+import YoriIcon from "./YoriIcon.astro";
+---
+
+<div class="y-desktop" data-demo-panel="desktop" hidden>
+  <header class="yd-hud">
+    <div class="yd-hud-left">
+      <span class="yd-live-dot"></span>
+      <YoriIcon name="desktop" size={13} />
+      <strong>studio</strong>
+      <span class="yd-sep">·</span>
+      <span class="yd-meta">TailRemote over Tailscale</span>
+      <span class="yd-badge">60 fps · Direct</span>
+    </div>
+
+    <div class="yd-hud-right">
+      <button
+        type="button"
+        class="yd-btn is-active"
+        data-desktop-scale
+        aria-pressed="true"
+        title="Toggle Fit vs 1:1 scaling"
+      >
+        Fit
+      </button>
+      <button
+        type="button"
+        class="yd-btn"
+        data-jump-view="workspace"
+        title="Return to split terminals"
+      >
+        Terminals
+      </button>
+      <button
+        type="button"
+        class="y-act"
+        data-jump-view="workspace"
+        aria-label="Close remote desktop"
+      >
+        ×
+      </button>
+    </div>
+  </header>
+
+  <div class="yd-stage" data-desktop-stage>
+    <div class="yd-wallpaper">
+      <div class="yd-menubar">
+        <span>studio · Wayland</span>
+        <span>GPU 24% · 14.2 GB / 64 GB</span>
+        <span>15:42</span>
+      </div>
+
+      <div class="yd-windows">
+        <div class="yd-win is-primary">
+          <div class="yd-win-bar">
+            <span class="yd-dots"><i></i><i></i><i></i></span>
+            <span class="yd-win-title">Shader &amp; Frame Profiler — studio</span>
+            <span class="yd-win-tag">Vulkan</span>
+          </div>
+          <div class="yd-win-body">
+            <div class="yd-graph">
+              <div class="yd-bar" style="height: 46%"></div>
+              <div class="yd-bar" style="height: 52%"></div>
+              <div class="yd-bar" style="height: 49%"></div>
+              <div class="yd-bar" style="height: 61%"></div>
+              <div class="yd-bar is-peak" style="height: 78%"></div>
+              <div class="yd-bar" style="height: 54%"></div>
+              <div class="yd-bar" style="height: 44%"></div>
+              <div class="yd-bar" style="height: 47%"></div>
+              <div class="yd-bar" style="height: 43%"></div>
+              <div class="yd-bar" style="height: 45%"></div>
+              <div class="yd-bar" style="height: 42%"></div>
+              <div class="yd-bar" style="height: 44%"></div>
+            </div>
+            <div class="yd-stats-row">
+              <span>Frame time: <strong>4.1 ms</strong></span>
+              <span>Decode: <strong>WebRTC hardware</strong></span>
+              <span>Boundary: <strong>Origin-locked Tailscale</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="yd-win is-secondary">
+          <div class="yd-win-bar">
+            <span class="yd-dots"><i></i><i></i><i></i></span>
+            <span class="yd-win-title">Preview · 2560×1600</span>
+          </div>
+          <div class="yd-win-body yd-preview-card">
+            <div class="yd-preview-orb"></div>
+            <p>Full remote GUI inside your Yori pane — zero app switching.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="yd-dock" aria-hidden="true">
+        <span class="yd-dock-ico is-active">Y</span>
+        <span class="yd-dock-ico">C</span>
+        <span class="yd-dock-ico">F</span>
+        <span class="yd-dock-ico">P</span>
+      </div>
+    </div>
+  </div>
+</div>

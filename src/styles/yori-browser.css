@@ -1,0 +1,245 @@
+/* Built-in Chromium browser panel chrome and top-bar Quick Actions */
+.y-topbar-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.y-qa-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 36px;
+  padding: 3px;
+  border-radius: 18px;
+  background: #161719;
+}
+
+.y-qa-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 15px;
+  border: 0;
+  background: transparent;
+  color: #b0b2b6;
+  cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  transition:
+    background 0.16s ease,
+    color 0.16s ease;
+}
+
+.y-qa-btn:hover {
+  background: #27292d;
+  color: #f2f2ef;
+}
+
+.y-qa-btn.is-active {
+  background: rgba(215, 242, 90, 0.16);
+  color: #d7f25a;
+}
+
+.y-qa-btn.is-mic-live {
+  background: rgba(255, 138, 138, 0.16);
+  color: #ff8a8a;
+}
+
+.y-qa-btn.is-mic-live::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff8a8a;
+}
+
+.y-browser {
+  width: 100%;
+  border-radius: 14px;
+  background: #1b1c1f;
+  border: 1px solid rgba(215, 242, 90, 0.8);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.yb-tabs-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 40px;
+  padding: 0 8px 0 10px;
+  border-bottom: 1px solid #232528;
+  background: #161719;
+  flex-shrink: 0;
+}
+
+.yb-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.yb-tab {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 9px;
+  border: 0;
+  background: transparent;
+  color: #8f9196;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.yb-tab:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #f2f2ef;
+}
+
+.yb-tab.is-active {
+  background: #23252a;
+  color: #f2f2ef;
+}
+
+.yb-tab-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4cc38a;
+}
+
+.yb-tab-host {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: #7c828f;
+}
+
+.yb-head-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.yb-tunnel-pill {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(215, 242, 90, 0.12);
+  color: #d7f25a;
+}
+
+.yb-cdp-pill {
+  height: 24px;
+  padding: 0 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid #303237;
+  background: transparent;
+  color: #b0b2b6;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.yb-cdp-pill.is-active {
+  border-color: rgba(230, 126, 94, 0.55);
+  background: rgba(230, 126, 94, 0.14);
+  color: #ffd5c7;
+}
+
+.yb-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-bottom: 1px solid #232528;
+  background: #1b1c1f;
+  flex-shrink: 0;
+}
+
+.yb-nav-btns {
+  display: inline-flex;
+  gap: 4px;
+  color: #7c828f;
+  font-size: 0.8rem;
+}
+
+.yb-nav-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  display: inline-grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.yb-url-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 9px;
+  background: #121316;
+  border: 1px solid #2a2c30;
+}
+
+.yb-url-badge {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: #5aa9ff;
+  flex-shrink: 0;
+}
+
+.yb-url-input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: #e6e6e3;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  outline: none;
+  min-width: 0;
+}
+
+.yb-split-btn {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid #303237;
+  background: #23252a;
+  color: #d4d5d8;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.yb-split-btn:hover {
+  border-color: #d7f25a;
+  color: #d7f25a;
+}
+
+@media (max-width: 720px) {
+  .y-qa-pill,
+  .yb-tunnel-pill,
+  .yb-split-btn {
+    display: none;
+  }
+}

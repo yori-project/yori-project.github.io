@@ -1,0 +1,163 @@
+---
+import YoriIcon from "./YoriIcon.astro";
+---
+
+<div class="y-browser" data-demo-panel="browser" hidden>
+  <header class="yb-tabs-bar">
+    <div class="yb-tabs" role="tablist" aria-label="Built-in Chromium browser tabs">
+      <button
+        type="button"
+        role="tab"
+        class="yb-tab is-active"
+        data-browser-tab="billing"
+        aria-selected="true"
+      >
+        <span class="yb-tab-dot"></span>
+        <span>Acme Billing</span>
+        <span class="yb-tab-host">localhost:8080</span>
+      </button>
+      <button type="button" role="tab" class="yb-tab" data-browser-tab="docs" aria-selected="false">
+        <YoriIcon name="globe" size={12} />
+        <span>API Docs</span>
+        <span class="yb-tab-host">/docs</span>
+      </button>
+    </div>
+
+    <div class="yb-head-right">
+      <span class="yb-tunnel-pill" title="Forwarded over encrypted QUIC from dev-box">
+        dev-box:8080 · E2E
+      </span>
+      <button
+        type="button"
+        class="yb-cdp-pill is-active"
+        data-toggle-cdp
+        aria-pressed="true"
+        title="Toggle Claude Code MCP browser inspection"
+      >
+        <img src="/icons/claude-code.svg" width="12" height="12" alt="" />
+        <span>Agent MCP</span>
+      </button>
+      <button
+        type="button"
+        class="y-act"
+        data-jump-view="workspace"
+        aria-label="Back to workspace"
+        title="Back to workspace"
+      >
+        ×
+      </button>
+    </div>
+  </header>
+
+  <div class="yb-toolbar">
+    <div class="yb-nav-btns" aria-hidden="true">
+      <span class="yb-nav-btn">←</span>
+      <span class="yb-nav-btn">→</span>
+      <span class="yb-nav-btn">↻</span>
+    </div>
+    <div class="yb-url-wrap">
+      <span class="yb-url-badge">Chromium</span>
+      <input
+        type="text"
+        class="yb-url-input"
+        value="http://localhost:8080/billing"
+        aria-label="Browser address bar"
+        data-browser-url
+      />
+    </div>
+    <button type="button" class="yb-split-btn" data-jump-view="workspace">
+      Split with terminal
+    </button>
+  </div>
+
+  <div class="yb-viewport">
+    <div class="yb-page" data-browser-page="billing">
+      <div class="yb-app-bar">
+        <div class="yb-app-brand">
+          <span class="yb-app-logo">A</span>
+          <div>
+            <strong>Acme Billing</strong>
+            <span>Staging preview · forwarded from dev-box</span>
+          </div>
+        </div>
+        <button type="button" class="yb-app-cta" data-browser-send-invoice>
+          + Send test invoice
+        </button>
+      </div>
+
+      <div class="yb-cdp-banner" data-cdp-banner>
+        <span class="yb-cdp-dot"></span>
+        <span>
+          <strong>Claude Code</strong> is attached via in-process DevTools MCP — inspecting DOM &amp;
+          network with zero open debug ports.
+        </span>
+      </div>
+
+      <div class="yb-metrics">
+        <div class="yb-metric">
+          <span>Retry policy</span>
+          <strong>4 attempts · 5s cap</strong>
+        </div>
+        <div class="yb-metric">
+          <span>Backoff jitter</span>
+          <strong>±25% enabled</strong>
+        </div>
+        <div class="yb-metric">
+          <span>Success rate</span>
+          <strong class="is-green">99.98%</strong>
+        </div>
+      </div>
+
+      <div class="yb-table" data-invoice-list>
+        <div class="yb-tr is-head">
+          <span>Invoice</span>
+          <span>Customer</span>
+          <span>Status</span>
+          <span>Latency</span>
+        </div>
+        <div class="yb-tr">
+          <code>INV-0094</code>
+          <span>northwind.io</span>
+          <span class="yb-status is-ok">201 Paid</span>
+          <span>38 ms</span>
+        </div>
+        <div class="yb-tr">
+          <code>INV-0095</code>
+          <span>kestrel.dev</span>
+          <span class="yb-status is-warn">429 → 201 Retried</span>
+          <span>412 ms</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="yb-page" data-browser-page="docs" hidden>
+      <div class="yb-app-bar">
+        <div class="yb-app-brand">
+          <span class="yb-app-logo is-blue">D</span>
+          <div>
+            <strong>Acme API v2.4 Reference</strong>
+            <span>OpenAPI 3.1 · served from dev-box:8080</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="yb-endpoints">
+        <div class="yb-ep">
+          <span class="yb-method is-post">POST</span>
+          <code>/v1/invoices</code>
+          <span class="yb-ep-desc">Charge invoice with idempotency key &amp; jittered retry</span>
+        </div>
+        <div class="yb-ep">
+          <span class="yb-method is-get">GET</span>
+          <code>/v1/invoices/:id</code>
+          <span class="yb-ep-desc">Fetch invoice status and gateway attempt log</span>
+        </div>
+        <div class="yb-ep">
+          <span class="yb-method is-get">GET</span>
+          <code>/v1/health</code>
+          <span class="yb-ep-desc">Database pool health and upstream circuit state</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,4 +1,5 @@
 import type { DemoViewId } from "../data/demoScenarios";
+import { initBrowserDesktopDemo } from "./browserDesktopDemo";
 import { initChangesDemo } from "./changesDemo";
 import { initDownloads } from "./downloads";
 import { initGlobeCanvas } from "./globeCanvas";
@@ -9,6 +10,8 @@ import { initSidebarDemo } from "./sidebarDemo";
 
 const VIEW_TO_GROUP: Record<DemoViewId, string> = {
   workspace: "acme-api",
+  browser: "acme-api",
+  desktop: "desktop",
   pairing: "acme-api",
   changes: "acme-api",
   session: "session",
@@ -24,8 +27,9 @@ export function initWorkspaceDemo(): void {
   pairing = initPairingDemo(selectView, setChatOpen);
   const { openSession } = initSessionViewerDemo(selectView);
   initPaneFocus(selectView);
+  initBrowserDesktopDemo(selectView);
   initOverlaysDemo({ selectView, openSession, toggleChat, toggleSidebar });
-  initPortToggle();
+  initPortToggle(selectView);
   initClaudeApproval();
   initAgentsControls();
   initChangesDemo();
@@ -122,20 +126,14 @@ function initPaneFocus(selectView: (id: DemoViewId) => void): void {
   }
 }
 
-function initPortToggle(): void {
+function initPortToggle(selectView: (id: DemoViewId) => void): void {
   const btn = document.querySelector<HTMLButtonElement>("[data-port-toggle]");
   const toast = document.querySelector<HTMLElement>("[data-port-toast]");
   if (!btn || !toast) return;
 
-  let forwarded = true;
   btn.addEventListener("click", () => {
-    forwarded = !forwarded;
-    btn.classList.toggle("is-forwarded", forwarded);
-    btn.textContent = forwarded ? "8080 → 8080 ↗" : "8080 ↗";
-    toast.textContent = forwarded
-      ? "Opened http://localhost:8080 in your browser (encrypted tunnel active)"
-      : "Stopped forwarding dev-box:8080";
-    toast.hidden = false;
+    selectView("browser");
+    toast.hidden = true;
   });
 }
 

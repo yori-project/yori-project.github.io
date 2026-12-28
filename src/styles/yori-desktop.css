@@ -1,0 +1,246 @@
+/* Frameless Remote Desktop panel (`YoriRemoteDesktopView.astro`) */
+.y-desktop {
+  width: 100%;
+  border-radius: 14px;
+  background: #1b1c1f;
+  border: 1px solid rgba(215, 242, 90, 0.8);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.yd-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  padding: 0 8px 0 12px;
+  border-bottom: 1px solid #232528;
+  background: #161719;
+  flex-shrink: 0;
+}
+
+.yd-hud-left,
+.yd-hud-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.76rem;
+  color: #f2f2ef;
+}
+
+.yd-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4cc38a;
+}
+
+.yd-sep,
+.yd-meta {
+  color: #8f9196;
+}
+
+.yd-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(90, 169, 255, 0.14);
+  color: #8ac2ff;
+}
+
+.yd-btn {
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 7px;
+  border: 1px solid #303237;
+  background: transparent;
+  color: #b0b2b6;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.yd-btn.is-active,
+.yd-btn:hover {
+  background: #27292d;
+  color: #f2f2ef;
+}
+
+.yd-stage {
+  flex: 1;
+  padding: 14px;
+  background:
+    radial-gradient(ellipse 65% 65% at 22% 18%, rgba(90, 169, 255, 0.16), transparent 60%),
+    radial-gradient(ellipse 60% 60% at 82% 82%, rgba(215, 242, 90, 0.12), transparent 60%), #0e1015;
+  display: flex;
+  min-height: 0;
+}
+
+.yd-stage.is-native-scale .yd-wallpaper {
+  transform: scale(1.03);
+}
+
+.yd-wallpaper {
+  flex: 1;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(15, 17, 23, 0.82);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  transition: transform 0.2s ease;
+}
+
+.yd-menubar {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 12px;
+  background: rgba(9, 10, 14, 0.78);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: #b0b2b6;
+}
+
+.yd-windows {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 12px;
+  padding: 16px;
+  flex: 1;
+  align-items: center;
+}
+
+.yd-win {
+  border-radius: 10px;
+  background: #171920;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.42);
+}
+
+.yd-win-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  background: #1e212a;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 0.7rem;
+  color: #d4d5d8;
+}
+
+.yd-dots {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.yd-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3a3e4a;
+  display: block;
+}
+
+.yd-win-tag {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: #d7f25a;
+}
+
+.yd-win-body {
+  padding: 14px;
+}
+
+.yd-graph {
+  height: 118px;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 6px;
+  align-items: end;
+  margin-bottom: 12px;
+}
+
+.yd-bar {
+  border-radius: 4px 4px 2px 2px;
+  background: rgba(90, 169, 255, 0.45);
+}
+
+.yd-bar.is-peak {
+  background: #d7f25a;
+}
+
+.yd-stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.7rem;
+  color: #8f9196;
+}
+
+.yd-stats-row strong {
+  color: #f2f2ef;
+}
+
+.yd-preview-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 24px 16px;
+}
+
+.yd-preview-card p {
+  margin: 0;
+  font-size: 0.76rem;
+  color: #b0b2b6;
+  line-height: 1.5;
+}
+
+.yd-preview-orb {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #d7f25a, #3b82f6 65%, #111827);
+  box-shadow: 0 0 28px rgba(215, 242, 90, 0.25);
+}
+
+.yd-dock {
+  align-self: center;
+  display: inline-flex;
+  gap: 8px;
+  padding: 5px 10px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.yd-dock-ico {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: #232630;
+  color: #b0b2b6;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: inline-grid;
+  place-items: center;
+}
+
+.yd-dock-ico.is-active {
+  background: #f2a93b;
+  color: #161719;
+}
+
+@media (max-width: 720px) {
+  .yd-windows {
+    grid-template-columns: 1fr;
+  }
+}

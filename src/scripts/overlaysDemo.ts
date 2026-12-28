@@ -131,7 +131,14 @@ function initJumpPalette(handlers: OverlayHandlers, openShare: () => void): void
     if (cmd === "chat") handlers.toggleChat();
     else if (cmd === "sidebar") handlers.toggleSidebar();
     else if (cmd === "share") openShare();
-    else if (cmd === "workspace" || cmd === "changes" || cmd === "agents" || cmd === "viewer") {
+    else if (
+      cmd === "workspace" ||
+      cmd === "browser" ||
+      cmd === "desktop" ||
+      cmd === "changes" ||
+      cmd === "agents" ||
+      cmd === "viewer"
+    ) {
       handlers.selectView(cmd);
     }
   };

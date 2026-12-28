@@ -34,6 +34,20 @@ import YoriIcon from "./YoriIcon.astro";
         </span>
         <span class="y-ji-meta">session · dev-box</span>
       </button>
+      <button type="button" class="y-jump-item" data-jump-cmd="browser">
+        <span class="y-ji-left">
+          <span class="y-ji-ico"><YoriIcon name="globe" size={12} /></span>
+          <span>Browser · http://localhost:8080/billing</span>
+        </span>
+        <span class="y-ji-meta">Chromium · dev-box:8080 · Agent MCP</span>
+      </button>
+      <button type="button" class="y-jump-item" data-jump-cmd="desktop">
+        <span class="y-ji-left">
+          <span class="y-ji-ico"><YoriIcon name="desktop" size={12} /></span>
+          <span>Remote Desktop · studio</span>
+        </span>
+        <span class="y-ji-meta">TailRemote · Tailscale · 60 fps</span>
+      </button>
       <button type="button" class="y-jump-item" data-jump-cmd="changes">
         <span class="y-ji-left">
           <span class="y-ji-ico"><YoriIcon name="branch" size={12} /></span>
@@ -72,10 +86,17 @@ import YoriIcon from "./YoriIcon.astro";
       </button>
       <button type="button" class="y-jump-item" data-jump-cmd="workspace">
         <span class="y-ji-left">
+          <span class="y-ji-ico"><YoriIcon name="bolt" size={12} /></span>
+          <span>Snippet · deploy staging</span>
+        </span>
+        <span class="y-ji-meta">saved command · dev-box</span>
+      </button>
+      <button type="button" class="y-jump-item" data-jump-cmd="workspace">
+        <span class="y-ji-left">
           <span class="y-ji-ico"><YoriIcon name="server" size={12} /></span>
           <span>dev-box</span>
         </span>
-        <span class="y-ji-meta">machine · direct · 127.0.0.1 · &lt;1ms</span>
+        <span class="y-ji-meta">machine · direct · &lt;1ms · local echo</span>
       </button>
     </div>
 
@@ -84,7 +105,7 @@ import YoriIcon from "./YoriIcon.astro";
         <span><kbd>↑↓</kbd> move</span>
         <span><kbd>↵</kbd> open</span>
       </div>
-      <span data-jump-count>8 results</span>
+      <span data-jump-count>11 results</span>
     </footer>
   </div>
 </div>
