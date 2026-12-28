@@ -1,5 +1,29 @@
 type ConnectionPhase = "lan" | "reconnecting" | "relay";
 
+interface PhaseCopy {
+  readonly pill: string;
+  readonly status: string;
+  readonly button: string;
+}
+
+const PHASE_COPY: Record<ConnectionPhase, PhaseCopy> = {
+  lan: {
+    pill: "Direct LAN",
+    status: "Instant local typing",
+    button: "Switch Wi-Fi",
+  },
+  reconnecting: {
+    pill: "Reconnecting…",
+    status: "Switching networks — processes stay alive…",
+    button: "Switching…",
+  },
+  relay: {
+    pill: "Encrypted relay",
+    status: "Same session. Still running.",
+    button: "Replay",
+  },
+};
+
 export function initConnectionDemo(): void {
   const root = document.querySelector<HTMLElement>("[data-connection-demo]");
   if (!root) return;
@@ -44,39 +68,31 @@ export function initConnectionDemo(): void {
 }
 
 function renderConnectionState(root: HTMLElement, phase: ConnectionPhase): void {
+  const copy = PHASE_COPY[phase];
   const pill = root.querySelector<HTMLElement>("[data-conn-pill]");
-  const label = root.querySelector<HTMLElement>("[data-conn-label]");
-  const status = root.querySelector<HTMLElement>("[data-conn-status]");
-  const btn = root.querySelector<HTMLButtonElement>("[data-switch-wifi]");
-  const liveLine = root.querySelector<HTMLElement>("[data-conn-server-after]");
-  const agentRun = root.querySelector<HTMLElement>("[data-conn-agent-running]");
-  const agentDone = root.querySelector<HTMLElement>("[data-conn-agent-done]");
+  if (pill) pill.dataset.state = phase;
 
-  if (pill) {
-    pill.dataset.state = phase;
-  }
-  if (label) {
-    label.textContent =
-      phase === "lan"
-        ? "Direct LAN"
-        : phase === "reconnecting"
-          ? "Reconnecting…"
-          : "Encrypted relay";
-  }
-  if (status) {
-    status.textContent =
-      phase === "lan"
-        ? "Instant local typing"
-        : phase === "reconnecting"
-          ? "Switching networks — processes stay alive…"
-          : "Same session. Still running.";
-  }
+  setText(root, "[data-conn-label]", copy.pill);
+  setText(root, "[data-conn-status]", copy.status);
+
+  const btn = root.querySelector<HTMLButtonElement>("[data-switch-wifi]");
   if (btn) {
     btn.disabled = phase === "reconnecting";
-    btn.textContent =
-      phase === "lan" ? "Switch Wi-Fi" : phase === "reconnecting" ? "Switching…" : "Replay";
+    btn.textContent = copy.button;
   }
-  if (liveLine) liveLine.hidden = phase !== "relay";
-  if (agentRun) agentRun.hidden = phase === "relay";
-  if (agentDone) agentDone.hidden = phase !== "relay";
+
+  const isRelay = phase === "relay";
+  setHidden(root, "[data-conn-server-after]", !isRelay);
+  setHidden(root, "[data-conn-agent-running]", isRelay);
+  setHidden(root, "[data-conn-agent-done]", !isRelay);
+}
+
+function setText(root: HTMLElement, selector: string, text: string): void {
+  const el = root.querySelector<HTMLElement>(selector);
+  if (el) el.textContent = text;
+}
+
+function setHidden(root: HTMLElement, selector: string, hidden: boolean): void {
+  const el = root.querySelector<HTMLElement>(selector);
+  if (el) el.hidden = hidden;
 }

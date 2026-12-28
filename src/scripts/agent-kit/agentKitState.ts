@@ -1,12 +1,11 @@
 import type { AgentToolId } from "../../data/agentKit";
 
+export type BrowserPhase = "requesting" | "denied" | "driving" | "stopped" | "complete";
+
 export type AgentKitState =
   | { readonly view: "file"; readonly phase: "opening" | "ready" }
   | { readonly view: "changes"; readonly phase: "opening" | "ready" }
-  | {
-      readonly view: "browser";
-      readonly phase: "requesting" | "denied" | "driving" | "stopped" | "complete";
-    };
+  | { readonly view: "browser"; readonly phase: BrowserPhase };
 
 export type AgentKitEvent =
   | { readonly type: "select_tool"; readonly tool: AgentToolId }
@@ -20,6 +19,17 @@ export type AgentKitEvent =
 export const INITIAL_AGENT_KIT_STATE: AgentKitState = {
   view: "file",
   phase: "ready",
+};
+
+const BROWSER_TRANSITIONS: Record<
+  BrowserPhase,
+  Partial<Record<AgentKitEvent["type"], BrowserPhase>>
+> = {
+  requesting: { allow_browser: "driving", deny_browser: "denied" },
+  driving: { stop_browser: "stopped", complete_browser: "complete" },
+  denied: { retry_browser: "requesting" },
+  stopped: { retry_browser: "requesting" },
+  complete: { retry_browser: "requesting" },
 };
 
 export function reduceAgentKitState(state: AgentKitState, event: AgentKitEvent): AgentKitState {
@@ -42,27 +52,7 @@ function stateForTool(tool: AgentToolId): AgentKitState {
   return { view: tool, phase: "opening" };
 }
 
-function reduceBrowserState(
-  phase: Extract<AgentKitState, { view: "browser" }>["phase"],
-  event: AgentKitEvent,
-): AgentKitState {
-  if (event.type === "allow_browser" && phase === "requesting") {
-    return { view: "browser", phase: "driving" };
-  }
-  if (event.type === "deny_browser" && phase === "requesting") {
-    return { view: "browser", phase: "denied" };
-  }
-  if (event.type === "stop_browser" && phase === "driving") {
-    return { view: "browser", phase: "stopped" };
-  }
-  if (event.type === "complete_browser" && phase === "driving") {
-    return { view: "browser", phase: "complete" };
-  }
-  if (
-    event.type === "retry_browser" &&
-    (phase === "denied" || phase === "stopped" || phase === "complete")
-  ) {
-    return { view: "browser", phase: "requesting" };
-  }
-  return { view: "browser", phase };
+function reduceBrowserState(phase: BrowserPhase, event: AgentKitEvent): AgentKitState {
+  const next = BROWSER_TRANSITIONS[phase][event.type] ?? phase;
+  return { view: "browser", phase: next };
 }
