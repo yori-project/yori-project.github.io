@@ -1,6 +1,19 @@
 import type { DemoViewId } from "../data/demoScenarios";
 import type { DemoSessionId } from "../data/demoSessions";
 
+const VIEW_COMMANDS: ReadonlySet<DemoViewId> = new Set([
+  "workspace",
+  "browser",
+  "desktop",
+  "changes",
+  "agents",
+  "viewer",
+]);
+
+function isDemoViewCommand(cmd: string | undefined): cmd is DemoViewId {
+  return cmd !== undefined && VIEW_COMMANDS.has(cmd as DemoViewId);
+}
+
 export interface OverlayHandlers {
   readonly selectView: (id: DemoViewId) => void;
   readonly openSession: (id: DemoSessionId) => void;
@@ -125,21 +138,19 @@ function initJumpPalette(handlers: OverlayHandlers, openShare: () => void): void
     input.focus();
   };
 
+  const actions: Record<string, () => void> = {
+    chat: handlers.toggleChat,
+    sidebar: handlers.toggleSidebar,
+    share: openShare,
+    mic: () => document.querySelector<HTMLButtonElement>("[data-qa-mic]")?.click(),
+  };
+
   const runItem = (item: HTMLButtonElement): void => {
     const cmd = item.dataset.jumpCmd;
     close();
-    if (cmd === "chat") handlers.toggleChat();
-    else if (cmd === "sidebar") handlers.toggleSidebar();
-    else if (cmd === "share") openShare();
-    else if (cmd === "mic") document.querySelector<HTMLButtonElement>("[data-qa-mic]")?.click();
-    else if (
-      cmd === "workspace" ||
-      cmd === "browser" ||
-      cmd === "desktop" ||
-      cmd === "changes" ||
-      cmd === "agents" ||
-      cmd === "viewer"
-    ) {
+    if (cmd && cmd in actions) {
+      actions[cmd]();
+    } else if (isDemoViewCommand(cmd)) {
       handlers.selectView(cmd);
     }
   };
